@@ -1,0 +1,33 @@
+name: PR
+
+# The gate for anything landing on `main`: `./zuke build` is the same command
+# `deploy.yml` runs (npm ci → astro check → astro build), so a broken page
+# fails here instead of after it is already deployed.
+on:
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+# One run per PR; a new push supersedes the previous check.
+concurrency:
+  group: pr-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    name: Build the site
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 26
+          cache: npm
+
+      - name: Build with Zuke
+        run: ./zuke build

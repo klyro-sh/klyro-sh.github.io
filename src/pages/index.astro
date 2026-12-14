@@ -1,0 +1,47 @@
+---
+import Base from "../layouts/Base.astro";
+---
+
+<Base>
+  <main>
+    <h1>
+      <img src="/logo.webp" width="1145" height="338" alt="Klyro" />
+    </h1>
+    <p>coming soon...</p>
+  </main>
+</Base>
+
+<style>
+  main {
+    min-height: 100vh;
+    min-height: 100dvh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 2rem;
+    padding: 2rem 1.5rem;
+    text-align: center;
+  }
+  h1 {
+    margin: 0;
+    width: min(32rem, 100%);
+  }
+  img {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+  /* The logo is black on transparent; flip it for the dark theme. */
+  @media (prefers-color-scheme: dark) {
+    img {
+      filter: invert(1);
+    }
+  }
+  p {
+    margin: 0;
+    color: var(--muted);
+    font-size: clamp(1.125rem, 2.5vw, 1.5rem);
+    letter-spacing: 0.04em;
+  }
+</style>
