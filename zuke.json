@@ -1,0 +1,5 @@
+{
+  "name": "KlyroWebsite",
+  "build": "build.ts",
+  "runtime": "node"
+}
