@@ -1,5 +1,12 @@
 [
  {
+  "file": "changes/klyro-929.md",
+  "type": "fix",
+  "text": "Klyro's own full check passes on main again: a test of the Settings page found its dropdowns in a way the design rules no longer allow. Nothing changes in what you see.",
+  "date": "2026-12-27",
+  "pull": 931
+ },
+ {
   "file": "changes/klyro-916.md",
   "type": "feature",
   "text": "Settings > General > Providers now lets you set the code host of single repos on the page: add, change or remove a repo and save the list with your passkey. No provider setting there needs a terminal any more. GitHub is still the only code host, so nothing changes for your repos today.",
