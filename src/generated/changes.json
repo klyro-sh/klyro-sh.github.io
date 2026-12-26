@@ -28,6 +28,13 @@
   "pull": 899
  },
  {
+  "file": "changes/klyro-858.md",
+  "type": "feature",
+  "text": "A background job that keeps failing now gets fixed without you having to notice. When a step of the daily job, the runner, the clerk or auto update fails 3 times in a row over at least 2 hours (6 for a network error or a rate limit), Klyro files it in the friction log for the triage. System > Health and `klyro doctor` name each such step in the new Job steps check. When no triage will settle it, for example because the triage itself fails or is off, or 3 days did not help, it shows in your Inbox.",
+  "date": "2026-12-26",
+  "pull": 895
+ },
+ {
   "file": "changes/klyro-859.md",
   "type": "fix",
   "text": "The daily snapshot is written again on an install with much state, where it failed with \"tar: timed out after 30000 ms\". Snapshots are also smaller: they leave out Klyro's own copies of the scanned repositories and the code checkouts in managers' folders, which Klyro can fetch again. The managers' briefs, records and notes stay in. Writing one may now take up to 10 minutes, and two snapshots at the same time no longer break each other.",
