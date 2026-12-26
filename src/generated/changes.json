@@ -7,6 +7,13 @@
   "pull": 866
  },
  {
+  "file": "changes/klyro-673.md",
+  "type": "fix",
+  "text": "CI on `main` should stop failing at random: the last known unsteady test is fixed. Settings changes sent at the same moment now take turns instead of competing for the config file's lock. The next failed CI run on `main` is filed on klyro-sh/klyro#689, a track that is open, since klyro-sh/klyro#576 is finished.",
+  "date": "2026-12-26",
+  "pull": 862
+ },
+ {
   "file": "changes/klyro-164.md",
   "type": "change",
   "text": "Signed releases are being prepared. The repo now lists the key that may sign a Klyro release, Klyro has the code that checks a release tag against that list, and `docs/releasing.md` says how to cut one. Nothing uses the check yet: `klyro update` works as before and follows the branch your clone tracks. Moving only to signed releases comes in a later update.",
@@ -33,6 +40,13 @@
   "text": "The pull requests and issues the daily triage opens in Klyro's repository now carry the label `klyro:triage`, so you can tell them apart on GitHub. The triage also records each pull request it opens with the new command `klyro triage follow <change>`; run it yourself for one that is open already. The label is for you to see: Klyro does not merge or follow these pull requests because of it.",
   "date": "2026-12-26",
   "pull": 854
+ },
+ {
+  "file": "changes/klyro-325.md",
+  "type": "change",
+  "text": "Klyro now holds the filter of its own egress proxy: it lets a session reach the hosts on its list and nothing else, also when a name on the list leads to your own machine. Nothing uses it yet, so your sessions reach the network as before. It adds one dependency, `proxy-chain`, for the secrets that later updates bring.",
+  "date": "2026-12-26",
+  "pull": 851
  },
  {
   "file": "changes/klyro-836.md",
