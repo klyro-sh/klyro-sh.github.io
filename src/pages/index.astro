@@ -1,47 +1,226 @@
 ---
 import Base from "../layouts/Base.astro";
----
+import { REPO, SHOP } from "../data/site.ts";
 
-<Base>
-  <main>
-    <h1>
-      <img src="/logo.webp" width="1145" height="338" alt="Klyro" />
-    </h1>
-    <p>coming soon...</p>
+const crew = [
+  { name: "Track Author", job: "Turns your idea into a track that you approve." },
+  { name: "Manager", job: "Writes each ticket’s brief and answers its workers." },
+  { name: "Reviewers", job: "Check the brief, then the code and its security." },
+  { name: "Worker", job: "Builds one ticket in its own sandboxed worktree." },
+  { name: "Runner", job: "Plain code. Claims ready tickets and starts workers." },
+  { name: "Clerk", job: "Plain code. Follows CI and merges what your rules allow." },
+  { name: "Janitor", job: "Plain code. Clears worktrees and finished branches." },
+];
+const rows = [crew.slice(0, 3), crew.slice(3)];
+const yours = [
+  { title: "A team with separate jobs", text: "The agent that writes a change never approves it." },
+  { title: "Decisions, not endless chat", text: "Questions wait in one inbox with evidence, options and a recommendation." },
+  { title: "Your machine and accounts", text: "Klyro runs on your Mac or Linux box, with your own AI sign-in." },
+  { title: "One track, many repositories", text: "Backend, frontend and shared contracts land in the right order." },
+];
+const limits = ["Merge or approve its own work", "Push to your default branch", "See your API keys and credentials", "Answer a decision for you"];
+const mix = [
+  { role: "Planning the track", ai: "Claude Code" },
+  { role: "Reviewing the brief", ai: "Codex CLI" },
+  { role: "Building the change", ai: "A local model in LM Studio" },
+  { role: "Reviewing the code", ai: "Gemini CLI" },
+];
+const plan = [
+  { ticket: "Export endpoint", where: "Backend repository" },
+  { ticket: "Date range picker", where: "Frontend, after the endpoint" },
+  { ticket: "Export guide", where: "Docs, after both" },
+];
+const boardAlt =
+  "Klyro’s Board with three demo tracks. Each row shows a track’s tickets under Up next, Building, In review and Shipped. One ticket, Add the export endpoint, needs you.";
+---
+<Base
+  hero
+  title="Klyro: open-source autonomous engineering orchestration"
+  description="Coordinate AI coding agents from engineering work to reviewed pull requests. Klyro is a local-first, open-source orchestration system built for developer control."
+>
+  <main id="main">
+    <section class="hero">
+      <div class="wrap">
+        <div class="pitch">
+          <h1>Stop managing coding agents. Start managing engineering outcomes.</h1>
+          <p>Klyro gives every agent one job, checks the work between them, and brings you the decisions that matter. It runs on your own machine.</p>
+          <div class="buttons"><a class="button" href={REPO}>Explore on GitHub</a><a class="button plain" href="/docs/">Read the docs</a></div>
+        </div>
+        <div class="bee"><img src="/bee.webp" alt="The Klyro bee, arms crossed, wearing sunglasses and a tool pack" width="345" height="480" fetchpriority="high" /></div>
+      </div>
+    </section>
+
+    <section class="crew" id="how">
+      <div class="wrap">
+        <h2>A crew with clear jobs, not a pile of chat sessions</h2>
+        <p class="lead">Agents plan, build and review. Plain code moves the work between them. You set the objective and the rules.</p>
+        {rows.map((row) => <ul>{row.map((c) => <li><h3>{c.name}</h3><p>{c.job}</p></li>)}</ul>)}
+        <p class="more"><a href="/docs/how-it-works/">See how a ticket moves through the crew</a></p>
+      </div>
+    </section>
+
+    <section class="idea">
+      <div class="wrap split">
+        <div>
+          <h2>Start with an idea. End with an executable engineering track.</h2>
+          <p class="lead">Tell the Track Author what you want to achieve. It reads your repositories, asks what is unclear, and drafts the tickets, their order and how each one is accepted. Nothing starts until you approve the exact version you read.</p>
+        </div>
+        <figure>
+          <div class="studio">
+            <div class="talk">
+              <p class="you"><strong>You</strong>Let customers export their invoices.</p>
+              <p><strong>Track Author</strong>The API returns one page at a time. Should an export cover every invoice, or a date range?</p>
+              <p class="you"><strong>You</strong>A date range. CSV is enough.</p>
+            </div>
+            <div class="plan">
+              <h3>Invoice export</h3>
+              <ul>{plan.map((t) => <li><strong>{t.ticket}</strong><span>{t.where}</span></li>)}</ul>
+              <span class="sign">Sign and approve revision 3</span>
+            </div>
+          </div>
+          <figcaption>Illustration with sample text, not a screenshot.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="board" id="board">
+      <div class="wrap">
+        <div class="split top">
+          <h2>See the whole crew at work on one board</h2>
+          <p class="lead">Every track shows what is up next, what is being built, what is in review and what shipped. Anything that needs you stands out.</p>
+        </div>
+        <figure>
+          {["light", "dark"].map((theme) => (
+            <picture class={theme}>
+              <source media="(max-width: 700px)" srcset={`/board-${theme}-phone.webp`} width="780" height="1520" />
+              <img src={`/board-${theme}.webp`} alt={boardAlt} width="2480" height="1380" loading="lazy" />
+            </picture>
+          ))}
+          <figcaption>The Board in Klyro’s web app, with demo tracks.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="yours">
+      <div class="wrap">
+        <h2>You stay the one who decides</h2>
+        <div class="four">{yours.map((y) => <div><h3>{y.title}</h3><p>{y.text}</p></div>)}</div>
+      </div>
+    </section>
+
+    <section id="security">
+      <div class="wrap split start">
+        <div>
+          <h2>What the crew is not allowed to do</h2>
+          <p class="lead">These limits have known gaps, and the <a href="/docs/security/threat-model/">threat model</a> lists them. With a hosted model, your AI provider still receives prompts and code context.</p>
+          <p class="lead"><a href="/docs/security/evidence/">See the test or setting behind each defence</a></p>
+        </div>
+        <ul class="limits">{limits.map((l) => <li>{l}</li>)}</ul>
+      </div>
+    </section>
+
+    <section class="runtimes" id="runtimes">
+      <div class="wrap split">
+        <div>
+          <h2>Pick the AI behind each member of the crew</h2>
+          <p class="lead">Choose the AI and the model for each role. Run Claude Code, Codex CLI, Gemini CLI or a model on your own machine, and change your mind without changing how you work.</p>
+        </div>
+        <div>
+          <h3>One possible mix</h3>
+          <dl>{mix.map((m) => <div><dt>{m.role}</dt><dd>{m.ai}</dd></div>)}</dl>
+        </div>
+      </div>
+    </section>
+
+    <section class="end on-brand">
+      <div class="wrap split start">
+        <div>
+          <h2>Put your engineering backlog to work</h2>
+          <p class="lead">Klyro is MIT licensed and built in the open, with Klyro.</p>
+          <a class="button" href="/docs/installation/">Get started</a>
+        </div>
+        <div>
+          <h2>Wear the bee</h2>
+          <p class="lead">Klyro gear, from the swag shop.</p>
+          <a class="button plain" href={SHOP}>Visit the shop</a>
+        </div>
+      </div>
+    </section>
   </main>
 </Base>
 
 <style>
-  main {
-    min-height: 100vh;
-    min-height: 100dvh;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    gap: 2rem;
-    padding: 2rem 1.5rem;
-    text-align: center;
-  }
-  h1 {
-    margin: 0;
-    width: min(32rem, 100%);
-  }
-  img {
-    display: block;
-    width: 100%;
-    height: auto;
-  }
-  /* The logo is black on transparent; flip it for the dark theme. */
-  @media (prefers-color-scheme: dark) {
-    img {
-      filter: invert(1);
-    }
-  }
-  p {
-    margin: 0;
-    color: var(--muted);
-    font-size: clamp(1.125rem, 2.5vw, 1.5rem);
-    letter-spacing: 0.04em;
+  section { padding: clamp(56px, 6vw, 84px) 0; }
+  h2 { margin: 0; font-size: clamp(30px, 3.6vw, 48px); font-weight: 750; letter-spacing: -0.015em; line-height: 1.06; }
+  h3 { margin: 0; }
+  .lead { margin: 20px 0 0; font-size: 18px; max-width: 56ch; }
+  .split { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr)); gap: 40px 60px; align-items: center; }
+  .split.start { align-items: start; }
+  .buttons { display: flex; flex-wrap: wrap; gap: 12px; }
+  figure { margin: 0; }
+  figcaption { margin-top: 12px; font-size: 15px; }
+
+  .hero { background: var(--hero); padding: 28px 0 0; overflow: hidden; }
+  .hero .wrap { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 24px 48px; }
+  .pitch { flex: 1 1 520px; padding-bottom: clamp(32px, 5vw, 72px); }
+  h1 { margin: 0; font-size: clamp(36px, 5.4vw, 74px); line-height: 0.99; font-weight: 800; font-stretch: 116%; letter-spacing: -0.025em; }
+  .pitch p { margin: 24px 0; font-size: 20px; max-width: 52ch; }
+  .bee { flex: 0 1 400px; margin: 0 auto; }
+  .bee img { display: block; width: min(400px, 74vw); margin: 0 auto -10px; position: relative; }
+  :global([data-theme="dark"]) .bee { position: relative; }
+  :global([data-theme="dark"]) .bee::before { content: ""; position: absolute; inset: 9% -4% -14%; background: var(--brand); clip-path: polygon(50% 0, 100% 25%, 100% 75%, 50% 100%, 0 75%, 0 25%); }
+
+  .crew { background: var(--crew); }
+  .crew h2, .crew .lead { text-align: center; margin-inline: auto; max-width: 24ch; }
+  .crew .lead { max-width: 58ch; margin-bottom: 44px; }
+  .crew ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; }
+  .crew ul + ul { margin-top: 12px; }
+  .crew li { flex: 0 0 248px; height: 284px; padding: 34px 24px; clip-path: polygon(50% 0, 100% 25%, 100% 75%, 50% 100%, 0 75%, 0 25%); display: flex; flex-direction: column; justify-content: center; gap: 6px; text-align: center; background: var(--cell-alt); color: var(--cell-alt-ink); }
+  .crew ul:first-of-type li:nth-child(even), .crew ul + ul li:nth-child(odd) { background: var(--cell); color: var(--cell-ink); }
+  .crew h3 { font-size: 23px; font-weight: 780; }
+  .crew li p { margin: 0; font-size: 15px; line-height: 1.35; }
+  .more { margin: 36px 0 0; text-align: center; font-weight: 600; }
+
+  .studio { display: flex; flex-wrap: wrap; border: 2px solid var(--ink); border-radius: 14px; overflow: hidden; font-size: 15px; line-height: 1.4; }
+  .talk { flex: 1 1 230px; padding: 20px; background: var(--panel); display: flex; flex-direction: column; gap: 10px; }
+  .talk p { margin: 0; padding: 12px 14px; border-radius: 10px; background: var(--bg); }
+  .talk strong, .plan li strong { display: block; }
+  .talk .you { background: var(--mark); }
+  .plan { flex: 1 1 250px; padding: 20px; }
+  .plan h3 { font-size: 21px; margin-bottom: 10px; }
+  .plan ul { list-style: none; margin: 0 0 14px; padding: 0; }
+  .plan li { padding: 10px 0; border-top: 1px solid var(--line); }
+  .plan li span, .idea figcaption { color: var(--muted); }
+  .sign { display: inline-block; padding: 11px 16px; border-radius: 8px; background: var(--button); color: var(--on-button); font-weight: 650; }
+
+  .board { background: linear-gradient(var(--bg) 0 340px, var(--brand) 340px); padding-top: 16px; }
+  .top { align-items: end; gap: 16px 60px; margin-bottom: 36px; }
+  .top .lead { margin: 0; }
+  .board img { display: block; width: 100%; border: 2px solid #151515; border-radius: 16px; }
+  .board figcaption { color: #151515; }
+  :global([data-theme="light"]) .dark, :global([data-theme="dark"]) .light { display: none; }
+
+  .yours { background: var(--night); color: #ffffff; }
+  .four { margin-top: 40px; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 250px), 1fr)); gap: 32px; }
+  .four h3 { font-size: 24px; line-height: 1.15; }
+  .four p { margin: 8px 0 0; color: #d3d8dc; }
+
+  .limits { list-style: none; margin: 0; padding: 0; font-size: clamp(21px, 2.3vw, 30px); font-weight: 700; line-height: 1.2; }
+  .limits li { padding: 15px 0; border-bottom: 2px solid currentColor; }
+  .limits li:last-child { border: 0; }
+
+  .runtimes { background: var(--soft); }
+  .runtimes h3 { font-size: 18px; }
+  dl { margin: 8px 0 0; }
+  dl div { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 2px 20px; padding: 15px 0; border-top: 1px solid currentColor; }
+  dd { margin: 0; font-size: 20px; font-weight: 700; }
+  .end .lead { margin-bottom: 24px; }
+  @media (max-width: 700px) {
+    .crew li { flex: 1 0 100%; height: auto; min-height: 112px; padding: 18px 40px; clip-path: polygon(7% 0, 93% 0, 100% 50%, 93% 100%, 7% 100%, 0 50%); }
+    .crew ul, .crew ul + ul { gap: 8px; }
+    .crew ul + ul { margin-top: 8px; }
+    .board { background: linear-gradient(var(--bg) 0 460px, var(--brand) 460px); }
+    .board picture { max-width: 390px; margin-inline: auto; }
+    :global([data-theme="light"]) .light, :global([data-theme="dark"]) .dark { display: block; }
   }
 </style>

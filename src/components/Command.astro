@@ -1,0 +1,27 @@
+---
+import { inline } from "../data/docs.ts";
+export interface CommandHelp {
+  name: string;
+  description: string;
+  usage: string;
+  args: { name: string; description: string; required: boolean }[];
+  options: { flags: string; description: string; default?: string }[];
+  commands: CommandHelp[];
+}
+interface Props { command: CommandHelp; top?: boolean }
+const { command, top = false } = Astro.props;
+const rows = [
+  ...command.args.filter((a) => a.description).map((a) => ({ name: a.required ? `<${a.name}>` : `[${a.name}]`, text: a.description, fallback: undefined })),
+  ...command.options.map((o) => ({ name: o.flags, text: o.description, fallback: o.default })),
+];
+---
+{!top && <h2 id={command.name.replaceAll(" ", "-")}>{command.name}</h2>}
+<p set:html={inline(command.description)} />
+<pre><code>{command.name} {command.usage}</code></pre>
+{rows.length > 0 && (
+  <table>
+    <thead><tr><th>Argument or option</th><th>What it does</th></tr></thead>
+    <tbody>{rows.map((r) => <tr><td><code>{r.name}</code></td><td><Fragment set:html={inline(r.text)} />{r.fallback && <Fragment> Default: <code>{r.fallback}</code></Fragment>}</td></tr>)}</tbody>
+  </table>
+)}
+{command.commands.map((c) => <Astro.self command={c} />)}

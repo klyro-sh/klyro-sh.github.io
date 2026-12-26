@@ -1,0 +1,11 @@
+---
+import Docs from "../../../layouts/Docs.astro";
+import Command from "../../../components/Command.astro";
+import cli from "../../../generated/cli.json";
+
+export function getStaticPaths() {
+  return cli.map((command) => ({ params: { command: command.name.slice(6) }, props: { command } }));
+}
+const { command } = Astro.props;
+---
+<Docs title={command.name} source="src/cli.ts" description={command.description}><Command command={command} top /></Docs>

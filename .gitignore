@@ -18,3 +18,7 @@ cov_profile/
 # agents
 .claude/
 .zuke/
+
+# read from klyro-sh/klyro by scripts/sync.mjs
+.klyro/
+src/generated/

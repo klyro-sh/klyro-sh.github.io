@@ -1,0 +1,55 @@
+---
+import { NAV } from "../data/site.ts";
+---
+<header>
+  <div class="wrap bar">
+    <a class="logo" href="/"><img src="/logo.webp" alt="Klyro" width="1145" height="338" /></a>
+    <nav aria-label="Main" class="wide">
+      {NAV.map((l) => <a href={l.href}>{l.text}</a>)}
+    </nav>
+    <button id="theme" type="button" aria-label="Switch between light and dark">
+      <svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="8" fill="none" stroke="currentColor" stroke-width="2" /><path d="M10 2a8 8 0 0 1 0 16z" fill="currentColor" /></svg>
+    </button>
+    <a class="button start" href="/docs/installation/">Get started</a>
+    <details class="menu">
+      <summary>Menu</summary>
+      <nav aria-label="Main, for small screens">
+        {NAV.map((l) => <a href={l.href}>{l.text}</a>)}
+        <a href="/docs/installation/">Get started</a>
+      </nav>
+    </details>
+  </div>
+</header>
+<script>
+  document.getElementById("theme")?.addEventListener("click", () => {
+    const root = document.documentElement;
+    const next = root.dataset.theme === "dark" ? "light" : "dark";
+    root.dataset.theme = next;
+    try { localStorage.setItem("klyro.theme", next); } catch { /* the choice lasts for this page */ }
+  });
+  const menu = document.querySelector<HTMLDetailsElement>(".menu");
+  menu?.addEventListener("click", (e) => { if ((e.target as Element).closest("a")) menu.open = false; });
+  menu?.addEventListener("keydown", (e) => {
+    if (e.key === "Escape" && menu.open) { menu.open = false; menu.querySelector("summary")?.focus(); }
+  });
+</script>
+<style>
+  header { background: var(--nav, var(--bg)); position: relative; z-index: 5; }
+  .bar { display: flex; align-items: center; gap: 20px; min-height: 76px; }
+  .logo { margin-right: auto; display: block; }
+  .logo img { display: block; width: 116px; }
+  :global([data-theme="dark"]) .logo img { filter: invert(1); }
+  .wide { display: flex; gap: 24px; font-size: 16px; }
+  nav a { text-decoration: none; padding: 12px 0; }
+  nav a:hover { text-decoration: underline; }
+  #theme { width: 44px; height: 44px; display: grid; place-items: center; background: none; border: 0; color: inherit; cursor: pointer; }
+  .menu { display: none; }
+  summary { list-style: none; cursor: pointer; min-height: 44px; display: flex; align-items: center; padding: 0 14px; border: 2px solid currentColor; border-radius: 8px; font-weight: 650; }
+  summary::-webkit-details-marker { display: none; }
+  .menu nav { position: absolute; left: 0; right: 0; top: 100%; display: flex; flex-direction: column; padding: 8px max(5vw, 20px) 20px; background: var(--nav, var(--bg)); border-bottom: 2px solid currentColor; font-size: 20px; font-weight: 600; }
+  @media (max-width: 960px) {
+    .wide, .start { display: none; }
+    .menu { display: block; }
+    .bar { gap: 8px; }
+  }
+</style>

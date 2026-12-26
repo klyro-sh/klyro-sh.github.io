@@ -1,0 +1,15 @@
+---
+import Base from "../layouts/Base.astro";
+---
+<Base noindex title="Page not found | Klyro" description="This page does not exist.">
+  <main id="main" class="wrap">
+    <div><h1>This page isn’t here</h1><p>It may have moved when Klyro’s docs changed.</p><a class="button" href="/docs/">Browse the docs</a></div>
+    <img src="/bee.webp" alt="" width="345" height="480" />
+  </main>
+</Base>
+<style>
+  main { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 40px; padding: 64px 0; }
+  h1 { font-size: clamp(34px, 5vw, 56px); margin: 0 0 12px; }
+  p { margin: 0 0 24px; }
+  img { width: 220px; }
+</style>

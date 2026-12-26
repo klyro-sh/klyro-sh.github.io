@@ -1,0 +1,23 @@
+---
+import { BLOB, REPO, SHOP } from "../data/site.ts";
+---
+<footer>
+  <div class="wrap">
+    <img src="/logo.webp" alt="Klyro" width="1145" height="338" loading="lazy" />
+    <a href="/docs/">Docs</a>
+    <a href="/docs/changelog/">Changelog</a>
+    <a href="/docs/report-a-vulnerability/">Report a vulnerability</a>
+    <a href="/docs/contributing/">Contribute</a>
+    <a href={REPO}>GitHub</a>
+    <a href={`${BLOB}LICENSE`}>MIT License</a>
+    <a href={SHOP}>Swag shop</a>
+  </div>
+</footer>
+<style>
+  footer { background: var(--bg); border-top: 1px solid var(--line); font-size: 15px; }
+  .wrap { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 26px; padding: 28px 0; }
+  img { width: 96px; margin-right: auto; }
+  :global([data-theme="dark"]) img { filter: invert(1); }
+  a { padding: 11px 0; }
+  @media (max-width: 700px) { img { flex: 0 0 96px; margin-right: 60%; } }
+</style>
