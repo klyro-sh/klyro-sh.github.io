@@ -1,5 +1,19 @@
 [
  {
+  "file": "changes/klyro-914.md",
+  "type": "change",
+  "text": "Nothing changes for you: the portal looks and works as before. Its own code and tests now find a dropdown by a name instead of by the browser's element, which prepares the portal's own dropdown that comes next.",
+  "date": "2026-12-27",
+  "pull": 917
+ },
+ {
+  "file": "changes/klyro-881.md",
+  "type": "change",
+  "text": "On a window wider than 720px, the Sessions page no longer has the field \"Write to this session\" under the terminal, and the terminal takes its height. Click the terminal and type there; Cmd/Ctrl+Escape stops, as the line under it now says. \"Send a message\" in More still sends several lines. On a phone the field and the keys stay, and a text in the field is kept when the window gets wider and narrower again.",
+  "date": "2026-12-27",
+  "pull": 910
+ },
+ {
   "file": "changes/klyro-844.md",
   "type": "feature",
   "text": "The daily triage now runs Klyro's security and code review on the pull requests it opens in Klyro's repository, as a worker does on a ticket's, and marks one ready only once both passed. `klyro check scan` and `klyro check report` take such a pull request with `--change <change>`; you can run them yourself for one the triage recorded. Klyro does not merge these pull requests because of the results.",
