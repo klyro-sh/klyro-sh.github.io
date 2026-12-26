@@ -14,6 +14,13 @@
   "pull": 903
  },
  {
+  "file": "changes/klyro-894.md",
+  "type": "change",
+  "text": "The log of settings changes (`settings.log`) now also keeps what each setting was before the change and what it is after, for config keys, roles, track switches and track names. Lines written before this update do not have it. No page shows the values yet, and a prompt change still logs only its size.",
+  "date": "2026-12-26",
+  "pull": 902
+ },
+ {
   "file": "changes/klyro-892.md",
   "type": "feature",
   "text": "A manager that writes a brief now sees the open findings on the files the brief names, so a small known problem can be fixed in the pull request that changes the file anyway. `klyro finding list <owner/repo> --brief <file>` prints them; the manager decides which ones fit, and nothing acts on a finding by itself.",
