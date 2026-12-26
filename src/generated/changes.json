@@ -1,5 +1,12 @@
 [
  {
+  "file": "changes/claude-quirky-dirac-ebecvv.md",
+  "type": "feature",
+  "text": "Klyro's website, klyro.sh, now keeps its docs, command and settings reference and changelog up to date by itself. Each change that reaches Klyro's main branch opens a pull request on the website, which merges once the site builds. Nothing changes in how Klyro runs on your machine.",
+  "date": "2026-12-26",
+  "pull": 855
+ },
+ {
   "file": "changes/klyro-837.md",
   "type": "change",
   "text": "The plan for Track Studio now gives it a place of its own beside the Board, which keeps showing tracks only. It will open on the list of your drafts, and on a phone it will be under More. Nothing in the portal changes yet.",
@@ -70,6 +77,13 @@
   "pull": 824
  },
  {
+  "file": "changes/worker-wait-ticket-fresh.md",
+  "type": "fix",
+  "text": "A worker that must wait for another ticket is no longer told that the ticket is \"not a ticket of any track\" or \"is new\" when the runner started it a few minutes ago. `klyro worker waiting ticket` now reads such a ticket from the tracker before it refuses. While Klyro cannot read the tracks from GitHub, the clerk also no longer reports a worker asleep on a ticket because of an out-of-date status.",
+  "date": "2026-12-26",
+  "pull": 823
+ },
+ {
   "file": "changes/worker-wait-decision.md",
   "type": "feature",
   "text": "A worker with nothing left to do until you answer a decision can now say so, with `klyro worker waiting decision <id>`. While the decision is open, Klyro no longer nudges that worker about every 10 minutes or reports it to its manager as idle, which cost a model turn each time. Klyro wakes it when you answer or the decision is withdrawn. If the decision is still open after 12 hours, its manager hears of it.",
@@ -117,12 +131,6 @@
   "text": "Klyro can check a draft of a track before you are asked to review it: missing parts, tickets that wait for each other, acceptance items nobody can test, repositories you cannot push to, and secrets somebody pasted. A draft goes to review only when every check ran and found nothing. No AI model is used, and the secret check needs `gitleaks`. This is groundwork for writing tracks together with Klyro, so there is no command or page for it yet.",
   "date": "2026-12-26",
   "pull": 814
- },
- {
-  "file": "changes/claude-quirky-dirac-ebecvv.md",
-  "type": "feature",
-  "text": "Klyro's website, klyro.sh, now keeps its docs, command and settings reference and changelog up to date by itself. Each change that reaches Klyro's main branch opens a pull request on the website, which merges once the site builds. Nothing changes in how Klyro runs on your machine.",
-  "date": "2026-12-26"
  },
  {
   "file": "changes/klyro-698.md",
