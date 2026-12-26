@@ -1,5 +1,12 @@
 [
  {
+  "file": "changes/klyro-916.md",
+  "type": "feature",
+  "text": "Settings > General > Providers now lets you set the code host of single repos on the page: add, change or remove a repo and save the list with your passkey. No provider setting there needs a terminal any more. GitHub is still the only code host, so nothing changes for your repos today.",
+  "date": "2026-12-27",
+  "pull": 919
+ },
+ {
   "file": "changes/klyro-914.md",
   "type": "change",
   "text": "Nothing changes for you: the portal looks and works as before. Its own code and tests now find a dropdown by a name instead of by the browser's element, which prepares the portal's own dropdown that comes next.",
