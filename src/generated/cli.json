@@ -1616,7 +1616,7 @@
  {
   "name": "klyro triage",
   "description": "Start the triage session for the friction log entries that wait",
-  "usage": "[options]",
+  "usage": "[options] [command]",
   "args": [],
   "options": [
    {
@@ -1628,7 +1628,22 @@
     "description": "turn the triage back on after its stop rule paused it, then start it now (with --if-due, only if it has not run today)"
    }
   ],
-  "commands": []
+  "commands": [
+   {
+    "name": "klyro triage follow",
+    "description": "Record an open pull request as the triage's and label it, for the triage session and the owner",
+    "usage": "[options] <change>",
+    "args": [
+     {
+      "name": "change",
+      "description": "",
+      "required": true
+     }
+    ],
+    "options": [],
+    "commands": []
+   }
+  ]
  },
  {
   "name": "klyro scorecard",
