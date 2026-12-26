@@ -7,6 +7,13 @@
   "pull": 855
  },
  {
+  "file": "changes/klyro-836.md",
+  "type": "feature",
+  "text": "A draft of a track can now name repositories it only reads, such as a library or another service's API, beside the ones it changes. You need read access to those, not push access; no ticket can be for one, and with Linear they do not count toward its one repository. Klyro warns when such a repository is private and the track changes a public one, because published issues and pull requests could carry its name or code. This is groundwork: no command or page uses it yet.",
+  "date": "2026-12-26",
+  "pull": 850
+ },
+ {
   "file": "changes/klyro-837.md",
   "type": "change",
   "text": "The plan for Track Studio now gives it a place of its own beside the Board, which keeps showing tracks only. It will open on the list of your drafts, and on a phone it will be under More. Nothing in the portal changes yet.",
