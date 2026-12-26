@@ -28,6 +28,13 @@
   "pull": 855
  },
  {
+  "file": "changes/klyro-843.md",
+  "type": "feature",
+  "text": "The pull requests and issues the daily triage opens in Klyro's repository now carry the label `klyro:triage`, so you can tell them apart on GitHub. The triage also records each pull request it opens with the new command `klyro triage follow <change>`; run it yourself for one that is open already. The label is for you to see: Klyro does not merge or follow these pull requests because of it.",
+  "date": "2026-12-26",
+  "pull": 854
+ },
+ {
   "file": "changes/klyro-836.md",
   "type": "feature",
   "text": "A draft of a track can now name repositories it only reads, such as a library or another service's API, beside the ones it changes. You need read access to those, not push access; no ticket can be for one, and with Linear they do not count toward its one repository. Klyro warns when such a repository is private and the track changes a public one, because published issues and pull requests could carry its name or code. This is groundwork: no command or page uses it yet.",
