@@ -2180,7 +2180,7 @@
   "commands": [
    {
     "name": "klyro role list",
-    "description": "List the roles with their settings and how long your additions are",
+    "description": "List the roles: what each one does, its settings and how long your additions are",
     "usage": "[options]",
     "args": [],
     "options": [],
@@ -2188,7 +2188,7 @@
    },
    {
     "name": "klyro role show",
-    "description": "Print a role's effective prompt: what Klyro ships, then your additions",
+    "description": "Print what a role does and when to change its settings, then its effective prompt: what Klyro ships, then your additions",
     "usage": "[options] <role>",
     "args": [
      {
