@@ -1,13 +1,11 @@
 name: Deploy to GitHub Pages
 
 # The site is built by Zuke (`./zuke build`), then published to Pages.
-# The build reads the docs and the reference from klyro-sh/klyro, so a daily run
-# is what keeps them current.
+# Klyro's own docs sync merges here too, so a change in klyro-sh/klyro ends in a
+# deploy.
 on:
   push:
     branches: [main]
-  schedule:
-    - cron: "23 3 * * *"
   workflow_dispatch:
 
 # Allow the workflow to publish to GitHub Pages.
