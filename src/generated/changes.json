@@ -7,6 +7,13 @@
   "pull": 866
  },
  {
+  "file": "changes/klyro-852.md",
+  "type": "change",
+  "text": "The Inbox is ready for a new question: whether to merge a pull request of the daily triage, which is on no track. It will show \"Triage\" in place of a track, and your answer will always need your passkey or your Klyro app's key, whatever your signature settings say. Klyro does not ask this question yet; a later update turns it on.",
+  "date": "2026-12-26",
+  "pull": 857
+ },
+ {
   "file": "changes/claude-quirky-dirac-ebecvv.md",
   "type": "feature",
   "text": "Klyro's website, klyro.sh, now keeps its docs, command and settings reference and changelog up to date by itself. Each change that reaches Klyro's main branch opens a pull request on the website, which merges once the site builds. Nothing changes in how Klyro runs on your machine.",
