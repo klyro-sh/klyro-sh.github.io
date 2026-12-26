@@ -1,5 +1,12 @@
 [
  {
+  "file": "changes/klyro-879.md",
+  "type": "fix",
+  "text": "The terminal on the Sessions page no longer has a thick black border. It has a fine edge, rounded corners and more space around the text, in the light and the dark theme, and the read-only screen over Tailscale looks the same. While your keys go to the session, the edge changes to the colour of the line \"Typing into …\".",
+  "date": "2026-12-26",
+  "pull": 904
+ },
+ {
   "file": "changes/klyro-872.md",
   "type": "feature",
   "text": "Settings > Roles now says what each role and helper agent does, in plain words. Open one to read who starts it, what it may do, when another model makes sense and what to add to its prompt. `klyro role list` and `klyro role show` print the same, and both now include the blind pick (`klyro role show blind-pick`).",
