@@ -1,0 +1,2991 @@
+[
+ {
+  "file": "changes/klyro-837.md",
+  "type": "change",
+  "text": "The plan for Track Studio now gives it a place of its own beside the Board, which keeps showing tracks only. It will open on the list of your drafts, and on a phone it will be under More. Nothing in the portal changes yet.",
+  "date": "2026-12-26",
+  "pull": 848
+ },
+ {
+  "file": "changes/board-focus-race.md",
+  "type": "fix",
+  "text": "Klyro's own test of the Board's Escape key no longer fails now and then on a busy machine. The Board itself works as before.",
+  "date": "2026-12-26",
+  "pull": 833
+ },
+ {
+  "file": "changes/klyro-322.md",
+  "type": "change",
+  "text": "SPEC.md now describes Secrets, the planned way to give a worker an API key it can use and never see: you store the key encrypted, sign which hosts it may go to with your passkey, and Klyro adds it to the worker's requests outside the sandbox. The threat model lists the attacks this must stop. Secrets for workers are only specified: nothing of it works yet, and nothing changes in how Klyro runs today.",
+  "date": "2026-12-26",
+  "pull": 831
+ },
+ {
+  "file": "changes/klyro-709.md",
+  "type": "change",
+  "text": "The plan for Track Studio is written down: a page in the portal where you will work out a new track together with Klyro, with the conversation beside the plan, then approve it and publish it. SPEC.md says what the page will do, and docs/design.md how it will look. Nothing in the portal changes yet; later updates build it part by part.",
+  "date": "2026-12-26",
+  "pull": 830
+ },
+ {
+  "file": "changes/klyro-703.md",
+  "type": "feature",
+  "text": "Klyro can record that you approved one exact version of a draft of a track, signed with your Mac's passkey, and tell later whether that approval still counts. A newer version, an edited file or a replaced passkey ends it, and no setting replaces the signature. You can also send a draft back with a reason. This is groundwork for writing tracks together with Klyro, so no command or page uses it yet.",
+  "date": "2026-12-26",
+  "pull": 829
+ },
+ {
+  "file": "changes/remote-setup-named-port.md",
+  "type": "fix",
+  "text": "`klyro remote setup --https-port <port>` now moves Klyro's route to the port you name; it used to keep the old one and ignore yours. After you change `remote.port`, `klyro remote setup` points Klyro's own route at the new port and keeps its Tailscale address, so your devices stay registered. It used to move to another HTTPS port or refuse. A route Klyro did not add, or one that was changed since, is still never removed or replaced.",
+  "date": "2026-12-26",
+  "pull": 828
+ },
+ {
+  "file": "changes/clerk-merge-state.md",
+  "type": "fix",
+  "text": "An approved, green pull request now merges in the same clerk run when only GitHub's answer on whether it can merge was missing. GitHub works that out a few seconds after it is asked, and again after every merge into the base branch. The clerk used to wait 10 minutes for the next run, in which the base could move again and cause conflicts. It now reads such a pull request again up to three times, 5 seconds apart, and checks everything afresh. This adds at most a minute of waiting to a run.",
+  "date": "2026-12-26",
+  "pull": 827
+ },
+ {
+  "file": "changes/flaky-lock-tests.md",
+  "type": "fix",
+  "text": "Two changes made at the same moment in the web app no longer wait on each other's lock to reach the activity log, and two tests that failed at random on a busy machine, one of them often under `klyro prove`, now pass there.",
+  "date": "2026-12-26",
+  "pull": 826
+ },
+ {
+  "file": "changes/prove-queue-own-repo.md",
+  "type": "fix",
+  "text": "Klyro's own tests of the `klyro prove` queue no longer fail one after another when one of them is cut off on a busy machine. `klyro prove` itself works as before.",
+  "date": "2026-12-26",
+  "pull": 825
+ },
+ {
+  "file": "changes/held-finding-accept-text.md",
+  "type": "fix",
+  "text": "When Klyro asks whether to accept a finding the AI review kept, \"Accept as intended\" now says what follows. The AI reviewer never approves a pull request with an accepted finding, so Klyro does not merge it by itself: another account with write access must approve it, or you merge it on GitHub. The question used to say that it could merge once the reviewer approves. What Klyro does after your answer is the same as before.",
+  "date": "2026-12-26",
+  "pull": 824
+ },
+ {
+  "file": "changes/worker-wait-decision.md",
+  "type": "feature",
+  "text": "A worker with nothing left to do until you answer a decision can now say so, with `klyro worker waiting decision <id>`. While the decision is open, Klyro no longer nudges that worker about every 10 minutes or reports it to its manager as idle, which cost a model turn each time. Klyro wakes it when you answer or the decision is withdrawn. If the decision is still open after 12 hours, its manager hears of it.",
+  "date": "2026-12-26",
+  "pull": 822
+ },
+ {
+  "file": "changes/wait-review-summary.md",
+  "type": "fix",
+  "text": "A worker waiting for its PR's review now wakes when the AI reviewer finishes with only a summary comment, as it does when a finding stays open and there is nothing new to say. Before, `klyro worker wait-review` ran to its 30-minute timeout. Only a comment by a reviewer with write access counts, and it is never taken for an approval.",
+  "date": "2026-12-26",
+  "pull": 821
+ },
+ {
+  "file": "changes/flaky-settings-tests.md",
+  "type": "fix",
+  "text": "Two test files of the Settings page no longer fail on a busy machine, so `klyro prove` and CI stop reporting a failure that the pull request did not cause.",
+  "date": "2026-12-26",
+  "pull": 820
+ },
+ {
+  "file": "changes/worktree-add-timeout.md",
+  "type": "fix",
+  "text": "Starting a worker on a busy machine no longer fails because git took over 30 seconds to write the ticket's worktree. Klyro now waits up to 5 minutes for it.",
+  "date": "2026-12-26",
+  "pull": 819
+ },
+ {
+  "file": "changes/text-arabic-letter-mark.md",
+  "type": "fix",
+  "text": "Text from GitHub that holds U+061C, an invisible mark that can change the order in which text shows, is now escaped in the terminal and on the page like the other direction marks. Prompt additions for a role refuse it too.",
+  "date": "2026-12-26",
+  "pull": 818
+ },
+ {
+  "file": "changes/events-unknown-type.md",
+  "type": "fix",
+  "text": "After an update that adds a new kind of event, a manager that was already waiting for events no longer misses them and is no longer told that older events were trimmed. The wait now prints an event of a kind it does not know yet like any other.",
+  "date": "2026-12-26",
+  "pull": 817
+ },
+ {
+  "file": "changes/klyro-697.md",
+  "type": "feature",
+  "text": "Klyro can check a draft of a track before you are asked to review it: missing parts, tickets that wait for each other, acceptance items nobody can test, repositories you cannot push to, and secrets somebody pasted. A draft goes to review only when every check ran and found nothing. No AI model is used, and the secret check needs `gitleaks`. This is groundwork for writing tracks together with Klyro, so there is no command or page for it yet.",
+  "date": "2026-12-26",
+  "pull": 814
+ },
+ {
+  "file": "changes/claude-quirky-dirac-ebecvv.md",
+  "type": "feature",
+  "text": "Klyro's website, klyro.sh, now keeps its docs, command and settings reference and changelog up to date by itself. Each change that reaches Klyro's main branch opens a pull request on the website, which merges once the site builds. Nothing changes in how Klyro runs on your machine.",
+  "date": "2026-12-26"
+ },
+ {
+  "file": "changes/klyro-698.md",
+  "type": "feature",
+  "text": "`klyro ticket block <ticket> --by <ticket>` makes a ticket wait until another one is closed, on GitHub and on Linear. You and your managers can run it; workers and the triage cannot. Managers now use it instead of a raw GitHub call, and no longer need Linear's own page for it. The link shows on the ticket, and you remove it on the tracker's page.",
+  "date": "2026-12-25",
+  "pull": 809
+ },
+ {
+  "file": "changes/klyro-696.md",
+  "type": "feature",
+  "text": "Klyro has a place to keep a track that does not exist yet: a draft with its goal, requirements, risks and tickets, where every change is kept as a revision that never changes. This is groundwork for writing tracks together with Klyro, so there is no command or page for it yet. Drafts live in `drafts/` in Klyro's state folder, only you can open them, and no session can read or change them with its own tools.",
+  "date": "2026-12-25",
+  "pull": 808
+ },
+ {
+  "file": "changes/klyro-805.md",
+  "type": "change",
+  "text": "`klyro prove` now gives each test run of Klyro's own repository 20 minutes instead of 10, so a proof no longer stops at the limit when several workers share one machine. Other repositories keep their own limit, or the default of 10 minutes.",
+  "date": "2026-12-25",
+  "pull": 807
+ },
+ {
+  "file": "changes/klyro-695.md",
+  "type": "change",
+  "text": "SPEC.md now describes Track Authoring, the planned step before a track: you work out an idea with an author session, approve one exact revision with your passkey, and Klyro publishes it as an ordinary track. The threat model lists its attack paths. This is the design only: no command of it works yet, and nothing changes in how Klyro runs today.",
+  "date": "2026-12-25",
+  "pull": 806
+ },
+ {
+  "file": "changes/klyro-803.md",
+  "type": "change",
+  "text": "Sessions no longer get GITHUB_TOKEN or GH_TOKEN from your shell: they use the account gh is signed in to. If you have only a variable, run `gh auth login` once; `klyro doctor` in a terminal tells you and names the command. A repo's build no longer finds these variables in a session. A running session keeps its environment until it is started again.",
+  "date": "2026-12-25",
+  "pull": 804
+ },
+ {
+  "file": "changes/klyro-782.md",
+  "type": "feature",
+  "text": "A standing folder-trust approval (`klyro repo-trust ask`) and the list in `gates.folderTrust` now also cover a repository's workers on Codex CLI, once workers can run there. An approval you signed before this update keeps covering Claude Code only: to cover both, run `klyro repo-trust revoke <repo>` and then `klyro repo-trust ask <repo>`. A repository already on the list is covered on both without a new question. `klyro repo-trust list` shows what each approval covers.",
+  "date": "2026-12-25",
+  "pull": 802
+ },
+ {
+  "file": "changes/klyro-798.md",
+  "type": "fix",
+  "text": "A manager or the daily triage can now open a ticket whose title names one of your own commands, such as `klyro identity`: Klyro no longer refuses `klyro ticket add` and `klyro ticket issue` for it. The title must be in single quotes and the command must run on its own. Running one of your commands stays refused in every session.",
+  "date": "2026-12-25",
+  "pull": 801
+ },
+ {
+  "file": "changes/klyro-759.md",
+  "type": "change",
+  "text": "The groundwork for workers on Codex CLI goes on. Their sessions will sign in from a folder of Klyro's own, not from your `~/.codex`, and need Codex 0.180.0 or newer. `klyro doctor`, the setup wizard and the clerk are ready to check that sign-in and version, and print the command that signs them in. The blind pick and helpers keep using your own Codex sign-in. Nothing you run today changes, and no session runs on Codex yet.",
+  "date": "2026-12-25",
+  "pull": 800
+ },
+ {
+  "file": "changes/klyro-793.md",
+  "type": "fix",
+  "text": "A triage session that has finished no longer blocks every later triage. When the next one is due, Klyro stops the old session once its last turn ended at least an hour ago and nothing in it is still open, then starts the new one; its folder stays. A triage still at work, or one with a line you typed and did not send, is never stopped. When a session has held a due triage back for more than a day, `klyro doctor` and System > Health say why and give the command that ends it.",
+  "date": "2026-12-25",
+  "pull": 799
+ },
+ {
+  "file": "changes/klyro-787.md",
+  "type": "change",
+  "text": "A new worker reads a pull request's text and a failed CI job's log through Klyro's own commands, and no `gh` command runs outside its sandbox any more. A `gh` command that a repository's guide names therefore has no sign-in in a worker: it runs the Klyro command instead, or asks its manager when there is none. To change a part of its pull request's text, a worker saves it to a file with the new `klyro change view --save-body`. A worker that is already running keeps what it could do.",
+  "date": "2026-12-25",
+  "pull": 797
+ },
+ {
+  "file": "changes/klyro-788.md",
+  "type": "feature",
+  "text": "Two reads that managers still did with `gh` now go through Klyro: `klyro ticket text <issue>` prints an issue's text and comments, on GitHub or Linear, and `klyro change repo <owner/repo>` prints a repo's open pull requests, newest first, at most 100, and marks those that come from a fork. Both are for you, a manager and the triage; a worker's session is refused. Other people's text in them is marked as such.",
+  "date": "2026-12-25",
+  "pull": 795
+ },
+ {
+  "file": "changes/klyro-757.md",
+  "type": "change",
+  "text": "When a session cannot be started again because its runtime is gone from the config or could not prepare it, the restore and the stall watchdog now say so, and no longer that tmux failed. The groundwork for workers on Codex CLI goes on: Klyro refuses a message Codex would run as a command, and tells you when such a session stopped at its usage limit or lost its sign-in. No session runs on Codex yet.",
+  "date": "2026-12-25",
+  "pull": 794
+ },
+ {
+  "file": "changes/klyro-789.md",
+  "type": "feature",
+  "text": "The daily triage now opens its issues about Klyro with `klyro ticket issue`, not with `gh`. The issue always goes to the repo in `selfImprovement.repo`, on no track and with no label. Text that looks like a token, a protected file and a file outside the triage's folder are refused, and running the same command again within a day names the open issue instead of opening a second one. You can run the command yourself too; managers and workers cannot.",
+  "date": "2026-12-25",
+  "pull": 792
+ },
+ {
+  "file": "changes/klyro-767.md",
+  "type": "feature",
+  "text": "`klyro brief checkout <ticket>` makes a fresh shallow checkout of the default branch of a ticket's repo in a new folder, `code-<id>` (such as `code-123`, or `code-APP-123` for a Linear ticket), and prints the folder, the branch and the commit. Managers use it in place of `gh repo clone` to check a brief's facts. A symlink in the repo becomes a plain file there, so nothing in a checkout leads to a file outside it.",
+  "date": "2026-12-25",
+  "pull": 791
+ },
+ {
+  "file": "changes/klyro-766.md",
+  "type": "feature",
+  "text": "Klyro can now read a pull request's text and a CI job's log itself: `klyro change view <change> --body` prints the body, and `klyro change checks <change> --log <job>` prints the end of the log of a finished GitHub Actions job, only the failed step's lines when there is one. Add `--skip <n>` to read further back. Workers can use both with your sign-in, as they already could `klyro change view` and `klyro change checks`. The text is marked as other people's, since anyone who can open a pull request can write it.",
+  "date": "2026-12-25",
+  "pull": 790
+ },
+ {
+  "file": "changes/klyro-761.md",
+  "type": "feature",
+  "text": "When Codex CLI asks whether to trust a worker's folder, Klyro now puts the question in your inbox and answers the prompt after your signed answer, as for Claude Code. It asks nothing when the worktree or clone holds Codex settings of its own, and approvals for a whole repository do not count for Codex. On Claude Code, a session at the folder-trust prompt that gets no question now has a note in the clerk's run that says why. No session runs on Codex yet.",
+  "date": "2026-12-25",
+  "pull": 786
+ },
+ {
+  "file": "changes/klyro-752.md",
+  "type": "change",
+  "text": "Klyro's messages, help, README and spec now name the web app's pages as the app does: the Inbox, the Board, and System > Health, Updates and Improve, in place of Decisions, Now and the old page names. The README lists all seven places. Only words change: links, commands and settings work as before.",
+  "date": "2026-12-25",
+  "pull": 785
+ },
+ {
+  "file": "changes/klyro-365.md",
+  "type": "change",
+  "text": "Workers and managers now use Klyro's own commands for pull requests, reviews, checks and issues instead of the GitHub CLI. A new worker can make only two `gh` calls with your sign-in: `gh pr view`, to read a PR's body, and `gh run view`, to read a failed job's log. The other `gh pr`, `gh issue` and `gh run` calls, `gh repo view` and `gh api` no longer run outside its sandbox, so they have no sign-in. Workers that are already running finish as before.",
+  "date": "2026-12-25",
+  "pull": 784
+ },
+ {
+  "file": "changes/klyro-758.md",
+  "type": "change",
+  "text": "Each AI runtime now says which session roles it can run, and Settings > Roles offers a role only those. Codex CLI is set up for workers alone: a manager or the triage will stay refused there, and so will a worker while the sandbox setting is off, which `klyro doctor` now reports as a failure for a worker set to Codex. Nothing you run today changes, and no session runs on Codex yet.",
+  "date": "2026-12-25",
+  "pull": 783
+ },
+ {
+  "file": "changes/klyro-779.md",
+  "type": "feature",
+  "text": "You can now let the coming Klyro mobile app answer and withdraw decisions over Tailscale. When the app asks for it, the approval page says what it may do and your passkey approves it; an app you approved for reading only keeps reading only until then. It can answer only once you also register its signing key in Settings > Access on the Mac. Before you go back to a version older than this feature, see \"Going back to an older Klyro\" in SPEC.md: a much older one cannot read your approved clients.",
+  "date": "2026-12-25",
+  "pull": 781
+ },
+ {
+  "file": "changes/klyro-765.md",
+  "type": "feature",
+  "text": "The coming Klyro mobile app can now answer and withdraw decisions over Tailscale, signed with the key you register for it in Settings > Access on the Mac. Each one shows in System > Activity under the name you gave that key. Nothing changes for you yet: no app can be given this access until a later update.",
+  "date": "2026-12-25",
+  "pull": 780
+ },
+ {
+  "file": "changes/klyro-764.md",
+  "type": "feature",
+  "text": "Klyro can now check a decision answer signed with the signing key of the coming mobile app, and counts it as one signed with your passkey, in `klyro decision verify`, on the pages and for merging. Nothing sends such an answer yet, so you will notice no difference until the app can answer.",
+  "date": "2026-12-25",
+  "pull": 778
+ },
+ {
+  "file": "changes/klyro-775.md",
+  "type": "feature",
+  "text": "On the localhost page, Settings > Access can now register the signing key of the coming Klyro mobile app: paste the line the app shows, compare the fingerprint with the phone's screen, and sign with your passkey. Each key shows at its client, and goes when you revoke the client. The key signs nothing yet.",
+  "date": "2026-12-25",
+  "pull": 777
+ },
+ {
+  "file": "changes/klyro-763.md",
+  "type": "change",
+  "text": "Klyro is ready to list and remove the coming mobile app's signing keys: `klyro remote keys` lists them beside your passkeys, and `klyro remote keys remove <id>` removes one with its client. Revoking a client, or removing the passkey that approved it, ends its key too. When a part of a removal fails, the answer says what remains and which command ends it. No signing key can be registered yet.",
+  "date": "2026-12-25",
+  "pull": 776
+ },
+ {
+  "file": "changes/klyro-463.md",
+  "type": "fix",
+  "text": "Update and Rebuild on the Updates tab now work on your phone: the page asks for its passkey first, where Klyro used to refuse the update. Klyro's own browser check also opens the dialog of every action on a phone now, and fails when one does not fit the screen, or when opening or cancelling it would run anything.",
+  "date": "2026-12-25",
+  "pull": 769
+ },
+ {
+  "file": "changes/klyro-187.md",
+  "type": "change",
+  "text": "Groundwork for the coming mobile app: Klyro's code can now read, check and store the signing key a phone will use to sign for you. Nothing uses it yet, no key can be registered, and nothing changes for you with this update.",
+  "date": "2026-12-25",
+  "pull": 768
+ },
+ {
+  "file": "changes/klyro-753.md",
+  "type": "change",
+  "text": "The dialog that opens for an action, such as Approve merge, Stop or Send a message, now has the look of the rest of the portal. Its buttons and fields are easier to hit on a phone, and a number field has plus and minus buttons, as in Settings. What each action asks, shows, signs and runs is the same.",
+  "date": "2026-12-25",
+  "pull": 762
+ },
+ {
+  "file": "changes/klyro-641.md",
+  "type": "feature",
+  "text": "Klyro can now give a worker on Codex CLI its instructions: the rules, what is different on Codex, and the whole worker playbook, which Settings > Roles shows for a role set to Codex. Such a worker runs its reviewers with `klyro helper`, on Codex when you bound them nowhere else. A helper you bound nowhere sends no code to Codex unless the role that calls it is set to Codex. Workers still cannot run on Codex: that waits for a run with a real Codex.",
+  "date": "2026-12-25",
+  "pull": 760
+ },
+ {
+  "file": "changes/klyro-732.md",
+  "type": "feature",
+  "text": "The Inbox now tells you when a new browser signs in or an MCP client or the mobile app is approved for the first time. The item stays until you press \"It was me\" and sign with your passkey, or revoke the device or client in Settings > Access. A new device over Tailscale cannot confirm itself while you have a browser on Klyro's Mac or a device you confirmed. What was signed in or approved before this update counts as known.",
+  "date": "2026-12-25",
+  "pull": 756
+ },
+ {
+  "file": "changes/klyro-639.md",
+  "type": "feature",
+  "text": "Klyro can now connect its checks to a worker's session on Codex CLI: every tool call Codex reports is checked before it runs, a tool Klyro does not know is refused, and commands that need your sign-in, such as `gh pr view`, go through Klyro's own server. Workers still cannot run on Codex: that waits for a run with a real Codex.",
+  "date": "2026-12-25",
+  "pull": 755
+ },
+ {
+  "file": "changes/klyro-749.md",
+  "type": "change",
+  "text": "Klyro asks you about an AI review finding once. When you answer \"fix\", that answer stands on later pushes too: the clerk tells the worker and the manager so, instead of asking you again on every new head. You are asked again only when the finding's severity rose, or when the manager says that it cannot be fixed as asked (`klyro decision ask-again`); the question then names your earlier answer and the reason. Your newest answer about a finding is the only one Klyro acts on.",
+  "date": "2026-12-25",
+  "pull": 754
+ },
+ {
+  "file": "changes/klyro-687.md",
+  "type": "change",
+  "text": "A switch in Settings, of a track or of the config, no longer changes at once. A press brings the change into the bar at the bottom, with its command, and Save sends it, with the same question and passkey as before. Reset of a switch and of the Linear mapping work the same way. If you leave Settings with unsaved changes, the page asks first. Pausing a track now takes two presses: the switch, then Save.",
+  "date": "2026-12-25",
+  "pull": 751
+ },
+ {
+  "file": "changes/klyro-746.md",
+  "type": "change",
+  "text": "A pull request that waits in review with no approval is no longer an item in your Inbox, since only its manager and worker can move it. Klyro tells the manager, reminds it once after 20 minutes, and names the pull request on the Health page if it still waits 20 minutes later, or at once when no manager is listening. While a question about a review finding waits for your answer, Klyro leaves the pull request alone. The Health check now says \"3 stalled\" instead of \"3 stalled session(s)\".",
+  "date": "2026-12-24",
+  "pull": 750
+ },
+ {
+  "file": "changes/klyro-745.md",
+  "type": "fix",
+  "text": "A worker whose ticket is on Linear can now name a Linear issue, such as ABC-12, as the follow-up of a review finding it defers. The pull request shows it as \"Deferred to `ABC-12`\" instead of a GitHub number that could link to an unrelated issue. Klyro refuses an id of another team, the ticket's own id, and wording that would close the follow-up or link the pull request to it, since a pull request linked to two issues is not merged.",
+  "date": "2026-12-24",
+  "pull": 748
+ },
+ {
+  "file": "changes/klyro-705.md",
+  "type": "feature",
+  "text": "`klyro worker follow-up` lets a worker open an issue for work it leaves out, in the repo and tracker of its own ticket, GitHub or Linear. The issue opens under your login, says that a Klyro session wrote its text, and is on no track and has no klyro label, so nothing starts on it until a manager adds it. Text that looks like a token or holds one of Klyro's own marks is refused, and running the same command again names the first issue instead of opening a second. Workers are not told to use it yet.",
+  "date": "2026-12-24",
+  "pull": 747
+ },
+ {
+  "file": "changes/klyro-708.md",
+  "type": "feature",
+  "text": "Settings > Access now lists the clients you approved to use Klyro, MCP clients and the mobile app, beside the signed-in devices: what each may do, when you approved it and when it was last seen. Revoke ends one client's access at once, signed with your passkey, from a phone too while full access over Tailscale is on. Until now only a terminal on Klyro's machine could do this.",
+  "date": "2026-12-24",
+  "pull": 744
+ },
+ {
+  "file": "changes/klyro-714.md",
+  "type": "feature",
+  "text": "The System page has a new tab, Activity: who made each of your recent changes. Each line says what was done, when, whether on Klyro's Mac, over Tailscale or with a `klyro` command in a terminal, on which device, whether a passkey signed it, and whether it failed. Filter the list by where a change was made and by device. It is a recent history, not a complete one, and over Tailscale it shows only with `remote.full` on.",
+  "date": "2026-12-24",
+  "pull": 743
+ },
+ {
+  "file": "changes/klyro-630.md",
+  "type": "feature",
+  "text": "Klyro can now build the command line and the settings file a worker needs to start, resume and be restored on Codex CLI. Workers still cannot run on Codex: the checks before each command are not connected yet. A repository with a Codex configuration of its own (`.codex/config.toml`, hooks, rules or agents) will be refused there. A role bound to a Codex runtime can now have an effort level: `low`, `medium`, `high` or `xhigh`.",
+  "date": "2026-12-24",
+  "pull": 742
+ },
+ {
+  "file": "changes/klyro-679.md",
+  "type": "change",
+  "text": "Settings has one Save, in a bar at the bottom of the page, in place of a Save in each row. The bar shows the change you edited last with the command it runs, lists your other unsaved changes, and saves only the one it shows, with the same question and passkey as before. Each changed row has an Undo. Switches still change at once.",
+  "date": "2026-12-24",
+  "pull": 741
+ },
+ {
+  "file": "changes/klyro-731.md",
+  "type": "feature",
+  "text": "A change you make by typing a `klyro` command in a terminal, such as `klyro ticket status`, `klyro session stop` or `klyro away on`, now leaves a line in `activity-log.jsonl`, as a change in the web app does. The line says which command it was, what it was done to and whether it worked, never a value, a message or a reason. Commands that sessions and scheduled jobs run, commands that only read, and commands from a script with no terminal leave no line.",
+  "date": "2026-12-24",
+  "pull": 740
+ },
+ {
+  "file": "changes/klyro-730.md",
+  "type": "feature",
+  "text": "`klyro worker issue` prints a ticket's title, text and all its comments, on GitHub and on Linear. A worker can use it to read its own ticket or another one with your sign-in, outside its sandbox, and it changes nothing. Lines other people wrote are marked and escaped, a commenter from outside your Linear workspace is marked as external, and the brief is left out, as only `klyro brief show` checks its review. Nothing is printed when a part cannot be read. Workers are not told to use it yet.",
+  "date": "2026-12-24",
+  "pull": 739
+ },
+ {
+  "file": "changes/klyro-626.md",
+  "type": "feature",
+  "text": "Approving a merge in the web app now takes a touch of your passkey each time, also on a track that does not require signatures. It holds for the Approve merge button and for your answer to a merge question, on the localhost page and over Tailscale, where the device's own passkey signs. Nothing changes while the Mac has no passkey, and the terminal commands ask for none. Typing into sessions stays as it is.",
+  "date": "2026-12-24",
+  "pull": 738
+ },
+ {
+  "file": "changes/klyro-637.md",
+  "type": "feature",
+  "text": "`klyro doctor` now tries Codex's sandbox when you bind the worker role to a Codex runtime. It runs a small program on throwaway files in Klyro's state folder and says whether Codex kept it to what a worker may do. Workers still cannot run on Codex; this is one of the checks that has to be in place first. If the check fails, doctor says what to do next.",
+  "date": "2026-12-24",
+  "pull": 737
+ },
+ {
+  "file": "changes/klyro-711.md",
+  "type": "feature",
+  "text": "Klyro now keeps a log of who made each change in the web app: the localhost page or the Tailscale page, the device that was signed in, and whether a passkey signed it. It covers settings, answers, sessions, tickets, tracks and the other actions, and it never holds a value, a message or a token. The log is `activity-log.jsonl` in Klyro's state folder; a page that shows it comes next. Changes from the terminal are not in it yet.",
+  "date": "2026-12-24",
+  "pull": 736
+ },
+ {
+  "file": "changes/klyro-701.md",
+  "type": "feature",
+  "text": "`klyro ticket signatures <ticket>` says whether the branch a ticket's pull requests go to requires signed commits. When GitHub does not say, for example because your sign-in may not read the branch's protection, it answers \"not known\" with the reason, never \"not required\". A manager can ask it before its workers commit unsigned; a worker cannot run it.",
+  "date": "2026-12-24",
+  "pull": 735
+ },
+ {
+  "file": "changes/klyro-614.md",
+  "type": "feature",
+  "text": "`klyro change comments <change>` prints the comments of a pull request and the texts of its reviews, where the AI reviewer's summary is. It uses your sign-in outside the worker's sandbox and changes nothing. Each line other people wrote is marked and escaped, a hidden comment is shown as hidden, and nothing is printed when a part cannot be read. `klyro worker wait-review` now sends a worker to this command and `klyro change threads` when a review lands.",
+  "date": "2026-12-24",
+  "pull": 734
+ },
+ {
+  "file": "changes/klyro-686.md",
+  "type": "change",
+  "text": "Settings, Access has no boxes and no table any more: signing out, your signed-in devices, the passkey, remote access and each device's passkey are quiet rows like every other setting, with the button at the right. The command a button runs, and the long explanations, are one press away under More. What needs your eye, such as a route that is not in place, always shows. On a phone every button and link is high enough for a thumb. What each button does, asks and signs is the same.",
+  "date": "2026-12-24",
+  "pull": 733
+ },
+ {
+  "file": "changes/klyro-682.md",
+  "type": "change",
+  "text": "In Settings the tracks, the roles, the config file and History no longer stand in boxes: each track and role is a line you press to open, and History is a plain list as long as it is. The theme is now the first row of General, a choice of System, Light or Dark that applies at once. On a phone every line, button and field in these sections is high enough for a thumb. Access keeps its boxes for now.",
+  "date": "2026-12-24",
+  "pull": 729
+ },
+ {
+  "file": "changes/klyro-678.md",
+  "type": "change",
+  "text": "In Settings each setting is now one quiet row: its name and one sentence at the left, its control at the right. What you must see still shows at once: a changed value, a gate looser than its default, and the warning beside Save. The rest of the help, the default, the command of a switch, Reset and Link are one press away under More. Whole numbers have a minus and a plus button, which change the draft only; you still press Save. On a phone every button and link in these rows is high enough for a thumb.",
+  "date": "2026-12-24",
+  "pull": 685
+ },
+ {
+  "file": "changes/klyro-634.md",
+  "type": "change",
+  "text": "Klyro can now turn its security rules for a worker into a permission profile for Codex CLI: which files are closed, which folders are writable and which hosts are allowed. This is a step towards running workers on Codex, which still runs none, so nothing changes for you today. Doctor and the refusal to start a session on Codex no longer say that it lacks `file-deny-rules`.",
+  "date": "2026-12-24",
+  "pull": 684
+ },
+ {
+  "file": "changes/klyro-680.md",
+  "type": "change",
+  "text": "On a phone, Settings now opens as a list of its sections, each with a line on what it holds. A section is a screen of its own, and one Back leads to the list again, at the row you came from. \"Find a setting\" is on the list. A draft stays while you move around or turn the phone. On a wider window nothing changes.",
+  "date": "2026-12-24",
+  "pull": 683
+ },
+ {
+  "file": "changes/klyro-461.md",
+  "type": "change",
+  "text": "The sections of Settings are now tabs under the heading, with \"Find a setting\" at its right, in place of the side menu. \"Sessions & roles\" is now Roles and \"Recent changes\" is History. The daily triage's settings moved from Feedback to Housekeeping, and an old link to Feedback opens it there. A draft still stays while you look at another tab.",
+  "date": "2026-12-24",
+  "pull": 681
+ },
+ {
+  "file": "changes/klyro-171.md",
+  "type": "change",
+  "text": "Settings no longer has a list that edits every key as raw text. The Linear team mapping (`providers.linear`) has its own row with four fields in General, under Providers. Each runtime's settings are in Safety, which also adds and removes a runtime; to set all runtimes at once, run `klyro config set runtimes '<JSON>'` in a terminal. The section \"Config file\" takes the list's place: it shows where your config file is and what it holds, and changes nothing. A failed Linear check in Health links to the mapping.",
+  "date": "2026-12-24",
+  "pull": 677
+ },
+ {
+  "file": "changes/klyro-672.md",
+  "type": "fix",
+  "text": "The portal is easier to use on a phone. Tabs, checkboxes with their labels, the links under Related, \"Details\" on Memory, \"Last update\" on Updates and the terminal's find buttons are now high enough for a thumb, and an iPhone no longer zooms in when you tap a field. Pages get a little longer on a phone; nothing changes on a wider screen. Klyro's browser check now also goes through the whole portal by touch, so a control that is too low fails it. The controls on Settings follow in a later change.",
+  "date": "2026-12-24",
+  "pull": 676
+ },
+ {
+  "file": "changes/klyro-496.md",
+  "type": "feature",
+  "text": "A Health warning that a setting fixes now links to that setting's row: passkey sign-in, the sandbox, the checks App's id, the snapshot folder and a runtime's command. An open decision in the Inbox links to the settings that can change when Klyro asks it. The gates (auto merge, new dependencies, passkey answers, results, messages to people, breaking changes and folder trust) moved from All settings to Settings > Safety, under \"What Klyro asks you first\". A session can no longer post a decision under the name \"clerk\".",
+  "date": "2026-12-24",
+  "pull": 675
+ },
+ {
+  "file": "changes/klyro-179.md",
+  "type": "feature",
+  "text": "Settings > Access now says whether each passkey's key is classical or quantum-safe, with its algorithm: on the Passkey card, under Device passkeys and under Signed-in devices. Nothing needs to be done now: a classical key works as before, and most devices cannot make another kind yet. To replace one later, use Replace for the Mac's passkey; for a device's, remove it under Device passkeys and register the device again with a new code. The page names what that costs first.",
+  "date": "2026-12-24",
+  "pull": 674
+ },
+ {
+  "file": "changes/klyro-189.md",
+  "type": "feature",
+  "text": "The server is ready for the coming Klyro mobile app to sign in and read over Tailscale: the board, decisions, settings, sessions and their screens. The app asks in the phone's browser, and you approve it there with your passkey. It can answer and change nothing yet. The approval page says when a client uses the app's address, and that Klyro cannot check that it is the app. `klyro identity clients` now shows whether each client is the mobile app or an MCP client, and `revoke` ends its access.",
+  "date": "2026-12-24",
+  "pull": 671
+ },
+ {
+  "file": "changes/klyro-667.md",
+  "type": "change",
+  "text": "A worker's `gh` call takes no `--attach`, the option that uploads an image or a video: no playbook uses the option. The guard refuses such a call and tells the worker to describe the picture in the text, or to name the file if it is in the repository. Nothing changes for managers, the triage or your own `gh`. Sessions that already run get the rule with the update.",
+  "date": "2026-12-24",
+  "pull": 670
+ },
+ {
+  "file": "changes/klyro-636.md",
+  "type": "change",
+  "text": "A session that was started before this update cannot be restored afterwards: start it again, since the settings of every session change. The reason is a step towards running sessions on Codex CLI, which still runs none. They will get a folder of their own, `codex-home` in Klyro's state folder, with their own sign-in, so your Codex hooks, servers and sign-in stay out of them. No session may read that sign-in or change that folder. Klyro no longer looks at the session files in your own Codex folder.",
+  "date": "2026-12-24",
+  "pull": 669
+ },
+ {
+  "file": "changes/klyro-121.md",
+  "type": "feature",
+  "text": "Your own MCP client on this machine can now take back an open decision, with the new tool `decision_withdraw`. Your client shows you a dialog with the question, the reason and a code, and only typing the code withdraws the decision; the model does not get the code. A client that cannot show such a dialog, and any client over HTTP, does not get the tool. Decisions that need your signature, and the clerk's own questions, stay on the Decisions page.",
+  "date": "2026-12-24",
+  "pull": 668
+ },
+ {
+  "file": "changes/klyro-653.md",
+  "type": "feature",
+  "text": "The Inbox now ends with \"Moving without you\": up to five tickets that are being built or reviewed and need nothing from you, each a link to the ticket on the Board. With nothing waiting, the page shows the Klyro bee, says that Klyro asks here when it needs you, and links to what shipped.",
+  "date": "2026-12-24",
+  "pull": 666
+ },
+ {
+  "file": "changes/klyro-175.md",
+  "type": "feature",
+  "text": "Settings, Access lists the devices signed in to Klyro. Revoke signs one out at once and asks it for a code next time; \"Sign out everywhere\" ends every session. Open streams and terminals now end with their session. A lost device's passkey can still sign: remove it separately, under Passkey or Remote access. Approved MCP clients keep their access until `klyro identity clients revoke`, the removal of the passkey that approved them, or a reset.",
+  "date": "2026-12-24",
+  "pull": 665
+ },
+ {
+  "file": "changes/klyro-657.md",
+  "type": "feature",
+  "text": "On a phone the Board now starts with a track picker and shows the stages under each other, over all tracks or the one you pick, with every ticket that needs you first. A picked track's options are buttons at the bottom of the page. With all tracks shown, a line there names each track that is paused or whose manager is not at work, and Run runner, Run clerk and \"Add a track\" stand under it. On a wider window nothing changes.",
+  "date": "2026-12-24",
+  "pull": 664
+ },
+ {
+  "file": "changes/klyro-495.md",
+  "type": "feature",
+  "text": "Settings > Safety now lists every AI runtime you configured, each with its own settings, and lets you add one with a form or remove one, signed with your passkey. A runtime in use cannot be removed: the page links to each setting that names it. In a terminal, `klyro config set runtimes.<id> null` removes one. Sessions & roles has rows for the default runtime and the blind pick's model.",
+  "date": "2026-12-24",
+  "pull": 663
+ },
+ {
+  "file": "changes/klyro-659.md",
+  "type": "change",
+  "text": "A worker now names its branch when it opens a pull request: `gh pr create --head <branch> …`. Before, `gh` worked out the branch from the state of the worktree; a worker always knows its branch, so `gh` now depends on less of what is in there. The guard refuses a worker's call without it and shows how to write it. Sessions that already run get the rule with the update.",
+  "date": "2026-12-24",
+  "pull": 662
+ },
+ {
+  "file": "changes/klyro-633.md",
+  "type": "change",
+  "text": "Klyro can now read the session files Codex CLI keeps: how many tokens each reply used, when the session last worked and which conversation to resume. This is a step towards running sessions on Codex, which still runs none, so no report changes. It opens only the files in Codex's `sessions` folder, never your sign-in, and of your own Codex sessions it reads only the first line, to see that they are not Klyro's.",
+  "date": "2026-12-24",
+  "pull": 661
+ },
+ {
+  "file": "changes/klyro-611.md",
+  "type": "feature",
+  "text": "On the Sessions page you can write to the open session in a field under its terminal: Enter or Send sends it at once. On a phone, five keys its keyboard lacks (Esc, Ctrl C, Up, Down, Enter) stand above the field, and the terminal is lower so they show together. A message sent from any page is no longer typed onto a line that already stands in the session's input box: Klyro types nothing and says why. `klyro session send` works as before.",
+  "date": "2026-12-24",
+  "pull": 660
+ },
+ {
+  "file": "changes/klyro-453.md",
+  "type": "change",
+  "text": "The page behind Board is now headed Board and shows one row per track: what is up next, building, in review and shipped. Blocked, held and done tickets stand behind a count that opens in place, a ticket that needs you always shows, and each track says when it last merged. A track's buttons are in one Options menu, and \"Add a track\" is a button at the top. The sessions table and the health summary are gone from this page: see Sessions and System.",
+  "date": "2026-12-24",
+  "pull": 658
+ },
+ {
+  "file": "changes/klyro-655.md",
+  "type": "change",
+  "text": "A card on the board now shows only the ticket's title and its state in words, such as \"Building\" or \"Stalled 41 min\", and stands out when the ticket needs you. A click opens the ticket beside the board instead of leaving for the tracker, with where it stands, what comes next, every action and every link in one place. Put on hold is a button of its own. The card's menu and flags are gone, and the address of an open ticket can be kept or shared.",
+  "date": "2026-12-24",
+  "pull": 656
+ },
+ {
+  "file": "changes/klyro-643.md",
+  "type": "feature",
+  "text": "The Inbox now shows everything that needs you, each thing once: beside your open decisions also stalled managers, sign-ins that ran out, folder-trust prompts, merges to approve, stuck reviews and failed setup checks, each with its buttons. The number beside Inbox and in the tab's title counts all of it, and \"Needs you\" is gone from Now. A folder-trust prompt you already answered no longer shows as new while the clerk acts on it.",
+  "date": "2026-12-24",
+  "pull": 654
+ },
+ {
+  "file": "changes/klyro-452.md",
+  "type": "feature",
+  "text": "The Decisions page is now the Inbox: a list of short questions beside the one you opened, with its options first and what Klyro checked below. On a phone a tap opens the question as its own screen with full-width buttons. After an answer the question stays open until you press \"Next question\", and \"Past answers\" replaces the checkbox for past decisions. A link with `?id=` opens its decision, a past one too. The other \"Needs you\" items stay on Now.",
+  "date": "2026-12-24",
+  "pull": 652
+ },
+ {
+  "file": "changes/klyro-460.md",
+  "type": "change",
+  "text": "The Improve tab of System now opens with what waits, such as \"3 problems wait for triage\", and what the last triage run did. The problems that got in your sessions' way come first, then the findings, where Promote is now called Make a ticket. Handled entries, triage runs, the weekly scorecard and the memory digest are one click away.",
+  "date": "2026-12-24",
+  "pull": 651
+ },
+ {
+  "file": "changes/klyro-469.md",
+  "type": "change",
+  "text": "Nothing changes in how Klyro works for you. The test suite that every code host must pass now also runs against a code host that lives only in memory, not just GitHub's. This shows that the suite asks for nothing only GitHub can give, and gives whoever adds a second code host a complete example to read.",
+  "date": "2026-12-24",
+  "pull": 650
+ },
+ {
+  "file": "changes/klyro-494.md",
+  "type": "feature",
+  "text": "Remote access, the web app's port and passkey sign-in now have rows under Settings > Access, and the runner's interval and the providers under General, each with its help, default and a link. They left All settings. Whether remote access is on, its login and the code hosts are only shown there: use Set up and Turn off, or the command on the row. A new remote port counts only once you turn remote access off and set it up again; if the address changes, each device registers its passkey again. A new web app port needs a restart of klyro inbox serve.",
+  "date": "2026-12-24",
+  "pull": 649
+ },
+ {
+  "file": "changes/klyro-640.md",
+  "type": "change",
+  "text": "Klyro no longer stops a stalled session that it cannot start again. When the session's AI runtime is no longer in your config, the automatic restart leaves the session running and tells you, where before it ended the session first. The rest is groundwork for sessions on other AI runtimes, and changes nothing for your Claude Code sessions.",
+  "date": "2026-12-24",
+  "pull": 648
+ },
+ {
+  "file": "changes/klyro-629.md",
+  "type": "feature",
+  "text": "Klyro has a new internal server, `klyro outside-commands`, that will let a worker on Codex push, read its pull request and report its checks without opening its sandbox. It runs only the commands a worker on Claude Code may already run outside the sandbox, after the same checks. Nothing uses it yet: workers still run on Claude Code only, and you have nothing to set.",
+  "date": "2026-12-24",
+  "pull": 647
+ },
+ {
+  "file": "changes/klyro-178.md",
+  "type": "feature",
+  "text": "Your MCP client can use Klyro from another device. This works only while passkey sign-in is on (`identity.signIn`), and needs remote access. Run `klyro mcp --install --http` here and the line it prints on the other device, then approve the client on the page that opens. It reads tracks, tickets and decisions, and can record findings and friction entries, within the scopes you approve. `klyro identity clients` lists your clients and when each was last seen; `klyro identity clients revoke <id>` removes one.",
+  "date": "2026-12-24",
+  "pull": 646
+ },
+ {
+  "file": "changes/klyro-631.md",
+  "type": "change",
+  "text": "Klyro can now read Codex CLI's screen: whether its input box is empty, which menu waits, and whether it hit its usage limit. This is a step towards running sessions on Codex, which still runs none. When Klyro is not sure the input box is empty, it types nothing, and it leaves Codex's folder-trust prompt to you. Nothing changes for your Claude Code sessions.",
+  "date": "2026-12-24",
+  "pull": 645
+ },
+ {
+  "file": "changes/klyro-590.md",
+  "type": "feature",
+  "text": "You can now see which helper agents ran through `klyro helper`, such as a code reviewer on Codex: `klyro stats --helpers` shows the runtime, how long the runs took, and which failed, were stopped or were refused. The token cost report and the scorecard name those runs as spend Klyro cannot know. Runs from before this update are not listed.",
+  "date": "2026-12-24",
+  "pull": 644
+ },
+ {
+  "file": "changes/klyro-467.md",
+  "type": "change",
+  "text": "Nothing changes in how Klyro works for you. The test suite that every code host must pass now also covers the reads of reviews, held findings, branch protection, the changes of many tickets, CI runs and their artifacts, so support for a second code host can be checked against all that Klyro relies on.",
+  "date": "2026-12-24",
+  "pull": 642
+ },
+ {
+  "file": "changes/klyro-603.md",
+  "type": "change",
+  "text": "The Now page also lists a decision you answered when the answer still lacks the passkey signature it needs, so it no longer drops out of \"Needs you\" while it waits for you. A manager at its folder-trust prompt shows there once, not twice. The API now gives each \"Needs you\" item an id, a short label and a plain title, and has a new count of what waits for you (`GET /now/waiting`), ready for the coming Inbox page.",
+  "date": "2026-12-24",
+  "pull": 638
+ },
+ {
+  "file": "changes/klyro-628.md",
+  "type": "change",
+  "text": "Klyro's guard can now read tool calls from Codex CLI, a step towards running sessions on it. Codex still runs no sessions, and nothing changes for your Claude Code sessions. When the guard cannot read or check a call from any runtime but Claude Code, it refuses the call instead of letting it run.",
+  "date": "2026-12-24",
+  "pull": 635
+ },
+ {
+  "file": "changes/klyro-214.md",
+  "type": "change",
+  "text": "Both pages, localhost and Tailscale, now ask for your passkey by default. The first sign-in needs a code: run `klyro identity code` in a terminal outside Klyro sessions. The Tailscale page has its sign-in screen now. Your own scripts that call the API are refused. A config that says false stays off: `klyro config set identity.signIn true` turns sign-in on, `klyro config set identity.signIn false` turns it off. If you start the inbox by hand, restart it. `klyro doctor` says where you stand.",
+  "date": "2026-12-24",
+  "pull": 627
+ },
+ {
+  "file": "changes/klyro-601.md",
+  "type": "change",
+  "text": "With passkey sign-in on, a program that wants access to Klyro as an MCP client now sends you to an approval page, on localhost and over Tailscale. It shows the name the program gives itself, which Klyro does not check, where your answer goes, and what it may read or add. A new client needs your passkey. Approve only what you started a moment ago; for anything else, close the page. Approved clients cannot use Klyro yet: that comes with a later update.",
+  "date": "2026-12-24",
+  "pull": 625
+ },
+ {
+  "file": "changes/klyro-454.md",
+  "type": "change",
+  "text": "The Sessions page is a list and its detail. Each row says what a session works on, by its ticket's title, and what it does, in words; the terminal opens beside the list, or as its own screen on a phone. The heading shows how many workers run. Find, Stop and a More menu (peek, message, choose, copy the attach command) are above the terminal. The terminal keeps at least 80 columns and scrolls sideways, so looking from a phone no longer shrinks a session for everyone.",
+  "date": "2026-12-24",
+  "pull": 623
+ },
+ {
+  "file": "changes/klyro-468.md",
+  "type": "change",
+  "text": "Nothing changes in how Klyro runs. The checks that every code host must pass now also cover what Klyro writes: opening, editing, merging and commenting on a pull request, setting statuses, answering review threads and re-running CI. A new code host that repeats a write after a lost answer, or merges another commit than the one checked, now fails them.",
+  "date": "2026-12-24",
+  "pull": 622
+ },
+ {
+  "file": "changes/klyro-459.md",
+  "type": "change",
+  "text": "The Health tab of System now opens with the result, such as \"One check fails, 18 pass\". What needs you comes first, with its button. The checks that pass are in groups you can open, and every maintenance action is a row with a Run button.",
+  "date": "2026-12-24",
+  "pull": 619
+ },
+ {
+  "file": "changes/klyro-542.md",
+  "type": "feature",
+  "text": "Settings > Sessions & roles now shows and sets which AI runtime each read-only helper agent (the brief, code and security reviewers, and the premise checker) runs on, with your passkey as for a session's runtime. `klyro role list` names the runtime of a helper you bound to one. Both also name the model such a helper really runs with: when its runtime does not have the model Klyro ships for it, they say \"runtime's default\".",
+  "date": "2026-12-24",
+  "pull": 598
+ },
+ {
+  "file": "changes/klyro-612.md",
+  "type": "feature",
+  "text": "`klyro change reviews <change>` prints each reviewer's newest verdict on a pull request, whether it counts, and whether the head is approved by the same rule the clerk merges by. A worker or manager can check an approval with one command, which uses your sign-in outside the worker's sandbox and changes nothing. With more than 100 reviewers with write access it says that the approval is not known.",
+  "date": "2026-12-23",
+  "pull": 632
+ },
+ {
+  "file": "changes/klyro-618.md",
+  "type": "fix",
+  "text": "A ticket held for your merge approval no longer gets stuck when its PR goes stale. After a conflict, a new push or requested changes, the clerk moves it back to review, so its worker is woken when a review asks for changes, and it asks you again when the PR is ready and still needs your answer. The Now page shows \"waits for your merge approval\" only while a question really waits for you. While a ticket is held after your \"Hold it\", no newer version of its PR merges without your answer about it, also with autoMerge on.",
+  "date": "2026-12-23",
+  "pull": 621
+ },
+ {
+  "file": "changes/klyro-615.md",
+  "type": "change",
+  "text": "Klyro sessions no longer load an MCP server at `/mcp` on a `ts.net` host, or at any path on Klyro's own localhost port (`inbox.port`). They use the `klyro` command instead, so what they write carries their own name. This prepares MCP over HTTP, which is not there yet: klyro-sh/klyro#178 brings it. A session started before this update cannot be restored after a reboot until you start it again.",
+  "date": "2026-12-23",
+  "pull": 620
+ },
+ {
+  "file": "changes/klyro-364.md",
+  "type": "feature",
+  "text": "A worker can read the review threads of a pull request with `klyro change threads`, and answer and resolve threads on its ticket's own open pull request with `klyro change reply` and `klyro change resolve`. All three use your sign-in outside the worker's sandbox. The two writes act only on a pull request you opened from the worker's branch. A reply that looks like it holds a token, posts a ticket's result or accepts a review finding is refused.",
+  "date": "2026-12-23",
+  "pull": 617
+ },
+ {
+  "file": "changes/klyro-456.md",
+  "type": "feature",
+  "text": "Shipped shows what a merge did without opening GitHub. Click a row, and its details open beside the list: what changed in plain words, how long it took, the AI review, the checks, the size, your approval and what comes next, with links to the pull request, the ticket and the track. The heading counts the week's merges, each day has its count, and a Track filter shows one track. On a wide window the newest item is open when you arrive.",
+  "date": "2026-12-23",
+  "pull": 616
+ },
+ {
+  "file": "changes/klyro-594.md",
+  "type": "fix",
+  "text": "When Pi is installed but crashes or hangs, `klyro doctor`, the Health page and `klyro local-ask` now say so instead of telling you to install it. With Linear, Klyro's sessions can no longer name the folder of brief review receipts in a command, so a session cannot easily mark a brief as your own edit by hand.",
+  "date": "2026-12-23",
+  "pull": 610
+ },
+ {
+  "file": "changes/klyro-583.md",
+  "type": "change",
+  "text": "The System page has one heading above its tabs, and the Updates tab now says its state first: up to date, changes ready, needs a rebuild, updating, or cannot update from here. What an update brings shows only when there is something, and the installed changes are listed by day.",
+  "date": "2026-12-23",
+  "pull": 609
+ },
+ {
+  "file": "changes/klyro-215.md",
+  "type": "change",
+  "text": "With passkey sign-in on, the Tailscale page now shows its own sign-in screen instead of staying locked. A passkey Klyro has no device record for signs in once with a code from `klyro identity code`. A new device registers there with a code from `klyro remote enroll`, or from Settings, Access on the localhost page. Sign out is in Settings, Access, and on More when the full portal is off. Sign-in stays off by default. \"Try again\" buttons are now the normal size.",
+  "date": "2026-12-23",
+  "pull": 608
+ },
+ {
+  "file": "changes/klyro-458.md",
+  "type": "change",
+  "text": "The Memory page shows what each fact says first. Your rulings stand in a group of their own, above what sessions saved, and a fact's id, dates, sessions and counts are one click away under Details. The search answers as you type, so the Filter button is gone. Add owner ruling is now \"Add a ruling\" and opens a form in the page; your passkey still signs exactly the text the dialog shows.",
+  "date": "2026-12-23",
+  "pull": 607
+ },
+ {
+  "file": "changes/klyro-466.md",
+  "type": "feature",
+  "text": "The web app shows each track by its short name, such as \"portal redesign\", in place of its ref and full issue title: on Now, Sessions, Shipped, decisions, Settings and the Related links. Point at a name to see the ref. A new Rename button beside Pause on Now sets a track's name; leave it empty to go back to the one from the issue title. The dialogs that pause, resume or remove a track show both the name and the ref.",
+  "date": "2026-12-23",
+  "pull": 606
+ },
+ {
+  "file": "changes/klyro-519.md",
+  "type": "feature",
+  "text": "A worker can re-run the failed CI of its ticket's own open pull request with `klyro change rerun`, and comment on that pull request with `klyro change comment`. Both use your sign-in outside the worker's sandbox and act only on a pull request you opened from the worker's branch. Each CI run is re-run at most 3 times; after that the worker asks its manager. A comment that looks like it holds a token, posts a ticket's result or accepts a review finding is refused.",
+  "date": "2026-12-23",
+  "pull": 605
+ },
+ {
+  "file": "changes/klyro-596.md",
+  "type": "feature",
+  "text": "Managers now hear about two waits nobody reported before: a ticket with no brief that holds up other tickets, also across tracks, and a held ticket whose last blocker closed. Each comes once, as an event to the ticket's own manager; you get no extra question. Managers also record what a held ticket waits for as a \"blocked by\" dependency, so Klyro can see it.",
+  "date": "2026-12-23",
+  "pull": 604
+ },
+ {
+  "file": "changes/klyro-177.md",
+  "type": "change",
+  "text": "Klyro's server is prepared for MCP clients that sign in with OAuth: a client can ask for access, you approve it with your passkey, and it gets short-lived tokens. It works only while passkey sign-in (`identity.signIn`, off by default) is on. Nothing can connect yet: the page where you approve a client and the MCP address it would use come later. `klyro identity reset` now also forgets these clients, and removing a passkey removes the clients it approved.",
+  "date": "2026-12-23",
+  "pull": 602
+ },
+ {
+  "file": "changes/klyro-597.md",
+  "type": "feature",
+  "text": "You can put a ticket ahead of the others from Klyro: choose Prioritize in its card's menu on the Board, on the Mac or, with Full portal on, on your phone, or run `klyro ticket priority <issue> on`. The runner claims it first, and its manager briefs it first. The card then says \"Prioritized\", and \"Remove priority\" or `off` takes it back. Klyro names any open blockers that still keep the ticket from starting. On the phone each change needs your passkey, and no Klyro session can do it.",
+  "date": "2026-12-23",
+  "pull": 600
+ },
+ {
+  "file": "changes/klyro-595.md",
+  "type": "feature",
+  "text": "Klyro now starts the tickets that hold up others first. After urgent tickets, the runner claims the ready ticket most open tickets wait on through \"blocked by\", also across tracks; tickets that tie keep today's order. `klyro track show` names its next ticket the same way. A run also no longer stops when GitHub and Linear tickets wait at the same time.",
+  "date": "2026-12-23",
+  "pull": 599
+ },
+ {
+  "file": "changes/klyro-206.md",
+  "type": "change",
+  "text": "Passkey sign-in (`identity.signIn`, off by default) now covers the Tailscale page too: while it is on, every request and the web terminal there need a signed-in session, and a change from a phone still needs its signature. The Tailscale page has no sign-in screen yet, so it stays locked while sign-in is on; the localhost page works as before. If you use both sign-in and remote access, turn sign-in off to open the page again: `klyro config set identity.signIn false`.",
+  "date": "2026-12-23",
+  "pull": 593
+ },
+ {
+  "file": "changes/klyro-578.md",
+  "type": "feature",
+  "text": "A read-only helper, such as the code reviewer, can now run on Codex CLI: set `sessions.agentRuntimes.klyro-code-reviewer` to your Codex runtime. Codex's sandbox keeps it to the session's folder, without writes or network, and Klyro checks that before every run. The code and briefs it reads go to your Codex provider. Managers, workers and the triage still need Claude Code.",
+  "date": "2026-12-23",
+  "pull": 592
+ },
+ {
+  "file": "changes/klyro-577.md",
+  "type": "fix",
+  "text": "A failed CI run on `main` reaches you as a ticket again. The track it was filed on is full, so the ticket now goes to klyro-sh/klyro#576, and if that track refuses it too, the ticket stays open without a track and the CI job shows a warning.",
+  "date": "2026-12-23",
+  "pull": 589
+ },
+ {
+  "file": "changes/readme-positioning.md",
+  "type": "change",
+  "text": "The README, `klyro --help` and the other descriptions now present Klyro as the autonomous engineering orchestration layer, with the AI, the tracker and the code host as pluggable providers. The README's \"Providers\" section still says what ships today (Claude Code, GitHub Issues and GitHub) and what is only planned. Nothing works differently.",
+  "date": "2026-12-23",
+  "pull": 588
+ },
+ {
+  "file": "changes/klyro-424.md",
+  "type": "feature",
+  "text": "A worker can now fetch a CI artifact of its own pull request, such as the screenshots CI made: `klyro worker artifact <run> <name>` saves it as a zip file in the worker's folder. It takes only runs of the pull request's current commit, sends your GitHub sign-in only to GitHub's API, and never unpacks the file; the worker does that inside its sandbox. `klyro worker push` refuses a commit that adds the downloaded files.",
+  "date": "2026-12-23",
+  "pull": 587
+ },
+ {
+  "file": "changes/klyro-450.md",
+  "type": "change",
+  "text": "The portal's nine tabs are now seven places in a yellow sidebar: Inbox, Board, Sessions, Shipped, Memory, System and Settings, with away mode at its foot. On a phone they are a bar at the bottom with Inbox, Board, Sessions and More. The sidebar and the tab's title count your open decisions, and the sidebar also shows running workers and failed checks. Updates, Health and Improve are tabs of System. The Live label is gone: the page says so only when it loses its connection.",
+  "date": "2026-12-23",
+  "pull": 586
+ },
+ {
+  "file": "changes/passkey-id-dash.md",
+  "type": "fix",
+  "text": "`klyro remote keys remove <id>` now removes a device's passkey whose id starts with a dash. About one id in 64 does, and the command refused it as an unknown option.",
+  "date": "2026-12-23",
+  "pull": 584
+ },
+ {
+  "file": "changes/klyro-500.md",
+  "type": "feature",
+  "text": "With the full portal on and a passkey on the Mac, your phone's own passkey now signs changes you make over Tailscale: merge checks, housekeeping, feedback, prompts, uninstalling the jobs, turning remote access off and removing a device. Before, the page asked for the Mac's passkey and these were refused. What stays on the Mac, such as the sandbox, the guard, the runtimes and setting up remote access, shows its value and \"Change this on Klyro's Mac.\".",
+  "date": "2026-12-23",
+  "pull": 580
+ },
+ {
+  "file": "changes/review-limits.md",
+  "type": "change",
+  "text": "The AI review of this repository reads diffs up to 90,000 tokens, up from 60,000, and its two reviewers may spend 800,000 tokens together, up from 500,000. A large pull request could use up the old budget before the review had read the replies to its findings.",
+  "date": "2026-12-23",
+  "pull": 579
+ },
+ {
+  "file": "changes/klyro-474.md",
+  "type": "feature",
+  "text": "With `remote.full` on, you can add an owner ruling, make a fact a ruling and retire a ruling from your phone, signed with the phone's own passkey, as long as the Mac has a passkey too. Every session checks those rulings as it does the ones you sign on the Mac. Removing a device's passkey turns the rulings it signed into ordinary facts, and the page and `klyro remote keys remove` say so.",
+  "date": "2026-12-23",
+  "pull": 574
+ },
+ {
+  "file": "changes/finished-tracks.md",
+  "type": "feature",
+  "text": "When every ticket of a track is closed and nothing on it still runs, Klyro asks you in the inbox whether to close the track. On yes, it closes the track issue as completed, stops the track's manager and removes the track from Klyro. On no, the track stays, and Klyro asks again only after new tickets were added and closed. A finished track's manager is no longer told to brief more tickets.",
+  "date": "2026-12-23",
+  "pull": 573
+ },
+ {
+  "file": "changes/klyro-451.md",
+  "type": "feature",
+  "text": "Tracks have short names. `klyro track list` shows one beside each track, taken from the issue title: \"Track: portal redesign, a calm app\" becomes \"portal redesign\". Set your own with `klyro track name owner/repo#123 \"Portal\"`, up to 40 characters, and use `\"\"` to go back. The web app will show the names in a later update. Before going back to an older Klyro, clear each name you set: an older version cannot read a `tracks.json` that holds one.",
+  "date": "2026-12-23",
+  "pull": 571
+ },
+ {
+  "file": "changes/klyro-567.md",
+  "type": "feature",
+  "text": "Health, Updates and Improve are now tabs of one System page. A new page, `/more`, holds links to Shipped, Memory, System and Settings with their status, the away switch and a dark theme switch; nothing links to it yet, and over Tailscale it opens with the full portal off too, without the links. A click on the link of the page you are on takes you back to its start: Settings returns to General, and a second click scrolls to the top.",
+  "date": "2026-12-23",
+  "pull": 570
+ },
+ {
+  "file": "changes/klyro-518.md",
+  "type": "feature",
+  "text": "A worker can change the title and body of its ticket's own open pull request with `klyro change edit`, and take it out of draft with `klyro change ready`. Both find the pull request by the worker's branch, use your sign-in outside the worker's sandbox, and act only on a pull request you opened. `edit` keeps the quality reports already in the body. `ready` refuses a pull request that goes into another branch than the default one, or that does not close its ticket alone.",
+  "date": "2026-12-23",
+  "pull": 569
+ },
+ {
+  "file": "changes/klyro-408.md",
+  "type": "feature",
+  "text": "You can run a read-only helper agent (the brief, code or security reviewer, or the premise checker) on another configured AI runtime than your sessions, for a second opinion: `klyro config set sessions.agentRuntimes.klyro-code-reviewer <runtime id>`, or All settings. The page asks for your passkey, and a phone cannot change it. New sessions then run that helper on that runtime and never replace it when it fails. The code and briefs it reads go to that runtime. With nothing set, nothing changes.",
+  "date": "2026-12-23",
+  "pull": 568
+ },
+ {
+  "file": "changes/klyro-449.md",
+  "type": "feature",
+  "text": "The design page (`/design`) shows the layout most redesigned pages will share: a list with its chosen item beside it, or in a side panel. On a phone the item takes the list's place, with a Back button. The browser's Back returns to the list, however many items you opened. No other page looks different yet.",
+  "date": "2026-12-23",
+  "pull": 566
+ },
+ {
+  "file": "changes/manager-chat-questions.md",
+  "type": "feature",
+  "text": "A manager's questions now reach your inbox. A manager could ask you something in its own chat, where you would only see it by opening the session. Now its question pop-up is always refused, and when its message ends on a question Klyro sends it back once to decide the matter itself or post it to Decisions. New: managers can close a ticket of yours whose problem is already fixed, once they have checked it, instead of asking you. Shipped shows each one with its reason, and you can reopen it.",
+  "date": "2026-12-23",
+  "pull": 565
+ },
+ {
+  "file": "changes/session-shell-aliases.md",
+  "type": "fix",
+  "text": "A session no longer hangs on a command that waits for input. Sessions used to load your shell aliases, so a worker's plain `ls` could run `eza`, which waited for input that never came and held up its ticket for hours. Klyro's sessions now run commands without your aliases and with no open input. Your own terminal is unchanged. Sessions already running pick this up when they next start, resume or compact.",
+  "date": "2026-12-23",
+  "pull": 564
+ },
+ {
+  "file": "changes/klyro-289.md",
+  "type": "feature",
+  "text": "New setting `gates.folderTrust`: a list of repositories, such as `[\"my-org/app\"]`, whose new worker folders the clerk trusts without asking you. Each folder is still checked, and each use is recorded as a `gate-skipped` event. Your own answer about a repository (`klyro repo-trust`) wins over the list; to stop it, remove the repository from the list. The default, `[]`, asks as before. Before going back to an older Klyro, remove `gates.folderTrust` from `config.json`, or the runner and the clerk stop.",
+  "date": "2026-12-23",
+  "pull": 563
+ },
+ {
+  "file": "changes/klyro-455.md",
+  "type": "feature",
+  "text": "Klyro's API can now answer what one merge changed: its changelog entry, how long it took, the AI review and its rounds, the checks, the size, your approval and the tickets it unblocked. It answers only for merges in your own tracks. The Shipped page does not show this yet; that comes with klyro-sh/klyro#456.",
+  "date": "2026-12-23",
+  "pull": 562
+ },
+ {
+  "file": "changes/klyro-556.md",
+  "type": "change",
+  "text": "`klyro remote enroll` now refuses to run in a Klyro session: run it yourself, in a terminal. If you lose a device, do three things: remove its passkey, run `klyro remote off`, which closes what the device still has open within 30 seconds, and remove the device from your tailnet before you run `klyro remote setup` again. This also prepares passkey sign-in on the Tailscale page, which is not built yet.",
+  "date": "2026-12-23",
+  "pull": 561
+ },
+ {
+  "file": "changes/klyro-525.md",
+  "type": "change",
+  "text": "While sign-in is on and no passkey is registered, Settings and Decisions on the localhost page now say where to register one: on the sign-in screen, which Sign out leads to, with a code from `klyro identity code`. Before, they showed a \"Register a passkey\" button that Klyro always refused.",
+  "date": "2026-12-23",
+  "pull": 560
+ },
+ {
+  "file": "changes/klyro-557.md",
+  "type": "change",
+  "text": "The portal now opens on the inbox: the logo and `/` show Decisions, not Now. Its pages have the addresses of the coming redesign: `/inbox` for Decisions, `/board` for Now, and `/system` for Health, Updates and Improve. Old links and bookmarks still work and open the same item. Klyro's messages and commands print the new addresses. The pages look and behave as before.",
+  "date": "2026-12-23",
+  "pull": 559
+ },
+ {
+  "file": "changes/klyro-555.md",
+  "type": "feature",
+  "text": "The design page (`/design`) shows the parts the redesigned pages will share: a list of facts, a row that is one link, a banner for something broken, a bar to save or undo a change, and text buttons. No other page looks different yet. Links on ticket cards and rows are checked more strictly: an address that poses as another site or points back at Klyro itself shows as \"link is not safe\".",
+  "date": "2026-12-23",
+  "pull": 558
+ },
+ {
+  "file": "changes/settle-from-github-times.md",
+  "type": "change",
+  "text": "Ready pull requests merge sooner, often one clerk run (about 10 minutes) earlier. The two-minute wait before a merge used to start when the clerk first saw the pull request ready, so the merge always took a second run. The clerk now counts from GitHub's own times for the last check, review or push, and merges on its first run when those two minutes have already passed. A pull request that changed less than two minutes ago still waits.",
+  "date": "2026-12-23",
+  "pull": 554
+ },
+ {
+  "file": "changes/klyro-462.md",
+  "type": "feature",
+  "text": "With the full portal over Tailscale on, Klyro's server now accepts changes signed with your phone's own passkey: settings (the gates among them), a role's prompt, uninstalling the jobs, turning remote access off and removing a device's passkey. Setting up remote access, sign-in, the sandbox and the choice of runtime stay on the Mac. The pages do not offer it yet: until they do, those changes are still refused on the phone. Changes made from a phone show as remote in the settings log.",
+  "date": "2026-12-23",
+  "pull": 553
+ },
+ {
+  "file": "changes/klyro-480.md",
+  "type": "change",
+  "text": "`klyro helper`, which runs a read-only helper agent as its own process, can now run from a worker outside its sandbox, so it can sign in. Before it starts, it refuses a runtime command that lies in a folder a session can write (the worktree, temp or a package cache) and keeps git away from the worktree's config. If your `claude` is installed only in such a folder, the helper says so and names the setting to fix: `runtimes.<id>.command`. Nothing calls it by itself yet.",
+  "date": "2026-12-23",
+  "pull": 552
+ },
+ {
+  "file": "changes/idle-worker-slots.md",
+  "type": "feature",
+  "text": "Waiting workers no longer stop your other tracks. `maxWorkingSessions` now counts only workers that run: one whose turn ended 2 minutes ago sleeps, and the next ready ticket gets its place. A worker can also sleep until another ticket is done, and the clerk wakes it then. At most twice the limit sleep this way, so up to three times the limit can be open. If several wake at once, more than the limit run for a while, and nothing new starts until there is room.",
+  "date": "2026-12-23",
+  "pull": 551
+ },
+ {
+  "file": "changes/live-checkout-rule.md",
+  "type": "change",
+  "text": "The rules for agents that change Klyro now say to work in a separate git worktree and never in the clone Klyro runs from, so an agent's branch no longer stops your updates.",
+  "date": "2026-12-23",
+  "pull": 550
+ },
+ {
+  "file": "changes/sensitive-except.md",
+  "type": "feature",
+  "text": "You can now stop Klyro from asking about sensitive files you always approve. Add globs such as `klyro-sh/klyro:src/plugin/**` to \"Sensitive files that need no question\" in Settings > Safety, or with `klyro config set gates.sensitiveExcept`. On a track with auto merge, a green and approved PR that changes only those files then merges without a question and leaves a comment that says so. A PR you were already asked about still waits for your answer. The list is empty until you change it.",
+  "date": "2026-12-23",
+  "pull": 549
+ },
+ {
+  "file": "changes/ready-short-nudges-manager.md",
+  "type": "fix",
+  "text": "Klyro no longer asks you whether to brief more tickets when a track runs short. It tells the track's manager to brief them, and leaves out tickets that already wait for one of your answers. If the manager still does nothing, the Health page says so. An open question of this kind is withdrawn. To leave a track short on purpose, lower its ready floor or pause it, even if you answered \"Leave the track short\" before.",
+  "date": "2026-12-23",
+  "pull": 548
+ },
+ {
+  "file": "changes/klyro-522.md",
+  "type": "fix",
+  "text": "Klyro's page now handles connection errors on a web terminal from the start of the connection, on this machine and over Tailscale. Such an error ends only that terminal's connection, and the page keeps answering.",
+  "date": "2026-12-23",
+  "pull": 547
+ },
+ {
+  "file": "changes/klyro-538.md",
+  "type": "fix",
+  "text": "A worker waiting for its PR's review is no longer woken by an out-of-date one. An approval that GitHub carried over to a new head ends the wait only once the head's checks are done, or after 10 minutes. After a review request with nothing to push, workers now run `klyro worker wait-review --after-request`, which ignores a change request they already answered.",
+  "date": "2026-12-23",
+  "pull": 546
+ },
+ {
+  "file": "changes/klyro-493.md",
+  "type": "feature",
+  "text": "Settings has two new sections. Housekeeping holds the janitor, the memory digest, the snapshots, auto update, the watchdog and the limits on Klyro's GitHub reads. Feedback holds the daily triage: whether it runs, when it stops, and where its fixes go. Each setting has its help, its default, a check of what you type, Reset and a Link, and a risky change asks you first. These settings are no longer in All settings. The watchdog's help now names its restarts and compactions too.",
+  "date": "2026-12-23",
+  "pull": 545
+ },
+ {
+  "file": "changes/klyro-537.md",
+  "type": "fix",
+  "text": "Sessions can write about your commands again. `klyro recall`, `klyro friction add`, `klyro remember`, `klyro finding add`, `klyro worker ask` and `klyro session send` no longer refuse a text in single quotes because it names a command that is yours, such as `klyro track set`. The commands themselves stay yours, and every other command that names one is still refused, now with a sentence that says the text caused it.",
+  "date": "2026-12-23",
+  "pull": 544
+ },
+ {
+  "file": "changes/klyro-220.md",
+  "type": "feature",
+  "text": "New settings `gates.messagePeople` and `gates.breakingChanges`: with `decide`, a track's manager messages other people, or makes a change that breaks users, without asking you. Klyro records each such decision and `klyro doctor` counts them, but does not check what the manager then does. The default, `ask`, keeps asking you; workers and the triage always ask. Sessions now run `klyro decision post` only as a whole command. Stop and start running managers for it to apply. Before going back to an older Klyro, remove both from `config.json`; after it, restart your managers.",
+  "date": "2026-12-23",
+  "pull": 543
+ },
+ {
+  "file": "changes/klyro-440.md",
+  "type": "change",
+  "text": "Proofs no longer fail because several run at once: `klyro prove` now waits for another proof on the machine to end, and before each run it waits up to 10 minutes while the machine is busy. It says what it waits for, and goes on by itself after 60 minutes at most. A proof can take up to 80 minutes longer, so a worker with a background command counts as waiting for up to 4 hours instead of 3.",
+  "date": "2026-12-23",
+  "pull": 541
+ },
+ {
+  "file": "changes/klyro-536.md",
+  "type": "change",
+  "text": "Marking a Klyro pull request ready no longer starts a second AI review of a commit the reviewer already approved, so a finished pull request does not lose its approval at the last step. The review still runs when the commit, the base branch or a newer request to the reviewer calls for it, and whenever Klyro's build cannot tell.",
+  "date": "2026-12-23",
+  "pull": 540
+ },
+ {
+  "file": "changes/klyro-534.md",
+  "type": "fix",
+  "text": "Ready pull requests now merge sooner when several are waiting. After each merge GitHub needs a moment to work out again whether the repo's other pull requests can merge, and Klyro took that for \"not ready\" and started their two-minute wait over. It now keeps the wait and looks again on the next run; it still never merges, or asks you about, a pull request before GitHub has answered. The clerk's log also says why a pull request stopped being ready.",
+  "date": "2026-12-23",
+  "pull": 539
+ },
+ {
+  "file": "changes/klyro-219.md",
+  "type": "feature",
+  "text": "New setting `gates.acceptResults`: with `auto`, Klyro closes a ticket that opens no PR (`ships: none`) without asking you, when its reviewed brief has no `risk:` line and its result marks every acceptance item `PASS`. Each one leaves a comment on the ticket and an event. Klyro does not read the result against the brief. The default, `ask`, keeps asking you in the inbox. Before going back to an older Klyro, remove `acceptResults` from `config.json`.",
+  "date": "2026-12-23",
+  "pull": 535
+ },
+ {
+  "file": "changes/klyro-269.md",
+  "type": "change",
+  "text": "The README, `klyro --help` and the other descriptions now say the same thing: Klyro is an AI coding factory on your own machine, with the AI, the tracker and the code host as pluggable providers. The README's \"Providers\" section lists all three, what ships today (Claude Code, GitHub Issues and GitHub) and how to add one. Nothing works differently.",
+  "date": "2026-12-23",
+  "pull": 533
+ },
+ {
+  "file": "changes/klyro-511.md",
+  "type": "fix",
+  "text": "A pull request with many new screenshots or other large files can be scanned now. Before, `klyro check scan` failed once the diff passed 16 MB, so the pull request could not merge. The limit is now 128 MB, about 70 MB of images; above it the scan says to split the pull request.",
+  "date": "2026-12-23",
+  "pull": 532
+ },
+ {
+  "file": "changes/klyro-363.md",
+  "type": "feature",
+  "text": "A worker can open its ticket's draft pull request with `klyro change open --title '<text>' --body-file <file>`. Klyro takes the ticket and branch from the session's record, checks the title and body first (no token, the right closing line, no other issue closed), and opens nothing when the ticket already has a pull request of yours. If GitHub's answer is lost, running the command again finds the pull request instead of making a second one. Workers can still use `gh pr create`.",
+  "date": "2026-12-23",
+  "pull": 531
+ },
+ {
+  "file": "changes/klyro-521.md",
+  "type": "fix",
+  "text": "A signed request to the page's API whose passkey response cannot be read is now refused like a wrong signature: 403 with \"the passkey response cannot be read\", on localhost and over Tailscale. Before, most routes answered 500 and the Tailscale listener logged a server fault. The two owner ruling routes in Memory still answer 409, now with that text instead of a JavaScript error. Nothing more is accepted than before.",
+  "date": "2026-12-23",
+  "pull": 529
+ },
+ {
+  "file": "changes/klyro-515.md",
+  "type": "fix",
+  "text": "On Klyro's own repo, the clerk now asks you before it merges any change to the AI runtime files, the helper command or the list of protected paths. Before, only some of the runtime files were on its list, so a change to the others could merge without asking you. Other repos are not affected.",
+  "date": "2026-12-23",
+  "pull": 527
+ },
+ {
+  "file": "changes/klyro-448.md",
+  "type": "change",
+  "text": "The portal has a new look: black and yellow, in both themes. Text is set in the Archivo font, which Klyro serves itself. Buttons are black in the light theme and yellow in the dark one, buttons and fields are taller (more so on a phone), corners are rounder, and small status labels are plain coloured words instead of pills. Yellow or amber marks what needs you, red what is broken. No page's layout, wording or behaviour changed; the pages themselves are redesigned one by one after this.",
+  "date": "2026-12-23",
+  "pull": 504
+ },
+ {
+  "file": "changes/local-models.md",
+  "type": "feature",
+  "text": "Send one-shot prompts to a model on your own machine. Add a `local-pi` runtime for Rec with Flint, or for a server such as Ollama or LM Studio, then pipe a prompt to `klyro local-ask <id>`; it prints the reply and its token use, and nothing is billed. The decision inbox's blind pick can use it too. `klyro doctor` shows whether the server is ready and which Pi version it found. Sessions still run on Claude Code only.",
+  "date": "2026-12-23",
+  "pull": 414
+ },
+ {
+  "file": "changes/codex-runtime.md",
+  "type": "feature",
+  "text": "Codex CLI can now give the decision inbox's second opinion, the blind pick. Add a `codex` runtime, set `inbox.blindPickRuntime` and run `klyro doctor`, which checks the CLI, its sign-in and its file isolation. Managers, workers, the triage and helpers do not run on Codex: Klyro refuses to start them there. Claude Code stays the default. Every session is now also denied Codex's sign-in file, and no longer inherits `CODEX_*` variables. If you set `CODEX_HOME`, run `klyro install` again.",
+  "date": "2026-12-23",
+  "pull": 292
+ },
+ {
+  "file": "changes/linear-tracker.md",
+  "type": "feature",
+  "text": "Klyro can take tickets from a Linear team. GitHub Issues stays the default, and GitHub still holds the code. Set `providers.linear` and a `linear.key` file, then add a Linear parent issue as a track. A pull request closes its ticket only when its title or body says so, such as `Fixes APP-42`. An open one that Klyro cannot match to a single ticket is refused, and the track's manager is told why. You can also merge by hand: the clerk still finishes the ticket.",
+  "date": "2026-12-23",
+  "pull": 290
+ },
+ {
+  "file": "changes/klyro-471.md",
+  "type": "feature",
+  "text": "`klyro doctor` and the Health page have a `gates` check that names every gate looser than its default, for all tracks or for one, and each merge whose gate record is not posted yet. The Settings page marks such a gate \"looser than default\" and says whether the config or the track sets it.",
+  "date": "2026-12-22",
+  "pull": 530
+ },
+ {
+  "file": "changes/klyro-211.md",
+  "type": "feature",
+  "text": "The localhost web app now has its passkey sign-in screen, so turning sign-in on no longer locks the page. Turn it on with `klyro config set identity.signIn true`, after checking that the registered passkey is yours. The first sign-in in a browser needs a code from `klyro identity code`, run in a terminal outside Klyro sessions. Sign out is in Settings, Access. Sign-in stays off by default, and the page over Tailscale does not ask for it yet.",
+  "date": "2026-12-22",
+  "pull": 528
+ },
+ {
+  "file": "changes/klyro-516.md",
+  "type": "fix",
+  "text": "Klyro now also asks you about an AI review finding the reviewer keeps after the worker contested it when the reviewer only commented on the newest commit, or recorded its ruling only in its summary comment. Before, such a pull request stayed blocked and nobody told you. The question says what Klyro checked: the reviewer's newest summary comment keeps the finding, and it is newer than the contest and the newest commit.",
+  "date": "2026-12-22",
+  "pull": 526
+ },
+ {
+  "file": "changes/klyro-514.md",
+  "type": "fix",
+  "text": "Workers can prove their pull requests again. One of Klyro's own tests read the machine's uptime, which a worker's sandbox refuses, so the proof failed on every pull request that contained that test.",
+  "date": "2026-12-22",
+  "pull": 524
+ },
+ {
+  "file": "changes/janitor-rebase-leftovers.md",
+  "type": "fix",
+  "text": "Klyro removes the worktree of a finished ticket whose worker had rebased its branch. Before, it took the old copies of the rebased commits for unsaved work and kept the worktree for good. Flutter's `.dart_tool` folders no longer keep a worktree either; if you set `janitor.disposableIgnored` yourself, add `.dart_tool` to it.",
+  "date": "2026-12-22",
+  "pull": 523
+ },
+ {
+  "file": "changes/klyro-268.md",
+  "type": "feature",
+  "text": "Two new documentation pages. `docs/runtimes/claude-code.md` says what the Claude Code runtime needs, what its settings do and how to run a second Claude Code install for one role. `docs/runtimes.md` says how to add another AI runtime to Klyro. Nothing changes in how Klyro runs.",
+  "date": "2026-12-22",
+  "pull": 517
+ },
+ {
+  "file": "changes/klyro-512.md",
+  "type": "feature",
+  "text": "The result of a `ships: none` ticket now ends with a fixed acceptance list: one `PASS` or `FAIL` line per acceptance item of the brief. `klyro brief show <ticket> --acceptance` prints the items to copy, and `klyro worker report` tells the worker when an item is missing, miscopied or marked `FAIL`. Klyro checks the list's form, not whether a claim is true: you still accept each result in the inbox.",
+  "date": "2026-12-22",
+  "pull": 513
+ },
+ {
+  "file": "changes/report-condition.md",
+  "type": "fix",
+  "text": "Cancelling a CI run on Klyro's `main` by hand no longer files a \"CI failed on main\" issue. Failed and timed-out jobs are still reported.",
+  "date": "2026-12-22",
+  "pull": 510
+ },
+ {
+  "file": "changes/klyro-217.md",
+  "type": "feature",
+  "text": "A new `gates` config section sets auto merge, the passkey for ask-first answers and the dependency lines for every track; a track's own switch still wins and the defaults stay. Only you change a gate, in a terminal or signed on the Settings page, and each merge or answer it lets through names it. `klyro track set <track> <switch> default` drops a track's own value. A track with its own tighter gate is removed only in a terminal. The guard now keeps sessions from every page route that changes something. Remove `gates` before going back to an older build.",
+  "date": "2026-12-22",
+  "pull": 509
+ },
+ {
+  "file": "changes/klyro-464.md",
+  "type": "change",
+  "text": "A worker now writes each command that runs outside its sandbox on its own, with plain arguments: no pipe, variable or second command, and single quotes around any text that needs them. This covers the `gh` commands as well as the `klyro` ones. When a worker writes one another way, the guard refuses it and its reason says how to write it. Managers and the daily triage are unchanged.",
+  "date": "2026-12-22",
+  "pull": 508
+ },
+ {
+  "file": "changes/klyro-386.md",
+  "type": "feature",
+  "text": "The token cost report (`klyro stats --cost` and the scorecard) has a second table that shows what each runtime and model spent, per role and helper type. The triage's lines in the scorecard also name the runtime and models of each run. The role table is unchanged. Sessions started before this update show `unknown` as their runtime only when you run more than one runtime.",
+  "date": "2026-12-22",
+  "pull": 507
+ },
+ {
+  "file": "changes/klyro-481.md",
+  "type": "change",
+  "text": "The guard now refuses a very long shell command in a Klyro session, because it is hard to review: over 8,000 characters without the file text of a heredoc, or over 64,000 in all. The session is told to write the long text to a file and run a short command that uses it. Everyday commands, and files written with a heredoc, work as before.",
+  "date": "2026-12-22",
+  "pull": 506
+ },
+ {
+  "file": "changes/runner-interval.md",
+  "type": "feature",
+  "text": "You can set how often the runner starts workers on ready tickets: `klyro config set runner.intervalMinutes 5`, or the All settings page. It takes 5 to 60 minutes and stays 15 unless you change it. A new value applies at once.",
+  "date": "2026-12-22",
+  "pull": 505
+ },
+ {
+  "file": "changes/main-macos-rerun.md",
+  "type": "feature",
+  "text": "When GitHub gives the macOS check on a repo's default branch no runner, the clerk now re-runs it until it gets one, up to 40 attempts. It looks only at the newest commit, which holds every earlier merge.",
+  "date": "2026-12-22",
+  "pull": 503
+ },
+ {
+  "file": "changes/klyro-209.md",
+  "type": "change",
+  "text": "The localhost web app can now ask for your passkey before it answers anything: `klyro config set identity.signIn true`. It is off by default, and best left off for now, since the page's sign-in screen is not there yet: turning it on locks the page until you run `klyro config set identity.signIn false`. While it is on, a program on this machine needs a signed-in session to use the web app, unless remote access is on; `klyro doctor` warns about that. Klyro sessions cannot change the setting.",
+  "date": "2026-12-22",
+  "pull": 502
+ },
+ {
+  "file": "changes/klyro-264.md",
+  "type": "change",
+  "text": "Nothing changes in how Klyro works today. Klyro's tests now also take a ticket from brief to merge on a made-up AI runtime, with no model call: manager, runner, worker, review and merge. It shows that the pipeline itself does not depend on Claude Code, which prepares the way for other runtimes. Your config cannot select it.",
+  "date": "2026-12-22",
+  "pull": 501
+ },
+ {
+  "file": "changes/urgent-tickets.md",
+  "type": "feature",
+  "text": "Label a ticket `klyro:urgent` to put it ahead of the rest. The clerk tells the track's manager at once to brief it, and the runner claims it before any other ticket, on any track, as soon as it is ready and a worker slot is free. It stops no running worker, and it still waits for a running ticket that changes the same files. The issue CI files when Klyro's own `main` fails carries it.",
+  "date": "2026-12-22",
+  "pull": 499
+ },
+ {
+  "file": "changes/zuke-ai-nested-generics.md",
+  "type": "fix",
+  "text": "The AI review of Klyro's own pull requests now sees nested generics such as `Promise<Array<Foo<T>>>` as they are written. It used to be shown `T_` in place of `T`, and reported errors that were not in the code. This comes with `@zuke/ai` 2.19.1; `@zuke/core` moves to 1.94.0.",
+  "date": "2026-12-22",
+  "pull": 498
+ },
+ {
+  "file": "changes/macos-on-main.md",
+  "type": "change",
+  "text": "Klyro's own CI runs the macOS check on `main` only, so a pull request no longer waits for a scarce GitHub macOS runner. When a check fails or times out on `main`, CI opens an issue on Klyro's own track, or comments on the one still open, so a worker can fix it. A macOS job that never got a runner is not reported.",
+  "date": "2026-12-22",
+  "pull": 497
+ },
+ {
+  "file": "changes/klyro-488.md",
+  "type": "change",
+  "text": "Nothing changes in how Klyro works today. Klyro's tests now also run a made-up AI runtime, with formats unlike Claude Code's, through the checks every runtime must pass. It shows that those checks do not depend on Claude Code, which prepares the way for other runtimes. Your config cannot select it.",
+  "date": "2026-12-22",
+  "pull": 492
+ },
+ {
+  "file": "changes/login-stall-resumes.md",
+  "type": "fix",
+  "text": "Now asks you only for what only you can fix. A stuck worker no longer gets a card: its manager gets a reminder after 20 minutes, and the Health page names the worker if that does not help. You still get cards for logins, billing, usage limits and passkeys. After you sign in to Claude Code again, Klyro tells every session that stopped on the expired login to carry on, and one card stands for all of them. A stuck manager's card counts the workers waiting on it.",
+  "date": "2026-12-22",
+  "pull": 491
+ },
+ {
+  "file": "changes/klyro-447.md",
+  "type": "change",
+  "text": "Klyro's documents now describe the planned portal: seven places instead of nine tabs, a yellow sidebar with a bottom bar on a phone, short track names, details of what shipped, and which changes a phone may sign. Nothing in the app changes yet: each part comes with its own update.",
+  "date": "2026-12-22",
+  "pull": 490
+ },
+ {
+  "file": "changes/klyro-477.md",
+  "type": "feature",
+  "text": "Settings > Safety now holds Klyro's guard, the permission mode and the Claude Code command, each with its help, its default and the value in use. Turning the guard off, and any change of the other two, asks you first; turning the guard on does not. Each change needs your passkey, on the localhost page. All settings now asks before a risky change too, such as another runtime or turning auto update on.",
+  "date": "2026-12-22",
+  "pull": 489
+ },
+ {
+  "file": "changes/klyro-473.md",
+  "type": "change",
+  "text": "Nothing changes in how Klyro works today. A shared set of tests now says what every AI runtime must do before Klyro runs sessions on it: keep the deny rules and the sandbox, never read ticket text as a command option, and never leak a secret into an error. Claude Code passes it, and each later runtime has to.",
+  "date": "2026-12-22",
+  "pull": 487
+ },
+ {
+  "file": "changes/klyro-390.md",
+  "type": "feature",
+  "text": "Before it starts or restores a session, Klyro now checks that the role's AI runtime can enforce what the role needs: the guard, the credential deny rules and, for a worker, the OS sandbox. If something is missing, the session does not start, and the message names the role, the runtime and what it lacks. Claude Code, the only runtime today, has all of them, so nothing changes for your current sessions.",
+  "date": "2026-12-22",
+  "pull": 486
+ },
+ {
+  "file": "changes/klyro-470.md",
+  "type": "change",
+  "text": "Groundwork for passkey sign-in on the localhost page. Nothing changes for you yet: the web terminal can now ask for a sign-in before it attaches, and passkey registration can be limited to a code or a replacement, but both stay off until sign-in lands.",
+  "date": "2026-12-22",
+  "pull": 485
+ },
+ {
+  "file": "changes/clerk-cheaper-reads.md",
+  "type": "fix",
+  "text": "The clerk uses far less of your GitHub API limit. For each ticket it now lists the pull requests first and reads reviews and checks only for the open ones, so a ticket with no pull request costs 1 point instead of 12. `klyro check report` and `klyro worker wait-review` save the same way. What gets merged, and when, is unchanged.",
+  "date": "2026-12-22",
+  "pull": 483
+ },
+ {
+  "file": "changes/klyro-283.md",
+  "type": "feature",
+  "text": "Settings has a Safety section for the settings that hold the sandbox and the merge checks: the session sandbox, more writable folders and hosts, the required scanners and semgrep's ruleset, your checks App's id, sensitive paths and accepted branch bypasses. Each has its help, a check of what you type, a question before a risky change, Reset and a Link. They are no longer in All settings. The guard, the permission mode and the Claude Code command are still set in All settings under `runtimes`, or with `klyro config set`.",
+  "date": "2026-12-22",
+  "pull": 482
+ },
+ {
+  "file": "changes/klyro-472.md",
+  "type": "feature",
+  "text": "When a track's `autoMerge` switch is on, or its `requireSignature` switch is off, Klyro now records each time that lets something go ahead without you: a comment on the merged pull request, and a `gate-skipped` event for the track's manager. An unsigned answer to another \"ask me first\" question gets the event only. Tracks with both switches at their defaults see no change.",
+  "date": "2026-12-22",
+  "pull": 479
+ },
+ {
+  "file": "changes/klyro-465.md",
+  "type": "change",
+  "text": "Only you can change or remove a track, answer a decision or approve a merge now. `klyro track set`, `klyro track remove`, `klyro decision answer` and `klyro ticket approve-merge` refuse inside every Klyro session, managers included, and the guard refuses more spellings of those commands and of calls to the page's owner routes. Nothing changes in your own terminal or on the web page. A manager can no longer pause a track or set its ready floor for you.",
+  "date": "2026-12-22",
+  "pull": 478
+ },
+ {
+  "file": "changes/overlaps-batched-reads.md",
+  "type": "fix",
+  "text": "Checking tickets for overlapping files uses far less of your GitHub API limit. `klyro overlaps` and the runner now read many tickets in one request instead of several requests per ticket, so busy tracks no longer use up the hourly limit and pause Klyro's other work.",
+  "date": "2026-12-22",
+  "pull": 476
+ },
+ {
+  "file": "changes/klyro-270.md",
+  "type": "feature",
+  "text": "New command `klyro helper <name>`: a session can run a read-only helper agent, such as the brief reviewer, as its own process on a runtime you choose with `--runtime`, and get its reply back. The helper reads only inside its session's folder, never your credentials, and never falls back to another runtime. Nothing uses it by itself yet; a later update lets you bind a helper to a runtime.",
+  "date": "2026-12-22",
+  "pull": 475
+ },
+ {
+  "file": "changes/klyro-160.md",
+  "type": "feature",
+  "text": "Klyro sessions can read a pull request, its checks and the pull requests that close a ticket with `klyro change view`, `klyro change checks` and `klyro change list`, through Klyro's code host and your GitHub sign-in. Workers may run them outside their sandbox.",
+  "date": "2026-12-22",
+  "pull": 457
+ },
+ {
+  "file": "changes/vitest-timeout.md",
+  "type": "fix",
+  "text": "Klyro's own tests that start real git processes no longer fail at the 5-second limit on a busy machine. `klyro prove` and CI on Klyro's repo give each test 20 seconds, which fails only a test that hangs.",
+  "date": "2026-12-22",
+  "pull": 445
+ },
+ {
+  "file": "changes/macos-no-runner-three.md",
+  "type": "change",
+  "text": "When GitHub gives a PR's macOS check no runner, the clerk now re-runs it up to three times on the same commit instead of once. If the third re-run gets no runner either, the manager gets one plain message that GitHub had no runner for the macOS check.",
+  "date": "2026-12-22",
+  "pull": 444
+ },
+ {
+  "file": "changes/prove-edit-lock.md",
+  "type": "fix",
+  "text": "While `klyro prove` runs in a worker's worktree, the worker can no longer edit files there or commit, check out or stash: it is told to wait for prove to finish, or to run `klyro prove --restore` after a stopped run. Before, a commit made during prove could be overwritten by prove's restore or record the reverted files.",
+  "date": "2026-12-22",
+  "pull": 443
+ },
+ {
+  "file": "changes/review-base-full-history.md",
+  "type": "fix",
+  "text": "`klyro prove` no longer fails with \"no merge base\" after a worker ran Klyro's AI review locally: the review's fetch keeps the shared clone's full history, `klyro worker fetch` gets the history back when a clone has become shallow, and `klyro prove` says so when that is the cause.",
+  "date": "2026-12-22",
+  "pull": 442
+ },
+ {
+  "file": "changes/klyro-281.md",
+  "type": "feature",
+  "text": "Settings has a search: type what you want to change and it lists the settings whose name or help matches. Each setting in General, Sessions & roles and Tracks also has a Link to its own address, which opens the page at that setting and never changes it.",
+  "date": "2026-12-22",
+  "pull": 441
+ },
+ {
+  "file": "changes/restore-test-both-scan.md",
+  "type": "fix",
+  "text": "Klyro's own test suite no longer fails now and then on the restore test where two runs start together.",
+  "date": "2026-12-22",
+  "pull": 439
+ },
+ {
+  "file": "changes/identity-test-fewer-checks.md",
+  "type": "fix",
+  "text": "Klyro's own test suite no longer times out now and then on the sign-in test that checks a session for 7 days, when the machine is busy.",
+  "date": "2026-12-22",
+  "pull": 438
+ },
+ {
+  "file": "changes/proof-test-maintenance.md",
+  "type": "fix",
+  "text": "Klyro's own test suite no longer fails now and then while cleaning up after test/proof.test.ts with \"ENOTEMPTY\", which made `klyro prove` on Klyro's PRs report a failure when every test had passed.",
+  "date": "2026-12-22",
+  "pull": 437
+ },
+ {
+  "file": "changes/web-popstate-full.md",
+  "type": "fix",
+  "text": "Over Tailscale with remote.full on, pressing back or forward just as the page first opens now goes to the view the address names, not to Decisions.",
+  "date": "2026-12-22",
+  "pull": 436
+ },
+ {
+  "file": "changes/manager-unsigned-answer.md",
+  "type": "fix",
+  "text": "Once you have answered whether workers on a track may commit unsigned, the manager now sends that answer to each new worker as it starts, so later workers stop asking the same question again.",
+  "date": "2026-12-22",
+  "pull": 435
+ },
+ {
+  "file": "changes/brief-blockers-first.md",
+  "type": "fix",
+  "text": "The manager and brief playbooks now tell managers to add a ticket's \"blocked by\" dependencies before they mark it ready. The runner claims a ready ticket that has no open blocker, so a dependency added later came too late.",
+  "date": "2026-12-22",
+  "pull": 434
+ },
+ {
+  "file": "changes/overlaps-plain-paths.md",
+  "type": "fix",
+  "text": "`klyro overlaps` and the runner now find a file a brief names inside a command in inline code, such as `rg x web/src/a.tsx`, and `klyro overlaps --ticket` says when a brief names no file at all instead of only \"No overlaps.\", so a brief that writes its files as plain text is caught before two tickets change the same file.",
+  "date": "2026-12-22",
+  "pull": 433
+ },
+ {
+  "file": "changes/runner-overlap-oldest-first.md",
+  "type": "fix",
+  "text": "A ready ticket the runner holds because a ticket in flight changes the same files no longer waits for hours while newer tickets on those files keep starting first: a newer ticket that shares files with it now waits behind it, so the older one can start once the ticket in flight is done. A held ticket that sits below a ticket free to start on another track is not looked for yet in that run.",
+  "date": "2026-12-22",
+  "pull": 432
+ },
+ {
+  "file": "changes/worker-start-track.md",
+  "type": "fix",
+  "text": "A worker you start by hand (`klyro session start worker`, or Start session on the page) now finds its track from the ticket's parent issue, so its questions reach the manager, and a ticket still ready moves to working, so the clerk follows its PR. Workers already running by hand can ask their manager again too.",
+  "date": "2026-12-22",
+  "pull": 431
+ },
+ {
+  "file": "changes/klyro-229.md",
+  "type": "fix",
+  "text": "A held ticket on the Now page links only to the merge question Klyro's clerk itself posted for it, so a look-alike question from another session can no longer take over the link or hide the ticket.",
+  "date": "2026-12-22",
+  "pull": 430
+ },
+ {
+  "file": "changes/update-atomic-swap.md",
+  "type": "fix",
+  "text": "A `klyro` command that starts while an update swaps in the new version no longer fails with \"Cannot find module\" or \"Cannot find package\": it waits for the swap to finish and runs again on the new version.",
+  "date": "2026-12-22",
+  "pull": 429
+ },
+ {
+  "file": "changes/sandbox-toolchain-asks.md",
+  "type": "change",
+  "text": "When a worker's sandbox blocks a build from getting its toolchain (a download host not on `sessions.network.allow`, a read-only toolchain cache, or a `git clone`, which Claude Code's sandbox always refuses), the worker now asks its manager, and the manager asks you in one decision naming each host and folder, instead of the worker trying workarounds.",
+  "date": "2026-12-22",
+  "pull": 428
+ },
+ {
+  "file": "changes/guard-unread-body-file.md",
+  "type": "fix",
+  "text": "When a worker posts a PR comment whose body the guard cannot read yet (a file written in the same command, or piped text), the refusal now says to write the file first and post it in its own command, instead of wrongly saying workers post only through `klyro worker report`. Contesting a review finding by PR comment, as the worker playbook says, works again.",
+  "date": "2026-12-22",
+  "pull": 427
+ },
+ {
+  "file": "changes/semgrep-scan-errors.md",
+  "type": "fix",
+  "text": "`klyro check scan` no longer fails semgrep on a file it could read only in part (a syntax its parser does not know). The file becomes a high finding instead, so `klyro/security` passes only once someone has read the PR's changes to it and recorded that. semgrep now gives each rule 180 seconds per file instead of 5, so a busy machine no longer fails the scan on large unchanged files. When semgrep still cannot scan a file, the scan says which rule failed, why, and what to do.",
+  "date": "2026-12-22",
+  "pull": 426
+ },
+ {
+  "file": "changes/brief-out-scratch.md",
+  "type": "fix",
+  "text": "A worker can now hand its brief to the reviewer helpers without copying it by hand: `klyro brief show <ticket> --save` writes the brief to a file of the session's own and prints its path. The worker playbook also keeps each worker's quality-gate files in a folder of its own session, so two workers no longer overwrite each other's diff.",
+  "date": "2026-12-22",
+  "pull": 425
+ },
+ {
+  "file": "changes/idle-with-background-shells.md",
+  "type": "fix",
+  "text": "A worker that ended its turn while a background command still runs (such as `klyro prove` or `klyro worker wait-review`) is no longer nudged, reported as idle to its manager, or treated as stalled. Claude Code wakes it when the command ends. A command started more than 3 hours ago no longer counts.",
+  "date": "2026-12-22",
+  "pull": 423
+ },
+ {
+  "file": "changes/ci-line-once-per-checks.md",
+  "type": "fix",
+  "text": "A worker waiting on its PR's checks is told \"the checks finished\" once per finish of its head's checks. It is no longer told again when it records a second wait on the same unchanged head, or while a job re-run on that head is still pending.",
+  "date": "2026-12-22",
+  "pull": 422
+ },
+ {
+  "file": "changes/wait-review-standing-changes.md",
+  "type": "fix",
+  "text": "`klyro worker wait-review` now ends within about a minute when the AI review already asked for changes on the PR's head before the wait began. Before, it ignored that review and ran to its 30-minute timeout while the worker sat idle.",
+  "date": "2026-12-22",
+  "pull": 421
+ },
+ {
+  "file": "changes/notification-keeps-stop.md",
+  "type": "fix",
+  "text": "A worker that ended its turn no longer shows as working, then quiet, when Claude Code sends a notification that asks for nothing (such as a sign-in notice) after the turn ended. The manager no longer gets a `worker-quiet` event for it.",
+  "date": "2026-12-22",
+  "pull": 420
+ },
+ {
+  "file": "changes/gh-sandbox-forms.md",
+  "type": "fix",
+  "text": "Workers can now open the follow-up issue their playbook asks for and read a PR's reviews with `--paginate`, both of which failed inside the sandbox before. The worker playbook now shows `gh api` calls that run outside the sandbox: the path first, and text with backticks sent from a file. A worker that tries `gh event listen` is told to wait with `klyro worker wait-review` instead.",
+  "date": "2026-12-22",
+  "pull": 419
+ },
+ {
+  "file": "changes/cancelled-check-superseded.md",
+  "type": "fix",
+  "text": "A PR whose AI review run was cancelled by a newer run of the same job, or by a review command whose bot then reviewed the same head, no longer reads as failed CI. The clerk sends no `ci-failed` for it and can merge it once everything else is green and approved. A cancelled CI job that nothing took over, such as a macOS job with no runner, still counts as a failure.",
+  "date": "2026-12-22",
+  "pull": 418
+ },
+ {
+  "file": "changes/review-command-first.md",
+  "type": "change",
+  "text": "Workers now post the `@klyro-worker-bee review` command as a comment of its own. At the end of a longer comment it started no review, so the pull request kept waiting. Klyro's own agent notes say the same.",
+  "date": "2026-12-22",
+  "pull": 417
+ },
+ {
+  "file": "changes/changelog-dependabot.md",
+  "type": "fix",
+  "text": "Dependabot's pull requests no longer fail the full check for lacking a changelog entry, which Dependabot cannot write. The check goes by the pull request's author as GitHub reports it; every other pull request still needs an entry. Dependabot's updates are therefore not listed on the Updates page.",
+  "date": "2026-12-22",
+  "pull": 416
+ },
+ {
+  "file": "changes/manager-current-code.md",
+  "type": "fix",
+  "text": "Managers check a brief's facts against a fresh shallow `gh repo clone` of the default branch, instead of a local checkout that git could not fetch (it asked for a username) and that could be behind.",
+  "date": "2026-12-22",
+  "pull": 415
+ },
+ {
+  "file": "changes/klyro-384.md",
+  "type": "feature",
+  "text": "Settings > Sessions & roles now shows which runtime each session role runs on, and the blind pick's, and lets you change it there; the change is signed with your passkey. Texts that meant a role's runtime now name it instead of Claude Code.",
+  "date": "2026-12-22",
+  "pull": 407
+ },
+ {
+  "file": "changes/klyro-162b.md",
+  "type": "change",
+  "text": "Internal: a shared test suite now defines what a code host must answer when Klyro reads a pull request, its files and its CI run, and docs/providers.md says how to add a tracker or code host. Nothing you see changes.",
+  "date": "2026-12-22",
+  "pull": 406
+ },
+ {
+  "file": "changes/klyro-393.md",
+  "type": "feature",
+  "text": "CI now compares screenshots of every web page (Now, Decisions, Sessions, Shipped, Settings, Updates, Health, Improve, Memory and Design), light and dark at 360, 768 and 1280px: Now full page, the others their first 900px screen. A visual change there fails the Web checks job until new baselines from CI are committed.",
+  "date": "2026-12-22",
+  "pull": 404
+ },
+ {
+  "file": "changes/klyro-260.md",
+  "type": "change",
+  "text": "Klyro now builds each session's security rules (what it may read, write, run and reach) in its own words, and Claude Code turns them into its settings. Nothing a session may do changes: its settings file is byte for byte the same, so sessions started before the update still restore.",
+  "date": "2026-12-22",
+  "pull": 399
+ },
+ {
+  "file": "changes/now-no-wait-items.md",
+  "type": "change",
+  "text": "The Now page no longer lists each ready ticket that waits on a stalled worker under \"Needs you\". One stall used to make one item per waiting ticket, though the manager already has an event for each and the stall usually clears or is restarted on its own. The stalled worker's own item, when it has one, now names the tickets that wait on it.",
+  "date": "2026-12-22",
+  "pull": 394
+ },
+ {
+  "file": "changes/klyro-263.md",
+  "type": "change",
+  "text": "Doctor and the Health page now show a `runtime claude-code` check that runs your configured Claude Code command and says whether it is installed, new enough and signed in; a signed-out Claude Code fails with `claude auth login` to run. `./zuke setup` offers that sign-in, and `klyro mcp --install` prints the `mcp add` line for your configured command. Your account details are never shown or kept.",
+  "date": "2026-12-22",
+  "pull": 391
+ },
+ {
+  "file": "changes/held-findings-without-thread.md",
+  "type": "feature",
+  "text": "Klyro now also asks you in the Decisions inbox about an AI review finding the worker contested in a PR comment, not only in the finding's thread, once the review keeps it. You answer accept or fix with your passkey as before. Workers and managers no longer pass these findings to you by hand.",
+  "date": "2026-12-17",
+  "pull": 403
+ },
+ {
+  "file": "changes/runtime-transcripts.md",
+  "type": "change",
+  "text": "Klyro now reads session transcripts through each role's AI runtime. Nothing changes with Claude Code: the cost reports, the session watch, the folder-trust check and restore work as before. A role on a runtime that reports no token usage now shows its spend as \"unknown\" in `klyro stats --cost` and the scorecard, never as 0.",
+  "date": "2026-12-17",
+  "pull": 402
+ },
+ {
+  "file": "changes/klyro-170.md",
+  "type": "change",
+  "text": "General, Sessions & roles and Tracks in Settings now show, for each setting, what it does, its default, a Reset, and when a change takes effect. A changed setting is marked, and a value Klyro would refuse is caught on the page before it is sent. The Roles section is now called Sessions & roles; links to it keep working.",
+  "date": "2026-12-17",
+  "pull": 401
+ },
+ {
+  "file": "changes/klyro-371.md",
+  "type": "feature",
+  "text": "On the Improve page, a finding whose promotion did not finish now links its track and its issue on GitHub.",
+  "date": "2026-12-17",
+  "pull": 400
+ },
+ {
+  "file": "changes/klyro-372.md",
+  "type": "feature",
+  "text": "Each change on the Updates page now shows a Related row on GitHub: its PR, or for a change pushed without a PR, the commit that brought it in.",
+  "date": "2026-12-17",
+  "pull": 398
+ },
+ {
+  "file": "changes/held-review-findings.md",
+  "type": "feature",
+  "text": "When the AI review upholds a finding the worker contested, Klyro now asks you in the Decisions inbox whether to accept it or have the worker fix it. Your answer is always signed with your passkey; on accept, Klyro posts the accept on the PR from your login and notes it in the PR body, and on fix it tells the worker.",
+  "date": "2026-12-17",
+  "pull": 397
+ },
+ {
+  "file": "changes/klyro-205.md",
+  "type": "feature",
+  "text": "CI now compares screenshots of the Now page, light and dark at 360, 768 and 1280px, with baselines made on Linux in CI. A visual change fails the Web checks job, which uploads the new image, the old one and a diff, until `./zuke webshots` copies the new baselines into the branch.",
+  "date": "2026-12-17",
+  "pull": 395
+ },
+ {
+  "file": "changes/klyro-381.md",
+  "type": "feature",
+  "text": "When a PR's checks fail, its ticket card and the ticket's Needs-you items on the Now page link to the failed GitHub Actions run, while the PR is still on that commit.",
+  "date": "2026-12-17",
+  "pull": 392
+ },
+ {
+  "file": "changes/janitor-kept-reasons.md",
+  "type": "fix",
+  "text": "The `disk` health check no longer calls every kept worktree \"work not on GitHub\". It counts worktrees kept for ignored files apart and names the folders that keep them, so you know which to add to `janitor.disposableIgnored`. The janitor now treats a `.zuke` cache folder as disposable by default.",
+  "date": "2026-12-17",
+  "pull": 389
+ },
+ {
+  "file": "changes/klyro-261.md",
+  "type": "change",
+  "text": "Klyro's shared session rules no longer name Claude Code's own tools, sandbox, command or models; those notes now sit in a short \"Claude Code\" section after the rules. Settings > Roles and `klyro role show` show both. Sessions start with the same plugin and flags as before.",
+  "date": "2026-12-17",
+  "pull": 388
+ },
+ {
+  "file": "changes/klyro-258.md",
+  "type": "change",
+  "text": "Klyro now reads Claude Code's hook calls in one place and records them in its own words. Nothing you see changes: the guard refuses the same commands with the same text, and sessions show the same states. Activity records written by an older build read as before.",
+  "date": "2026-12-17",
+  "pull": 387
+ },
+ {
+  "file": "changes/klyro-262.md",
+  "type": "change",
+  "text": "The model and effort choices on the Settings and Roles pages, and the values the config, `klyro config set` and `klyro role set` accept, now come from each role's AI runtime. With Claude Code, the only runtime today, you see and can set exactly what you could before.",
+  "date": "2026-12-17",
+  "pull": 385
+ },
+ {
+  "file": "changes/klyro-257.md",
+  "type": "change",
+  "text": "The Needs you item for a session stopped at its usage limit now says \"Claude Code usage limit\" instead of \"Claude usage limit\". Nothing else changes for you: Klyro reads Claude Code's screen, and answers its folder-trust prompt on your signed answer, exactly as before.",
+  "date": "2026-12-17",
+  "pull": 383
+ },
+ {
+  "file": "changes/klyro-376.md",
+  "type": "fix",
+  "text": "With full remote access on, the Health page's action answers and its install or uninstall run no longer show paths on Klyro's machine over Tailscale.",
+  "date": "2026-12-17",
+  "pull": 382
+ },
+ {
+  "file": "changes/klyro-256.md",
+  "type": "change",
+  "text": "Nothing changes for you: sessions start, restore and run the decision inbox's second opinion exactly as before. Klyro now builds those command lines through its AI runtime, a step towards runtimes other than Claude Code.",
+  "date": "2026-12-17",
+  "pull": 380
+ },
+ {
+  "file": "changes/klyro-344.md",
+  "type": "feature",
+  "text": "`klyro doctor` and the Health page now warn when your GitHub token lacks the `repo` scope or push access to a track repo, naming the repo, before a ticket fails on it mid-pipeline.",
+  "date": "2026-12-17",
+  "pull": 379
+ },
+ {
+  "file": "changes/klyro-361.md",
+  "type": "feature",
+  "text": "Open findings on the Improve page now carry their related links from the server: the finding's own row, and for a promotion that did not finish, its track and its issue, or why one is missing. Over Tailscale with full remote access on, the Improve page now hides local paths in friction entries, open findings' text, unfinished promotions, the findings error and the scorecard's file name.",
+  "date": "2026-12-17",
+  "pull": 378
+ },
+ {
+  "file": "changes/klyro-370.md",
+  "type": "feature",
+  "text": "Each decision on the Decisions page now shows a Related bar: the track, ticket and pull request it is about, or why one is missing. A link to a decision, from a Needs-you item or a held ticket, now marks that decision on the Decisions page and scrolls to it.",
+  "date": "2026-12-17",
+  "pull": 377
+ },
+ {
+  "file": "changes/klyro-373.md",
+  "type": "change",
+  "text": "On the Now page, a stuck review or a merge question Klyro could not post now shows its ticket and PR on one line, with only the short PR number as a link, the reason below it one sentence per line, and the buttons after. Other Needs-you items look as before.",
+  "date": "2026-12-17",
+  "pull": 375
+ },
+ {
+  "file": "changes/klyro-173.md",
+  "type": "feature",
+  "text": "Ticket cards, Needs-you items, session rows and shipped items on the web app now show a Related bar: the track, ticket, worker or manager session and pull request each one links to. Klyro pages open in place, a session opens its terminal, GitHub opens in a new tab, and a link Klyro does not have shows why.",
+  "date": "2026-12-17",
+  "pull": 374
+ },
+ {
+  "file": "changes/klyro-319.md",
+  "type": "change",
+  "text": "Internal: the Updates page's PR links, the worker sandbox's GitHub hosts and the scan's reading of origin now come from Klyro's code host, and a test keeps GitHub addresses out of other code. Nothing you see changes.",
+  "date": "2026-12-17",
+  "pull": 369
+ },
+ {
+  "file": "changes/klyro-255.md",
+  "type": "change",
+  "text": "Claude Code's settings moved under runtimes.claude-code (command, permissionMode, plugin), and each session role and the blind pick can name a runtime, with defaultRuntime for the rest. Your config keeps working: sessions.claude, sessions.permissionMode and sessions.plugin are still read, but klyro config set now refuses them and names the new key. Changing any runtime key on the page needs your passkey.",
+  "date": "2026-12-17",
+  "pull": 368
+ },
+ {
+  "file": "changes/klyro-343.md",
+  "type": "feature",
+  "text": "Decisions now carry their related links from the server: the track, ticket and pull request each is about, or why one is missing. A Needs-you decision item, and a held ticket that waits on a merge question, now also list that decision, linked to it on the Decisions page.",
+  "date": "2026-12-17",
+  "pull": 367
+ },
+ {
+  "file": "changes/klyro-350.md",
+  "type": "feature",
+  "text": "Workers no longer sit idle waiting on something nobody tells them about. A worker records what it waits on (its PR's checks, its review or a compaction) with `klyro worker waiting`, and Klyro types one line telling it to carry on when that happens. A worker idle with no recorded wait gets one nudge before its manager hears about it, which can delay the manager's idle event by one clerk run.",
+  "date": "2026-12-17",
+  "pull": 366
+ },
+ {
+  "file": "changes/klyro-331.md",
+  "type": "feature",
+  "text": "When your GitHub token's GraphQL or core budget drops below 20% (setting `github.budgetGuardPercent`; 0 turns it off), Klyro slows down until the budget resets: the runner skips its reads, the clerk reads only tickets with an open PR but still merges, `klyro worker wait-review` sleeps until the reset, and sessions' `gh` reads are refused while their pushes and PR updates still run.",
+  "date": "2026-12-17",
+  "pull": 362
+ },
+ {
+  "file": "changes/klyro-238.md",
+  "type": "change",
+  "text": "A stuck PR on the Now page now names its ticket and PR by title, who requested changes, and the AI review's open findings, with whether the worker contested them, so you can see why it waits without opening GitHub. A merge question that could not be posted names its ticket by title too.",
+  "date": "2026-12-17",
+  "pull": 304
+ },
+ {
+  "file": "changes/klyro-316.md",
+  "type": "fix",
+  "text": "When `klyro worker push` or `fetch` refuses an origin that is not on github.com, it no longer prints a password or token held in the origin's userinfo (the `user:token@` part of its URL); it shows `***` instead.",
+  "date": "2026-12-16",
+  "pull": 360
+ },
+ {
+  "file": "changes/klyro-315.md",
+  "type": "change",
+  "text": "Changing the providers settings (`providers.tracker`, `providers.codeHost` and `providers.repoCodeHosts`) on the Settings page now needs your passkey, and is refused until one is registered; `klyro config set` in a terminal still works. They are marked high risk, since they will decide where Klyro opens and merges changes.",
+  "date": "2026-12-16",
+  "pull": 359
+ },
+ {
+  "file": "changes/klyro-349.md",
+  "type": "feature",
+  "text": "Managers and the stall watchdog now compact an idle session themselves, without asking you to type `/compact`. A manager runs `klyro session compact <session>` on a session of its own track, and the watchdog compacts an idle worker whose screen asks for it, once per idle spell. Neither types into a session that is working, shows a menu, or has text typed in its box.",
+  "date": "2026-12-16",
+  "pull": 358
+ },
+ {
+  "file": "changes/klyro-355.md",
+  "type": "feature",
+  "text": "When GitHub never gives the `Full check (macos-latest)` job a runner and cancels it, the clerk now re-runs it by itself, once per PR head, so the PR is not left red until you re-run it. If it is lost a second time on the same head, the track's manager gets a `ci-failed` event that says so, with links to the run and the job.",
+  "date": "2026-12-16",
+  "pull": 357
+ },
+ {
+  "file": "changes/klyro-354.md",
+  "type": "change",
+  "text": "CI now runs the macOS full check only after the Ubuntu one passes, so a failing PR no longer waits on a scarce macOS runner, and merges to main no longer cancel each other's checks.",
+  "date": "2026-12-16",
+  "pull": 356
+ },
+ {
+  "file": "changes/klyro-351.md",
+  "type": "feature",
+  "text": "A ready ticket held because it changes the same files as a ticket whose worker has stalled now tells its manager once, naming both tickets and the stalled worker, and shows a line on the Now page with Peek and Open terminal while the stall lasts.",
+  "date": "2026-12-16",
+  "pull": 353
+ },
+ {
+  "file": "changes/klyro-348.md",
+  "type": "fix",
+  "text": "A Claude Code prompt suggestion drawn in grey, such as `/compact`, no longer reads as text typed and not sent: the stall watchdog stops raising it and `klyro session peek` leaves it out. Sessions now carry on when a hook asks for `/compact` instead of waiting for you; Claude Code compacts on its own.",
+  "date": "2026-12-16",
+  "pull": 352
+ },
+ {
+  "file": "changes/klyro-338.md",
+  "type": "change",
+  "text": "Workers make fewer GitHub calls: `klyro check report` and `klyro worker wait-review` reuse the clerk's read of a ticket's pull requests from the last 2 minutes instead of reading the same list again, and read GitHub as before when that read is older or does not match.",
+  "date": "2026-12-16",
+  "pull": 347
+ },
+ {
+  "file": "changes/klyro-326.md",
+  "type": "feature",
+  "text": "Klyro now records who spends your GitHub API budget: its own jobs and your sessions' `gh` calls. `klyro doctor` and the Health page show a `github budget` check with the budget left, when it resets, and the top five callers of the last hour. When less than 20% is left, it also shows under \"Needs you\" on the Now page.",
+  "date": "2026-12-16",
+  "pull": 346
+ },
+ {
+  "file": "changes/klyro-313.md",
+  "type": "feature",
+  "text": "Shipped items and Needs-you items now carry their related links from the server. A merge lists its track, issue and pull request. A Needs-you item lists its track, ticket, worker or manager session and pull request where Klyro knows them, or why one is missing.",
+  "date": "2026-12-16",
+  "pull": 345
+ },
+ {
+  "file": "changes/klyro-235.md",
+  "type": "change",
+  "text": "The browser checks now also open the Design page, so every component in every state is checked for layout and accessibility in both themes. The Design page now says the theme switch is in Settings, under Appearance.",
+  "date": "2026-12-16",
+  "pull": 342
+ },
+ {
+  "file": "changes/klyro-321.md",
+  "type": "change",
+  "text": "Sessions no longer poll GitHub by hand: the guard refuses a gh call in a shell loop and a check watch faster than once a minute, and `klyro worker wait-review` reads every minute, then every 2 minutes after 10 minutes, instead of every 30 seconds. Your GitHub API budget lasts longer.",
+  "date": "2026-12-16",
+  "pull": 341
+ },
+ {
+  "file": "changes/klyro-98.md",
+  "type": "feature",
+  "text": "Owner rulings: on the Memory page you can sign a fact with your passkey (Add owner ruling, or Make ruling on a fact). Sessions see it first in `klyro recall`, marked `ruling`, and rank it above what sessions wrote. Only you can retire one, again with your passkey. Rolling this update back needs the steps in its pull request.",
+  "date": "2026-12-16",
+  "pull": 340
+ },
+ {
+  "file": "changes/klyro-305.md",
+  "type": "feature",
+  "text": "The Sessions page's Pull request link now opens the worker's pull request itself, not a GitHub search. Each session row now carries its related links from the server: a worker's track, issue, manager session and pull request, and a manager's track, or why one is missing.",
+  "date": "2026-12-16",
+  "pull": 320
+ },
+ {
+  "file": "changes/klyro-161.md",
+  "type": "feature",
+  "text": "Settings now name Klyro's providers: `providers.tracker`, `providers.codeHost` and `providers.repoCodeHosts` (a repo's own code host). All default to GitHub, so nothing changes for you. An unknown provider is refused when the config loads, and `klyro doctor` and the Health page list the providers in use.",
+  "date": "2026-12-16",
+  "pull": 318
+ },
+ {
+  "file": "changes/now-errors-only.md",
+  "type": "change",
+  "text": "The Now page shows only failed health checks. A setup check that only warns stays on the Health page: it is no longer a \"Needs you\" item and no longer listed in Now's health summary, which lists failed checks only and says \"No check failed.\" when only warnings stand. A manager's warning stays a \"Needs you\" item with its button, and the stall fallback is unchanged.",
+  "date": "2026-12-16",
+  "pull": 317
+ },
+ {
+  "file": "changes/checks-app-optional.md",
+  "type": "fix",
+  "text": "The checks App is optional per repo. On a track repo where the App is not installed, `klyro check report` sets the owner's status as it would without the App, and `klyro doctor`'s `checks app` check stays ok and names that repo, instead of failing. A suspended installation or one without Checks: Read and write still fails.",
+  "date": "2026-12-16",
+  "pull": 314
+ },
+ {
+  "file": "changes/klyro-233.md",
+  "type": "fix",
+  "text": "Answered decisions are no longer dimmed, so their text is readable in both themes: a plain background marks them instead. Decisions and Shipped now use Klyro's own buttons, badges, fields and loading, empty and error states, and a failed load offers \"Try again\".",
+  "date": "2026-12-16",
+  "pull": 312
+ },
+ {
+  "file": "changes/klyro-296.md",
+  "type": "fix",
+  "text": "`klyro session peek` no longer shows Claude Code's dim prompt suggestion as if it were typed, and ends with one line saying whether the input box holds typed text, a menu or nothing. Klyro also turns prompt suggestions off in every session it starts, so managers stop asking you to send or clear lines nobody typed. Sessions started before this update need a fresh start to restore.",
+  "date": "2026-12-16",
+  "pull": 311
+ },
+ {
+  "file": "changes/klyro-279.md",
+  "type": "change",
+  "text": "Internal: cloning, git's GitHub credentials and URLs, the push-access check and the GitHub CLI sign-in now sit behind Klyro's code host. Nothing you see changes.",
+  "date": "2026-12-16",
+  "pull": 310
+ },
+ {
+  "file": "changes/klyro-302.md",
+  "type": "fix",
+  "text": "`klyro prove` no longer counts a PR's changelog entry in `changes/` as code to revert. A PR that changes only tests and adds its entry is now skipped as test-only instead of failing as not proved. Results written by an older `klyro prove` are refused; run it again.",
+  "date": "2026-12-16",
+  "pull": 309
+ },
+ {
+  "file": "changes/klyro-172.md",
+  "type": "feature",
+  "text": "Each ticket on the Now page now carries its related links from the server: its track, its issue, its worker session and its pull request, or why one is missing. The ticket menu's Open PR now opens the pull request itself, not a GitHub search.",
+  "date": "2026-12-16",
+  "pull": 307
+ },
+ {
+  "file": "changes/klyro-287.md",
+  "type": "change",
+  "text": "Nothing changes in what you see. Klyro's last commands that still read issue refs the old way (finding promote, finding add, the MCP server and the web page's settings) now read them like the rest of Klyro, which makes room for trackers other than GitHub Issues.",
+  "date": "2026-12-16",
+  "pull": 306
+ },
+ {
+  "file": "changes/klyro-207.md",
+  "type": "change",
+  "text": "The theme choice (System, Light or Dark) moved from the header to Settings > General > Appearance. It still applies to this browser only. The header now fits on one line on a wide screen; the away hours show when you hover the away state.",
+  "date": "2026-12-16",
+  "pull": 303
+ },
+ {
+  "file": "changes/klyro-176.md",
+  "type": "feature",
+  "text": "`klyro doctor` and the Health page now report the remote portal's TLS key exchange: the TLS version and group your ts.net address negotiates, with a warning and what to update when it is not the hybrid post-quantum group X25519MLKEM768.",
+  "date": "2026-12-16",
+  "pull": 301
+ },
+ {
+  "file": "changes/klyro-242.md",
+  "type": "feature",
+  "text": "`klyro doctor` and the Health page have a new `checks app` check: it says whether your Klyro GitHub App for the quality gate is set up, signs in, has Checks: Read and write, and is installed on every track repo, before a report fails on it. SPEC.md now has the App's setup steps.",
+  "date": "2026-12-16",
+  "pull": 300
+ },
+ {
+  "file": "changes/klyro-162.md",
+  "type": "change",
+  "text": "Internal: a shared test suite now defines what a tracker must do. GitHub Issues and an in-memory test tracker both pass it. Nothing you see changes.",
+  "date": "2026-12-16",
+  "pull": 299
+ },
+ {
+  "file": "changes/klyro-149.md",
+  "type": "feature",
+  "text": "The clerk now always asks you before it merges a pull request that changes a workflow, the build, a launcher, a lockfile or manifest, or Klyro's own guard and update code, even with auto_merge on. The question names the files. A file whose name differs only in case, such as claude.md, counts too. Add your own paths with the sensitivePaths setting.",
+  "date": "2026-12-16",
+  "pull": 298
+ },
+ {
+  "file": "changes/klyro-254.md",
+  "type": "change",
+  "text": "The specification now describes the AI runtime, the provider that runs every session, helper agent and model call: what a runtime must do, the capabilities it declares, and when Klyro refuses to start a role on it. Claude Code is still the only runtime, and nothing changes in how Klyro runs today.",
+  "date": "2026-12-16",
+  "pull": 297
+ },
+ {
+  "file": "changes/klyro-195.md",
+  "type": "change",
+  "text": "Nothing you use changes. Sessions, the janitor, the page's actions and the CLI's session, brief, check, memory and repo-trust commands now read tickets the same way as the rest of Klyro. Session names, worktree folders and stored files stay exactly as they were.",
+  "date": "2026-12-16",
+  "pull": 291
+ },
+ {
+  "file": "changes/klyro-278.md",
+  "type": "change",
+  "text": "Internal: GitHub sign-in, branch protection reads and the cache of track reads now sit behind Klyro's code host and tracker interfaces. Nothing you see changes.",
+  "date": "2026-12-16",
+  "pull": 288
+ },
+ {
+  "file": "changes/klyro-168.md",
+  "type": "fix",
+  "text": "The Now and Sessions pages now use Klyro's shared components and fit a phone. A ticket's menu button no longer sits on top of its link, the track boards wrap their columns instead of scrolling sideways, and the session tables scroll inside their own box. Session states, ticket flags and health problems show as text badges.",
+  "date": "2026-12-16",
+  "pull": 285
+ },
+ {
+  "file": "changes/klyro-174.md",
+  "type": "change",
+  "text": "Groundwork for passkey sign-in to the web app. New `klyro identity code` and `klyro identity reset` work only in your own terminal; nothing accepts their code until sign-in itself arrives. `klyro passkey remove` and replacing the passkey now also keep the sign-in devices in step with the passkey. If the passkey file cannot be read, `klyro passkey remove` still removes it and forgets every sign-in device. Klyro sessions cannot run `klyro identity` or read its files.",
+  "date": "2026-12-16",
+  "pull": 284
+ },
+ {
+  "file": "changes/klyro-282.md",
+  "type": "change",
+  "text": "The web app has a list editor for settings that hold lists, such as hosts or scanners. It refuses an empty, repeated or invalid item and says why, before anything is saved. No page uses it yet.",
+  "date": "2026-12-15",
+  "pull": 293
+ },
+ {
+  "file": "changes/klyro-274.md",
+  "type": "change",
+  "text": "Internal: the GitHub label names Klyro uses (klyro:new, klyro:track and the rest) now live only in its GitHub tracker. Nothing you see changes.",
+  "date": "2026-12-15",
+  "pull": 286
+ },
+ {
+  "file": "changes/klyro-159.md",
+  "type": "change",
+  "text": "Internal: Klyro now reads and merges pull requests, and sets their checks, through a code host interface, with GitHub as its only code host. Nothing you see changes.",
+  "date": "2026-12-15",
+  "pull": 280
+ },
+ {
+  "file": "changes/stall-watchdog-restart.md",
+  "type": "feature",
+  "text": "A worker stuck on a server error, overload or rate limit after its three automatic retries is now restarted once with its own conversation, keeping its worktree and branch. If it stalls again on the same errors, or after too many restarts, it shows under Needs you. `watchdog.autoFix` turns it off.",
+  "date": "2026-12-15",
+  "pull": 277
+ },
+ {
+  "file": "changes/klyro-246.md",
+  "type": "fix",
+  "text": "An idle manager no longer shows as stalled because of events the clerk had just written, or because Claude Code drew a dim suggested prompt in its input box. A stalled session now shows as one short line on the Now page, with Peek and Open terminal, and the Health page no longer shows its screen rows.",
+  "date": "2026-12-15",
+  "pull": 276
+ },
+ {
+  "file": "changes/klyro-158.md",
+  "type": "change",
+  "text": "Internal: Klyro now reads and writes tickets through a tracker interface, with GitHub Issues as its only tracker. Nothing you see changes.",
+  "date": "2026-12-15",
+  "pull": 275
+ },
+ {
+  "file": "changes/klyro-169.md",
+  "type": "change",
+  "text": "The Health, Updates and Improve pages now use Klyro's shared components: buttons, cards, badges, tables and the loading, empty and error states. Each check's status shows as a word, not only a coloured dot, and the Improve tables scroll on a phone instead of running off the screen.",
+  "date": "2026-12-15",
+  "pull": 273
+ },
+ {
+  "file": "changes/klyro-227.md",
+  "type": "feature",
+  "text": "With `github.checksApp.id` set and your App's private key at `~/.config/klyro/github-app.pem` (mode 600), `klyro check report` posts the security, review and proof gates as check runs from your own Klyro GitHub App instead of commit statuses. The scenario stays a status. If the key or the App sign-in fails, nothing passes and no status is set.",
+  "date": "2026-12-15",
+  "pull": 253
+ },
+ {
+  "file": "changes/klyro-155.md",
+  "type": "feature",
+  "text": "Every setting and track switch now has help: what it does, when to change it, its default, range and risk, and when it takes effect. Run `klyro config explain <key>`, such as `klyro config explain track.autoMerge`; a mistyped key gets suggestions.",
+  "date": "2026-12-15",
+  "pull": 252
+ },
+ {
+  "file": "changes/worker-fix-small-findings.md",
+  "type": "change",
+  "text": "Workers now fix a small review finding even when they disagree with it, and fix it when the AI review keeps it after a contest. They contest only findings whose fix would go against the brief or an owner decision, would be large, or would break a test or acceptance item or weaken a check. Fewer PRs wait for the owner to accept a finding.",
+  "date": "2026-12-15",
+  "pull": 251
+ },
+ {
+  "file": "changes/worker-wait-review.md",
+  "type": "feature",
+  "text": "Workers now pick up their PR's AI review within about 30 seconds of it landing. After each push or review request, a worker runs `klyro worker wait-review` as a background shell. The shell waits in code, spending no tokens, and wakes the worker when the review and the head's checks are done, instead of leaving it idle until the clerk's next run.",
+  "date": "2026-12-15",
+  "pull": 250
+ },
+ {
+  "file": "changes/klyro-204.md",
+  "type": "change",
+  "text": "Internal: the runner, the clerk, the event log and the decision inbox now pass tickets and pull requests in Klyro's provider-neutral form. Nothing you see changes: printed output, event files, clerk.json, overlaps.json and decision ids stay the same.",
+  "date": "2026-12-15",
+  "pull": 249
+ },
+ {
+  "file": "changes/klyro-237.md",
+  "type": "fix",
+  "text": "The `klyro` command keeps working after `klyro update`: before, it failed with \"permission denied\" because the new build lost its execute bit. `klyro doctor` now warns when it is missing and shows the `chmod +x` command that fixes it.",
+  "date": "2026-12-15",
+  "pull": 245
+ },
+ {
+  "file": "changes/agents-every-finding.md",
+  "type": "change",
+  "text": "For Klyro's own development: AGENTS.md now tells agents that every AI review finding, low ones included, keeps a PR at \"changes requested\", and that the review's summary comment, not the open threads, lists the findings to settle.",
+  "date": "2026-12-15",
+  "pull": 244
+ },
+ {
+  "file": "changes/klyro-241.md",
+  "type": "feature",
+  "text": "A new Memory page (after Improve) lists the facts sessions saved about each repo with `klyro remember`: pick a repo, filter by words, and see when each fact was saved and last seen. Retire a fact that no longer holds with a reason; it runs the same `klyro forget` and keeps the fact in the file as the record.",
+  "date": "2026-12-15",
+  "pull": 243
+ },
+ {
+  "file": "changes/gifted-galileo-rs4zm4.md",
+  "type": "change",
+  "text": "For Klyro's own development: AGENTS.md now tells agents working on Klyro's repo to ask for a new AI review after answering findings without a push, and never in a round with a push. Workers on your own tracks are unchanged: their playbook already works this way.",
+  "date": "2026-12-15",
+  "pull": 240
+ },
+ {
+  "file": "changes/klyro-203.md",
+  "type": "feature",
+  "text": "The `/design` page now also shows every web component (buttons, fields, badges, cards, tables, states, dialog, menu, tabs and toasts) in each of its states, including hover and focus. Switch the theme in the header to see them in light and dark.",
+  "date": "2026-12-15",
+  "pull": 236
+ },
+ {
+  "file": "changes/klyro-180.md",
+  "type": "feature",
+  "text": "The web app has a `/design` page that shows every colour, size and layer token in both the light and dark themes, with a live sample of each. It is not in the header; open it by its address or from docs/design.md.",
+  "date": "2026-12-15",
+  "pull": 234
+ },
+ {
+  "file": "changes/klyro-202.md",
+  "type": "change",
+  "text": "The web app's own components now include a dialog, menus, tabs and toasts, ready for the pages to use. No page has moved onto them yet, so nothing looks different today.",
+  "date": "2026-12-15",
+  "pull": 231
+ },
+ {
+  "file": "changes/klyro-226.md",
+  "type": "fix",
+  "text": "`klyro check report` no longer reads a file a worker's sandbox keeps from it, such as your passkey, Klyro's config or your SSH keys, even through a symlink or a hard link; it refuses the file instead. Its errors no longer quote a file's content, and `klyro worker report` no longer hangs on a FIFO.",
+  "date": "2026-12-15",
+  "pull": 230
+ },
+ {
+  "file": "changes/klyro-143.md",
+  "type": "feature",
+  "text": "New setting `github.checksApp.id`: set it to your own Klyro GitHub App's id and the clerk also accepts that App's check runs for the security, review and proof gates. The App's newest run then decides alone, and runs from any other App or from GitHub Actions never count. Left unset, nothing changes. Changing it on the page needs your passkey. Set it only for an App whose private key lives outside GitHub Actions secrets: a workflow that a pull request can change must never reach it, or that workflow could post passing runs.",
+  "date": "2026-12-15",
+  "pull": 228
+ },
+ {
+  "file": "changes/klyro-213.md",
+  "type": "fix",
+  "text": "A new change request, a new review thread, or a reopened one on a pull request whose head did not change now wakes the worker again, and restarts the wait before the manager hears the PR is stuck in review. Before reverting this update, remove the `reviewSeen` key from `clerk.json`, or the older clerk starts from an empty state.",
+  "date": "2026-12-15",
+  "pull": 225
+ },
+ {
+  "file": "changes/klyro-167.md",
+  "type": "change",
+  "text": "Every page of the web app is now checked in a real browser, at phone, tablet and desktop widths in both themes, for sideways scrolling, overlapping controls and accessibility problems such as low contrast.",
+  "date": "2026-12-15",
+  "pull": 224
+ },
+ {
+  "file": "changes/klyro-146.md",
+  "type": "fix",
+  "text": "Now's \"Needs you\" lists a held ticket as waiting for your merge approval only when Klyro's clerk holds it for that, and links straight to the merge question or the PR. A ticket parked on purpose stays off the list, and the board's held column says why a ticket is held when Klyro knows.",
+  "date": "2026-12-15",
+  "pull": 223
+ },
+ {
+  "file": "changes/stall-watchdog-fixes.md",
+  "type": "feature",
+  "text": "The clerk now nudges a worker that sits idle on a review asking for changes: one short message per PR head, at most one an hour, and after two that did not help it raises the worker to you instead. Managers hear of such workers, and of a worker with a line typed and not sent, with a new `stall` event. The Health page lists these automatic fixes. Turn the messages off with `watchdog.autoFix`.",
+  "date": "2026-12-15",
+  "pull": 221
+ },
+ {
+  "file": "changes/klyro-194.md",
+  "type": "change",
+  "text": "Inside Klyro, tracks and tickets now use the provider-neutral ticket and change references. Nothing you see changes: `klyro track show`, `klyro ticket show`, the web page, tracks.json, the cached track copies and reviewed briefs read and print exactly as before.",
+  "date": "2026-12-15",
+  "pull": 216
+ },
+ {
+  "file": "changes/klyro-140.md",
+  "type": "feature",
+  "text": "Klyro can update itself. Turn on `updates.auto` (in a terminal, or in Settings with your passkey) and a job checks the branch your clone tracks every 30 minutes (`updates.intervalMinutes`); when it is behind, it runs the same update as `klyro update`, with no model. A commit that fails to build is not tried again, and repeated skips show under Needs you and in `klyro doctor`. It is off by default. This update adds the job, so it works after this update finishes.",
+  "date": "2026-12-15",
+  "pull": 144
+ },
+ {
+  "file": "changes/klyro-208.md",
+  "type": "fix",
+  "text": "An idle session no longer shows as quiet, or gets reported as maybe hung, after Claude Code compacts it or its transcript file is touched. Klyro now reads when the transcript last recorded real work, and a compaction keeps the session's earlier state.",
+  "date": "2026-12-14",
+  "pull": 222
+ },
+ {
+  "file": "changes/klyro-185.md",
+  "type": "change",
+  "text": "Klyro's GitHub workflows are now linted with zizmor on every pull request, and the repository publishes an OpenSSF Scorecard, shown as a badge in the README.",
+  "date": "2026-12-14",
+  "pull": 212
+ },
+ {
+  "file": "changes/klyro-166.md",
+  "type": "change",
+  "text": "The web app now has its own shared buttons, fields, badges, cards, tables and loading, empty and error states, built on the design tokens and tested for keyboard use and narrow screens. Nothing looks different yet: the pages move onto them next.",
+  "date": "2026-12-14",
+  "pull": 210
+ },
+ {
+  "file": "changes/klyro-163.md",
+  "type": "change",
+  "text": "The README and the project descriptions now present Klyro as an AI software factory on your own machine, with GitHub Issues and GitHub as today's providers.",
+  "date": "2026-12-14",
+  "pull": 201
+ },
+ {
+  "file": "changes/klyro-157.md",
+  "type": "change",
+  "text": "Nothing you see changes: refs to tickets and pull requests are now read in one place, ready for trackers other than GitHub. Your tracks, decisions, sessions and worktrees keep their names. The janitor now leaves alone a worktree folder or branch Klyro could not have made, such as one numbered 0 or with a leading zero.",
+  "date": "2026-12-14",
+  "pull": 200
+ },
+ {
+  "file": "changes/vitest-5.md",
+  "type": "change",
+  "text": "Klyro now runs its tests on Vitest 5.",
+  "date": "2026-12-14",
+  "pull": 199
+ },
+ {
+  "file": "changes/typescript-7.md",
+  "type": "change",
+  "text": "Klyro now builds with TypeScript 7. The crypto-policy test finds comments with oxc-parser, since TypeScript 7 has no stable JavaScript API.",
+  "date": "2026-12-14",
+  "pull": 198
+ },
+ {
+  "file": "changes/klyro-154.md",
+  "type": "change",
+  "text": "The specification now describes planned sign-in for the portal: passkey sign-in for browsers, OAuth for the mobile app and MCP clients, scopes, step-up and an actor on every record. Nothing changes for you yet: later updates build it.",
+  "date": "2026-12-14",
+  "pull": 196
+ },
+ {
+  "file": "changes/klyro-156.md",
+  "type": "feature",
+  "text": "You can now choose a light, dark or system theme with the Theme switch in the header of the web app. Your choice is kept in this browser, and a few colours were darkened slightly so text and controls are easier to read.",
+  "date": "2026-12-14",
+  "pull": 193
+ },
+ {
+  "file": "changes/klyro-148.md",
+  "type": "change",
+  "text": "Klyro's CI workflows were audited: no job that holds a secret runs a pull request's code. The test suite now checks every workflow for actions pinned to a commit and for least-privilege permissions, and the CI job declares its own read-only token.",
+  "date": "2026-12-14",
+  "pull": 191
+ },
+ {
+  "file": "changes/klyro-153.md",
+  "type": "feature",
+  "text": "Klyro now has a written cryptography policy (docs/security/crypto-policy.md) and a cryptographic bill of materials, dist/cbom.cdx.json, that every build writes. A test keeps the code inside the policy. Nothing changes in how Klyro works: passkeys offer and accept the same four algorithms as before, now named by Klyro instead of a library default.",
+  "date": "2026-12-14",
+  "pull": 190
+ },
+ {
+  "file": "changes/klyro-152.md",
+  "type": "change",
+  "text": "SPEC.md now describes Klyro through two providers: a tracker, where tracks and tickets live, and a code host, where pull requests, checks and reviews live. GitHub Issues and GitHub remain the only implementations, so nothing changes for you yet.",
+  "date": "2026-12-14",
+  "pull": 186
+ },
+ {
+  "file": "changes/klyro-151.md",
+  "type": "change",
+  "text": "Klyro's own dependencies are now pinned to exact versions. Every build checks their licences and download source, and CI also checks their registry signatures (a local build skips that check and says so). Dependabot proposes updates weekly, only for versions at least 7 days old.",
+  "date": "2026-12-14",
+  "pull": 184
+ },
+ {
+  "file": "changes/readme-attribution.md",
+  "type": "change",
+  "text": "The README now credits Devflow, the internal Payhawk project by Atanas (@atkeranov) that Klyro is heavily influenced by.",
+  "date": "2026-12-14",
+  "pull": 183
+ },
+ {
+  "file": "changes/klyro-136.md",
+  "type": "feature",
+  "text": "The Improve page now shows the latest memory digest, right after the scorecard: for each repo, the facts added, retired and recalled since its last digest. You no longer need to open `reports/` to read it. The page only reads the digest; it never writes one.",
+  "date": "2026-12-14",
+  "pull": 182
+ },
+ {
+  "file": "changes/klyro-150.md",
+  "type": "feature",
+  "text": "You can now read how Klyro defends your machine, credentials and repos: docs/security/threat-model.md lists each attack path with its defence and the gaps still open, and docs/security/evidence.md links each defence to its proof. To report a vulnerability, follow SECURITY.md.",
+  "date": "2026-12-14",
+  "pull": 181
+ },
+ {
+  "file": "changes/stall-watchdog.md",
+  "type": "feature",
+  "text": "The clerk now notices a worker or manager that should be working and is not, and names why. Where only you can help (a permission prompt, the usage limit, a GitHub login, a passkey, a line left typed in a manager's prompt) it shows one item in Needs you after 15 minutes; a track short of startable tickets with an idle manager gets one question in Decisions; a stall it cannot name shows as a `stalls` health warning. Set the wait with `watchdog.thresholdMinutes`.",
+  "date": "2026-12-14",
+  "pull": 145
+ },
+ {
+  "file": "changes/klyro-133.md",
+  "type": "feature",
+  "text": "A daily repo memory digest: once a day (from `memoryDigest.at`, default 09:00), the hourly job writes `reports/memory-<date>.md` listing, per repo with enough activity (`memoryDigest.minActivity`, default 3), the facts added and retired since its last digest and its most recalled facts. No model runs. Run it now with `klyro memory-digest`; turn it off with `klyro config set memoryDigest.enabled false`.",
+  "date": "2026-12-14",
+  "pull": 139
+ },
+ {
+  "file": "changes/klyro-125.md",
+  "type": "feature",
+  "text": "With `remote.full` on, the Tailscale page now shows every view, the owner's buttons and the live terminal. Settings › Access has a Full portal row: the localhost page turns it on after one question, or off. `klyro remote status` and `klyro doctor` say whether it is on.",
+  "date": "2026-12-14",
+  "pull": 138
+ },
+ {
+  "file": "changes/klyro-134.md",
+  "type": "feature",
+  "text": "Repo memory now counts how often each fact is looked up: a `klyro recall` with search words raises the count of every live fact it prints. Recalls without words or with `--all`, and recalls from sandboxed workers, count nothing, and `recall`'s output is unchanged; `--json` shows the count.",
+  "date": "2026-12-14",
+  "pull": 137
+ },
+ {
+  "file": "changes/klyro-123.md",
+  "type": "feature",
+  "text": "A green PR that sits in review with no approval on its head for 20 minutes, while its worker is not working, now tells the track's manager once per push (`review-stuck`), and shows in Now's \"Needs you\" 20 minutes later if it still stands. Workers now settle every review finding and say a PR is ready only once its head is approved.",
+  "date": "2026-12-14",
+  "pull": 135
+ },
+ {
+  "file": "changes/klyro-129.md",
+  "type": "fix",
+  "text": "The weekly scorecard now shows control and bidi characters in friction text as visible escapes such as \\u001b, so an entry can no longer clear the screen or reorder the \"Fixes that did not hold\" line that you and the triage read.",
+  "date": "2026-12-14",
+  "pull": 132
+ },
+ {
+  "file": "changes/friction-list-escape.md",
+  "type": "fix",
+  "text": "`klyro friction list` now shows control and bidi characters in an entry as visible `\\uXXXX` escapes, so text a session wrote can no longer clear your terminal or reorder what you read. The friction log itself keeps the text as written.",
+  "date": "2026-12-14",
+  "pull": 131
+ },
+ {
+  "file": "changes/klyro-117.md",
+  "type": "change",
+  "text": "Managers and workers now retire a remembered repo fact that the default branch shows to be wrong or stale, with `klyro forget` and a reason, so later sessions stop following it. They retire only facts they checked themselves.",
+  "date": "2026-12-14",
+  "pull": 130
+ },
+ {
+  "file": "changes/klyro-111.md",
+  "type": "fix",
+  "text": "When the clerk cannot post a merge question to the inbox, you now see it on the Now page under \"Needs you\", and the track's manager is told once per head. Before, the failure was only in the clerk's log. The PR is not held or merged, and the clerk asks again on each run until the question posts.",
+  "date": "2026-12-14",
+  "pull": 128
+ },
+ {
+  "file": "changes/klyro-124.md",
+  "type": "feature",
+  "text": "A new setting, `remote.full` (off by default), opens the whole portal over Tailscale to your own login on an untagged device: every page's API, the owner's actions and the web terminal, so another laptop needs no SSH tunnel. Turn it on with `klyro config set remote.full true`. Passkey registration and enrollment codes stay on the Mac, and once a passkey is registered, what it signs is refused remotely. Until the page update lands, type a page's path to reach it.",
+  "date": "2026-12-14",
+  "pull": 126
+ },
+ {
+  "file": "changes/klyro-65.md",
+  "type": "change",
+  "text": "On a track with the quality gate on, a PR now merges only once its `klyro/proof` status passed (proved or skipped). Open PRs wait until their worker proves and reports the head. On Klyro's own repo, a PR whose merge base is older than #109 still proves with `./zuke test` and ends `Head failed`: rebase it on main, then run `klyro prove` and `klyro check report --kind proof`.",
+  "date": "2026-12-14",
+  "pull": 122
+ },
+ {
+  "file": "changes/klyro-112.md",
+  "type": "feature",
+  "text": "Your own MCP client can now record a finding and add a friction entry through `klyro mcp`, without going to the terminal. It cannot touch your decisions, nor approve, merge or change any setting.",
+  "date": "2026-12-14",
+  "pull": 120
+ },
+ {
+  "file": "changes/klyro-110.md",
+  "type": "feature",
+  "text": "With a standing approval you signed (`klyro repo-trust ask owner/repo`), new workers of that repository no longer stop at Claude Code's folder-trust prompt for 30 days: the clerk presses it for you and tells the track's manager. A folder with project settings files (`.claude/settings.json`, `.claude/settings.local.json`, `.mcp.json`), or one that is not Klyro's worktree for a working ticket, still asks you. Each clerk run withdraws an approval once it expires.",
+  "date": "2026-12-14",
+  "pull": 119
+ },
+ {
+  "file": "changes/klyro-109.md",
+  "type": "change",
+  "text": "Klyro's own proof now runs `./zuke proof`, which leaves out the five test suites that need a local port, so `klyro prove` passes in a worker's sandbox. `./zuke test` and CI still run every suite.",
+  "date": "2026-12-14",
+  "pull": 118
+ },
+ {
+  "file": "changes/klyro-99.md",
+  "type": "feature",
+  "text": "A brief may now say `ships: none` for work that changes no files, such as an investigation. Its worker opens no PR: it posts its result on the ticket with `klyro worker report`, the ticket moves to review, and you accept the result in the inbox. The acceptance question now says a worker may have posted the result and recommends you read it first.",
+  "date": "2026-12-14",
+  "pull": 116
+ },
+ {
+  "file": "changes/klyro-107.md",
+  "type": "feature",
+  "text": "A wrong or stale repo fact can now be retired: `klyro forget <owner/repo> <id> --reason '<why>'`. `klyro recall` stops listing it, and `klyro recall --all` shows it with when, by whom and why. The fact stays in the file as the record; to bring it back, delete its `retired` key by hand.",
+  "date": "2026-12-14",
+  "pull": 115
+ },
+ {
+  "file": "changes/klyro-103.md",
+  "type": "change",
+  "text": "Managers and workers now read what earlier sessions learned about a repo before they write a brief or plan, and save short, checked facts for the next session. A recalled fact counts as a lead: a command from it runs only once the repo itself confirms it.",
+  "date": "2026-12-14",
+  "pull": 114
+ },
+ {
+  "file": "changes/klyro-90.md",
+  "type": "feature",
+  "text": "`klyro repo-trust ask owner/repo` asks you in Decisions for a 30-day standing approval of a repository's new worker folders; `list` and `revoke` show and end it. The clerk does not use it yet: until the next update every folder still asks you, and an approval's 30 days run from when it was asked.",
+  "date": "2026-12-14",
+  "pull": 113
+ },
+ {
+  "file": "changes/klyro-100.md",
+  "type": "fix",
+  "text": "The Bash guard now checks the commands inside `$(…)`, backticks, `<(…)` and `>(…)`, quoted or nested, and inside unquoted heredoc bodies, under the same rules. A call whose substitutions it cannot read to their end, or that nests them more than 8 deep, is refused with a message that says how to write it instead.",
+  "date": "2026-12-14",
+  "pull": 108
+ },
+ {
+  "file": "changes/klyro-92.md",
+  "type": "feature",
+  "text": "On the Decisions page you can now select several folder-trust questions and answer them all with one Touch ID prompt, using Trust selected or Don't trust selected, instead of one prompt per folder.",
+  "date": "2026-12-14",
+  "pull": 106
+ },
+ {
+  "file": "changes/klyro-77.md",
+  "type": "feature",
+  "text": "A ticket whose brief says `ships: none` can now finish without a pull request: once you accept its result comment in the decision inbox (signed where the track requires it), the clerk closes it and moves it to done. The clerk never merges a PR for such a ticket. `klyro brief write` does not take `ships: none` yet; that comes with the follow-up that lets workers report a result.",
+  "date": "2026-12-14",
+  "pull": 105
+ },
+ {
+  "file": "changes/klyro-13.md",
+  "type": "feature",
+  "text": "Your own Claude Code can now read Klyro directly: `klyro mcp --install` prints the command that connects it to a read-only MCP server with five tools, for your tracks, tickets and briefs, and the decision inbox. Klyro's own sessions cannot start it.",
+  "date": "2026-12-14",
+  "pull": 104
+ },
+ {
+  "file": "changes/klyro-63.md",
+  "type": "fix",
+  "text": "The command guard now reads heredocs the way the shell does. A command written after a heredoc opener on the same line, or hidden by something that only looks like a heredoc (a quoted `<<`, `<<<`, a `<<` in a comment or in arithmetic), is checked and refused like any other. Every command the guard refused before is still refused.",
+  "date": "2026-12-14",
+  "pull": 102
+ },
+ {
+  "file": "changes/klyro-7.md",
+  "type": "feature",
+  "text": "Sessions can now share what they learn about a repo. `klyro remember owner/repo '<fact>'` stores a short fact, such as which command runs the tests, and `klyro recall owner/repo [words]` lists the repo's facts, newest first. Facts are kept per repo, at most 200, and a repeat is counted instead of stored twice.",
+  "date": "2026-12-14",
+  "pull": 101
+ },
+ {
+  "file": "changes/klyro-88.md",
+  "type": "feature",
+  "text": "`klyro role set worker.small model|effort <value>` and the Settings page's worker card, under \"Small tickets\", now set the model and effort of a worker on a `size: small` ticket, and `klyro role list` shows them. Sessions can no longer reach the web page's roles routes (`/api/roles`).",
+  "date": "2026-12-14",
+  "pull": 97
+ },
+ {
+  "file": "changes/klyro-86.md",
+  "type": "fix",
+  "text": "A merge question for a pull request that changes many dependencies now reaches the inbox. Before, it failed to post and the merge waited unasked. Each dependency gets its own line while they fit; the rest are listed together or counted, and the question names the full count.",
+  "date": "2026-12-14",
+  "pull": 96
+ },
+ {
+  "file": "changes/klyro-82.md",
+  "type": "fix",
+  "text": "The session guard no longer splits a command at an escaped `\\;`, `\\&` or `\\|`, or at the `|` of a `>|` redirect. A force-push written as `git push origin x\\;y --force`, or a write to `~/.npmrc` with `>|`, is now refused like its plain form, while `find … -exec … \\;` still runs.",
+  "date": "2026-12-14",
+  "pull": 95
+ },
+ {
+  "file": "changes/klyro-76.md",
+  "type": "feature",
+  "text": "A brief may now carry `risk: medium` or `risk: high`. The code review gate then needs a `## Rollback` section in the PR body, and the merge question names the risk, or says `risk unknown`. `klyro check report --kind review` now refuses, for every ticket, a brief that cannot be read or that someone other than you last edited, including a brief someone else removed or an issue someone else opened with no brief.",
+  "date": "2026-12-14",
+  "pull": 94
+ },
+ {
+  "file": "changes/klyro-67.md",
+  "type": "feature",
+  "text": "Klyro can now take one passkey signature for several folder-trust questions at once, through its API; each one is still checked on its own before Klyro presses anything. The Decisions page's buttons for it follow.",
+  "date": "2026-12-14",
+  "pull": 93
+ },
+ {
+  "file": "changes/klyro-75.md",
+  "type": "change",
+  "text": "A ticket whose brief says `size: small` now starts its worker on `sessions.worker.small`'s model and effort, when the runner starts it and you were the last to edit the issue. Set them with `klyro config set sessions.worker.small.model <model>` and `sessions.worker.small.effort <level>`; each left unset uses the worker's own. Workers you start by hand are unchanged.",
+  "date": "2026-12-14",
+  "pull": 91
+ },
+ {
+  "file": "changes/klyro-73.md",
+  "type": "fix",
+  "text": "The janitor no longer removes the worktree or Docker containers of a worker that waits to be restored after a reboot, so the restore can still start it. `klyro doctor` and the Health page now have a `sessions` check that lists the sessions the last restore could not start, and why.",
+  "date": "2026-12-14",
+  "pull": 89
+ },
+ {
+  "file": "changes/klyro-79.md",
+  "type": "fix",
+  "text": "`klyro check report` no longer lets a file path, a scanner's output or a proof test path forge one of Klyro's markers in the PR body. It now refuses a PR body whose Klyro markers are duplicated, unpaired, out of order, overlapping or outside the `## Security and review` section, names the marker, and writes nothing until the body is edited by hand.",
+  "date": "2026-12-14",
+  "pull": 87
+ },
+ {
+  "file": "changes/klyro-74.md",
+  "type": "feature",
+  "text": "The weekly scorecard now reports findings added, promoted and dismissed, against the period before, and how many are open now.",
+  "date": "2026-12-14",
+  "pull": 85
+ },
+ {
+  "file": "changes/klyro-66.md",
+  "type": "feature",
+  "text": "A worker or manager stopped at Claude Code's folder-trust prompt no longer waits for you to open a terminal. The clerk asks you in Decisions whether to trust that folder. Sign \"Trust this folder\" with your passkey and it presses the prompt for you. Choose \"Don't trust it\" and it stops the session and holds a worker's ticket. Unsigned answers are never acted on, and a question goes away by itself once the session moves on.",
+  "date": "2026-12-14",
+  "pull": 84
+ },
+ {
+  "file": "changes/klyro-52.md",
+  "type": "feature",
+  "text": "After a reboot or a tmux crash, the runner job now starts your managers and workers again, each resuming its own conversation with the settings it started with. A session it cannot restore safely stays listed and is named with the reason; `klyro session restore --dry-run` shows what it would do.",
+  "date": "2026-12-13",
+  "pull": 83
+ },
+ {
+  "file": "changes/klyro-50.md",
+  "type": "feature",
+  "text": "The Improve page now lists the open findings sessions recorded, and each one has Promote and Dismiss buttons. They run the same code as `klyro finding promote` and `dismiss`, show the command before and after, and Promote offers only the tracks of the finding's repo. When any action on the page fails, its dialog now shows the command it ran above the error.",
+  "date": "2026-12-13",
+  "pull": 81
+ },
+ {
+  "file": "changes/klyro-6.md",
+  "type": "feature",
+  "text": "A brief may now start with a `size: small` line, before `## Goal`, to say it names every file and every edit; `klyro brief show` prints it and the review covers it. It does not yet change how a worker starts. `risk:` and `ships:` lines are refused until Klyro acts on them, and so is any other value. Briefs already on issues read and stay reviewed as before.",
+  "date": "2026-12-13",
+  "pull": 80
+ },
+ {
+  "file": "changes/klyro-64.md",
+  "type": "change",
+  "text": "Klyro now checks that a signed decision is still exactly what you signed: a decision file edited by hand after your signed answer shows `NOT SIGNED … the decision changed after signing`, and the clerk will not act on it, so answer it again on the page. It also lays the groundwork for answering Claude Code's folder-trust prompt from the inbox: a new kind of question only Klyro's clerk can ask, always signed with your passkey. Nothing asks it yet.",
+  "date": "2026-12-13",
+  "pull": 78
+ },
+ {
+  "file": "changes/klyro-55.md",
+  "type": "fix",
+  "text": "The command guard no longer lets a session slip past its rules with a backslash, a redirect or a missing space: `curl … 2>&1 | bash`, `pulls/7\\/merge`, `git -c core\\.hooksPath=…`, `true \\>& gh pr merge 1`, `echo '>'& gh pr merge 1` and `echo x>.npmrc` are now refused for every role, as their plain forms already were.",
+  "date": "2026-12-13",
+  "pull": 72
+ },
+ {
+  "file": "changes/klyro-48.md",
+  "type": "feature",
+  "text": "A worker now records its `klyro prove` result on the PR: `klyro check report --kind proof` sets a `klyro/proof` status and adds a Proof block under Security and review. Klyro checks the base, the changed files and any skip against GitHub's copy itself. The clerk does not require `klyro/proof` yet, so nothing new holds a merge.",
+  "date": "2026-12-13",
+  "pull": 71
+ },
+ {
+  "file": "changes/runner-overlap-hold.md",
+  "type": "feature",
+  "text": "The runner no longer starts a ready ticket whose brief names a file that a ticket already being worked on changes; it starts the track's next ticket instead and tells the manager once per pair. `klyro overlaps accept` lets a pair run together, and `klyro runner --ticket` says why it refuses such a ticket.",
+  "date": "2026-12-13",
+  "pull": 70
+ },
+ {
+  "file": "changes/klyro-39.md",
+  "type": "feature",
+  "text": "`klyro finding promote <id> --track <owner/repo#n>` turns a finding into a `klyro:new` ticket on a track of its repo, quoting its text safely; a retry reuses the issue it made. `klyro finding add` now refuses control and hidden characters in the text and the path.",
+  "date": "2026-12-13",
+  "pull": 69
+ },
+ {
+  "file": "changes/klyro-5.md",
+  "type": "feature",
+  "text": "Klyro now keeps a record of how each session started, beside its settings, and checks such a record strictly before it would ever start a session from it again. Sessions can no longer read or edit these records, the session list or the restore list while the sandbox is on. Nothing is restored yet: that comes next.",
+  "date": "2026-12-13",
+  "pull": 68
+ },
+ {
+  "file": "changes/org-move.md",
+  "type": "change",
+  "text": "Klyro moved to `klyro-sh/klyro`. The default for `selfImprovement.repo` is now `klyro-sh/klyro`, and Klyro's own AI review posts as the `klyro-worker-bee` GitHub App: comment `@klyro-worker-bee review` or `@klyro-worker-bee accept <id> <reason>` on a pull request. GitHub forwards the old URLs, but a clone should run `git remote set-url origin https://github.com/klyro-sh/klyro.git`.",
+  "date": "2026-12-13",
+  "pull": 56
+ },
+ {
+  "file": "changes/self-improvement-modes.md",
+  "type": "feature",
+  "text": "Self-improvement can now be off, partly on or fully on. With `selfImprovement.fixes: issues`, the new default, the triage files each fix to Klyro as an issue. With `prs` it opens a PR, from a fork when you cannot push to Klyro's repo; with a track set, each fix becomes a ticket on it instead. Changing this setting needs your passkey. To keep PRs as before, set `selfImprovement.fixes` to `prs`.",
+  "date": "2026-12-13",
+  "pull": 54
+ },
+ {
+  "file": "changes/triage-track.md",
+  "type": "feature",
+  "text": "New setting `selfImprovement.track`. Set it to a track, and the triage stops opening its own PRs: it files each fix to Klyro as a new ticket on that track, and tells the track's manager. The ticket then gets a brief, a worker and a PR like any other, and merges under that track's switches, Merge without asking included. `klyro ticket add` opens such a ticket. Off by default; changing it needs your passkey.",
+  "date": "2026-12-13",
+  "pull": 53
+ },
+ {
+  "file": "changes/klyro-3.md",
+  "type": "feature",
+  "text": "New `klyro prove`: a worker can show that a PR's tests depend on its change. It runs the repo's test command at the PR's head, then again with the PR's non-test files put back to the base, where it must fail. The command comes from `.klyro/proof.json` in the repo. The result is not yet recorded on the PR.",
+  "date": "2026-12-13",
+  "pull": 51
+ },
+ {
+  "file": "changes/check-clone-integrity.md",
+  "type": "fix",
+  "text": "`klyro check scan` and `klyro check report` now read commits from Klyro's own copy of the repo, fetched from GitHub, never from the worker's clone or worktree. Push before you scan: a commit GitHub does not have is refused. The first scan of a repo fetches it once into your state folder. A scenario report is refused while git is told to skip a file on disk.",
+  "date": "2026-12-13",
+  "pull": 49
+ },
+ {
+  "file": "changes/klyro-45.md",
+  "type": "change",
+  "text": "Workers must put the text of `klyro worker ask`, `klyro friction` and `klyro finding add` in single quotes and run each on its own. The guard refuses any shell syntax outside those quotes, since these commands run outside the worker's sandbox.",
+  "date": "2026-12-13",
+  "pull": 47
+ },
+ {
+  "file": "changes/klyro-10.md",
+  "type": "feature",
+  "text": "New `klyro overlaps` lists open tickets of one repo whose briefs or pull requests name the same files, so two workers do not change the same code at once. The manager runs it before it readies a ticket, and `klyro overlaps accept <ticket> <other> --reason \"<why>\"` records a pair that may run together. Workers cannot run either command.",
+  "date": "2026-12-13",
+  "pull": 46
+ },
+ {
+  "file": "changes/klyro-9.md",
+  "type": "feature",
+  "text": "The weekly scorecard has a new \"Token cost\" section: the model requests and tokens your managers, workers, the triage and each type of helper agent spent, against the period before, and what workers spent while their PR waited to merge. `klyro stats --cost` prints the same for now, with `--days` for another period. The numbers come from Claude Code's transcripts on your machine; nothing is sent anywhere.",
+  "date": "2026-12-13",
+  "pull": 44
+ },
+ {
+  "file": "changes/check-exact-commit.md",
+  "type": "fix",
+  "text": "`klyro check scan` and `klyro check report` now judge exactly the commit they record. A scan stops and records nothing when the worktree moves to another commit or a tracked file changes while it runs; scan again then. Both read every commit's own content, also where the clone holds a git replacement for it. Scanner variables in your environment, such as `GITLEAKS_CONFIG`, no longer change a scan; `SEMGREP_APP_TOKEN` still works.",
+  "date": "2026-12-13",
+  "pull": 43
+ },
+ {
+  "file": "changes/klyro-8.md",
+  "type": "feature",
+  "text": "Workers now record small problems they notice outside their ticket, such as a stale comment or a missing test, instead of dropping them or filling your board with tickets. The same problem reported again is counted, not repeated. See them with `klyro finding list`, and close one with `klyro finding dismiss <id> --reason \"<why>\"`.",
+  "date": "2026-12-13",
+  "pull": 42
+ },
+ {
+  "file": "changes/health-checks.md",
+  "type": "fix",
+  "text": "Health no longer says you are signed out of GitHub when `gh` was only slow to answer: it now waits up to 30 seconds, and otherwise says it could not check. The branch protection warning has a Keep the bypass button: sign with your passkey and the warning goes away, while a missing rule still warns. It also says who can bypass the rules, such as repository admins, in plain words.",
+  "date": "2026-12-13",
+  "pull": 41
+ },
+ {
+  "file": "changes/stop-finished-workers.md",
+  "type": "fix",
+  "text": "A worker whose pull request has merged is now stopped by itself, so the next ready ticket can start. Before, finished workers kept running and filled every worker slot until you or a manager stopped them. A worker in the middle of a turn is left to finish it first. Its worktree is removed later by the janitor, and only when nothing in it would be lost.",
+  "date": "2026-12-13",
+  "pull": 40
+ },
+ {
+  "file": "changes/unsigned-worker-commits.md",
+  "type": "fix",
+  "text": "If your git config signs commits, workers no longer guess what to do when the sandbox hides your key: some committed unsigned, others stopped. The manager now asks you once per track whether its workers may make unsigned commits on their own branches, and no worker turns signing off without your answer.",
+  "date": "2026-12-13",
+  "pull": 36
+ },
+ {
+  "file": "changes/now-title-test.md",
+  "type": "fix",
+  "text": "Nothing changes for you when you use Klyro. A test of the Now page's tab title could fail now and then in CI, which held up pull requests that had nothing to do with it; it now waits for the title.",
+  "date": "2026-12-13",
+  "pull": 35
+ },
+ {
+  "file": "changes/worker-local-ports.md",
+  "type": "fix",
+  "text": "On a Mac, workers now know that tests which start a local server cannot run in their sandbox: they run the rest, name those tests in the pull request, and read their result in CI, instead of treating it as a failure to chase. Local ports stay closed to workers on purpose, since opening them would also let a worker reach Klyro's own page.",
+  "date": "2026-12-13",
+  "pull": 34
+ },
+ {
+  "file": "changes/sessions-stay-in-tmux.md",
+  "type": "fix",
+  "text": "A Klyro session can no longer slip into Claude Code's background by a press of ← or `/background`. Klyro then saw it as exited while it still worked, and a second manager could start on the same track. Both are now off in Klyro's sessions; your own Claude Code sessions are unchanged. It applies to sessions started afterwards.",
+  "date": "2026-12-13",
+  "pull": 33
+ },
+ {
+  "file": "changes/check-git-hardening.md",
+  "type": "fix",
+  "text": "`klyro check scan` and `klyro check report` no longer let a checkout's git config start a program outside the worker's sandbox, in their own git calls or in the scanners'. Both now work only in a ticket's worktree made by Klyro; any other checkout, also one named with `--dir`, is refused. They fetch over HTTPS with the GitHub CLI's sign-in.",
+  "date": "2026-12-12",
+  "pull": 38
+ },
+ {
+  "file": "changes/portal-speed.md",
+  "type": "fix",
+  "text": "The portal loads quickly on a busy Mac. Klyro ran its jobs at macOS's background priority, which starves them when the Mac is under load: a page could take ten seconds or more. The portal now runs at interactive priority, like an app you are using, and so do updates started from the page. The other jobs run at standard priority. During an update, the Updates page also says when it has stopped waiting and is switching versions.",
+  "date": "2026-12-12",
+  "pull": 37
+ },
+ {
+  "file": "changes/restart-after-update.md",
+  "type": "fix",
+  "text": "The portal comes back after an update on a Mac. Klyro asked macOS to start the new server before the old one had finished stopping; macOS refused (\"Bootstrap failed: 5: Input/output error\") and the portal stayed off until `klyro install` was run by hand. `klyro install` and `klyro update` now wait for the old server to stop, and try a refused start again.",
+  "date": "2026-12-12",
+  "pull": 32
+ },
+ {
+  "file": "changes/scenario-before-merge.md",
+  "type": "fix",
+  "text": "The `scenarioBeforeMerge` track switch now works. With it on, the clerk merges a PR whose brief has a `## Scenario` only after that scenario passed on the PR's latest commit. The worker has a fresh helper run the steps and records each result in the PR as the `klyro/scenario` status. A brief without a scenario merges as before, and a new or revised one must number its steps. The switch stays off by default, and turning it off on the Settings page asks for your passkey once you have one. Running workers learn this when they restart.",
+  "date": "2026-12-12",
+  "pull": 31
+ },
+ {
+  "file": "changes/portal-branding.md",
+  "type": "change",
+  "text": "The portal shows the Klyro logo in its header, and the logo's mark as the tab icon. Settings is no longer one long page: a side menu opens one section at a time (General, Tracks, Roles, Access, All settings, Recent changes). Each track has a card whose switches say what they do, and roles are folded to one line each until you open them.",
+  "date": "2026-12-12",
+  "pull": 30
+ },
+ {
+  "file": "changes/answered-decisions.md",
+  "type": "fix",
+  "text": "A decision you answered now looks answered: it moves to its own section with your answer and who acts on it next, and leaves the page by itself once acted on. Before, it kept its Sign buttons and stayed until you refreshed. Now no longer lists a merge you already signed. Signing a merge also starts the clerk at once instead of waiting up to 10 minutes.",
+  "date": "2026-12-12",
+  "pull": 29
+ },
+ {
+  "file": "changes/klyro-4.md",
+  "type": "feature",
+  "text": "A session whose turn ends on an API error, such as an overload or a rate limit, now carries on by itself after 1, 3 and then 10 minutes instead of sitting idle. When three retries do not help, its manager is told, and you are if it stalls again. A lost login or a billing problem goes to \"Needs you\" on the Now page. The Now and Sessions pages show such sessions as \"retrying\" or \"stalled\". Sessions already running when you update get this once they are restarted.",
+  "date": "2026-12-12",
+  "pull": 28
+ },
+ {
+  "file": "changes/built-with-klyro.md",
+  "type": "change",
+  "text": "The README now says that Klyro is built with Klyro, and links to the track its own features run on.",
+  "date": "2026-12-12",
+  "pull": 27
+ },
+ {
+  "file": "changes/klyro-12.md",
+  "type": "feature",
+  "text": "Report a Klyro problem without leaving the session: type `/klyro:gripe <what went wrong>`, or say it in words. The session files it in the friction log with its ticket, role and recent Klyro commands. The triage then starts at the next hourly run even if it already ran today, at most 3 extra times a day. Your stop rule and the self-improvement switch still apply.",
+  "date": "2026-12-12",
+  "pull": 25
+ },
+ {
+  "file": "changes/worker-track-switches.md",
+  "type": "fix",
+  "text": "Workers can read their track's switches again: the sandbox blocked `klyro track list`, so a worker had to guess whether the scenario check or the quality gate was on. Workers already running need a restart to get this.\n\nThe branch protection warning now says what closes the gap it found. If you keep a bypass on purpose, add the repo to the new `github.acceptedBypass` setting and the warning goes away; missing rules still warn.",
+  "date": "2026-12-12",
+  "pull": 24
+ },
+ {
+  "file": "changes/klyro-11.md",
+  "type": "change",
+  "text": "Managers now compact their conversation at 50% of the context window instead of Claude Code's default, so they keep more detail. Workers and the daily triage start with Claude Code's Remote Control off, so they no longer show up on your phone and in claude.ai. Change either per role on the Settings page, or with `klyro role set <role> autoCompactPercent <1-100|claude|default>` and `klyro role set <role> remoteControl <off|owner|default>`. It applies to sessions started afterwards.",
+  "date": "2026-12-12",
+  "pull": 23
+ },
+ {
+  "file": "changes/comment-markers.md",
+  "type": "fix",
+  "text": "Text quoted from a finding can no longer end an HTML comment in a pull request's body with `--!>`; only `-->` was removed before.",
+  "date": "2026-12-12",
+  "pull": 22
+ },
+ {
+  "file": "changes/trusted-review.md",
+  "type": "change",
+  "text": "The AI review a push starts on Klyro's own pull requests can now approve them, so a clean pull request no longer needs a second review run.",
+  "date": "2026-12-12",
+  "pull": 21
+ },
+ {
+  "file": "changes/portal-live.md",
+  "type": "change",
+  "text": "Every page of the web app now stays current on its own: Now, Decisions, Sessions, Shipped, Settings, Updates, Health and Improve reload when something they show changes, or read again on a short timer while the tab is open. The Refresh button is gone; the header shows Live, or Reconnecting while the live stream is down. Nothing reloads under a field you are typing in or an open dialog, and a hidden tab reads nothing until you come back.",
+  "date": "2026-12-12",
+  "pull": 19
+ },
+ {
+  "file": "changes/portal-admin.md",
+  "type": "feature",
+  "text": "The web app now does the admin work you used to need a terminal for. A Health page shows every setup check with a button that fixes it, plus install, clean-up, snapshot and triage. An Improve page shows the friction log, what the triage did and cost, and the latest scorecard. Settings can now change every setting, replace your passkey, and turn remote access on or off, with enrollment codes and device keys. Once a passkey is registered, every change under All settings, a track switch that loosens a safety check, and uninstalling the jobs need it.",
+  "date": "2026-12-12",
+  "pull": 17
+ },
+ {
+  "file": "changes/portal-actions.md",
+  "type": "feature",
+  "text": "The web page now does what you used to need a terminal for: tracks, starting and stopping sessions (a ready ticket is claimed with the runner's checks), sending to or peeking at a session, ticket status, merge approval, withdrawing a decision, the runner and clerk, and away mode. Each button shows the `klyro` command it runs. A Sessions page joins the menu, and pages refresh as soon as something changes. `klyro runner --json` now exits 1 when a ticket was not claimed.",
+  "date": "2026-12-12",
+  "pull": 16
+ },
+ {
+  "file": "changes/portal-terminal.md",
+  "type": "feature",
+  "text": "The Sessions page now shows each manager's and worker's live terminal beside the session list, like `klyro session attach` in the browser: click it to type into the session, Cmd/Ctrl+Escape to stop. Over Tailscale the page shows the session's screen read-only and takes no keys.\n\n`@totollybot review` now approves a clean PR as totollybot (the approval `main` requires) or requests changes; push runs never decide.",
+  "date": "2026-12-11",
+  "pull": 15
+ },
+ {
+  "file": "changes/ai-review.md",
+  "type": "change",
+  "text": "Pull requests to Klyro now get an AI review, security and code quality, posted by the totollybot GitHub App.",
+  "date": "2026-12-11"
+ },
+ {
+  "file": "changes/branding.md",
+  "type": "change",
+  "text": "Klyro has a logo and a mascot. The README now covers what Klyro is, how it works, a quick start, the web app, phone access and safety. AGENTS.md maps the architecture and code for anyone working on Klyro. Klyro is released under the MIT License.",
+  "date": "2026-12-11"
+ },
+ {
+  "file": "changes/brief-review.md",
+  "type": "feature",
+  "text": "Every brief now needs a `## Security` section and checkable acceptance items, and a ticket moves to ready only after two read-only Opus helpers checked the brief's facts and reviewed it: `klyro brief write --ready` needs `--reviewed <record>` for the brief as it stands. Briefs already on issues stay readable; their next write adds the section. The runner also skips a ready ticket whose brief is not reviewed as it stands and tells the manager once; turn the track's `requireBriefReview` switch off for a track readied before this.",
+  "date": "2026-12-11"
+ },
+ {
+  "file": "changes/helper-agents.md",
+  "type": "feature",
+  "text": "Sessions can hand mechanical work (lookups, gathering across PRs, bulk renames) to three small helper agents on cheaper models that only load the tools they need, so managers and workers spend fewer tokens on routine steps.",
+  "date": "2026-12-11"
+ },
+ {
+  "file": "changes/ignore-observability.md",
+  "type": "change",
+  "text": "A clone no longer lists the `observability/` folder some Claude Code plugins write as a change to commit.",
+  "date": "2026-12-11"
+ },
+ {
+  "file": "changes/janitor.md",
+  "type": "feature",
+  "text": "Klyro now cleans up after its workers: worktrees of finished tickets, their `klyro/*` branches, leftover session files, and the Docker containers, volumes, networks and images workers made. Work that is not on GitHub, uncommitted, or in local files such as `.env` is never removed, only listed, and the janitor runs no hook or program a worker could have set in a worktree; `klyro janitor run --dry-run` shows what would go, and the Now page warns when kept worktrees grow large.",
+  "date": "2026-12-11"
+ },
+ {
+  "file": "changes/quality-gate.md",
+  "type": "feature",
+  "text": "Klyro now has its own quality gate: before a PR is ready, the worker scans its diff with gitleaks, osv-scanner and semgrep, runs fresh Opus security and code reviews with a verify pass, and records every finding's fix or reason in the PR, and the clerk merges only once the `klyro/security` and `klyro/review` statuses pass on the head (per-track `qualityGate` switch, on by default; `klyro doctor` says which scanners to install).",
+  "date": "2026-12-11"
+ },
+ {
+  "file": "changes/remote-api.md",
+  "type": "feature",
+  "text": "Remote access now runs on HTTPS at your machine's Tailscale name, added beside your own `tailscale serve` routes without touching them. From your phone you can see Now, Shipped, Settings and Updates, and after `klyro remote enroll` sign answers, settings changes and updates with a passkey. Run `klyro remote setup` again to switch over. The API is now versioned at /api/v1, with an OpenAPI document and a live event stream.",
+  "date": "2026-12-11"
+ },
+ {
+  "file": "changes/role-settings.md",
+  "type": "feature",
+  "text": "The Settings page has a Roles section: one card per role (manager, worker, triage and each helper agent) to pick its model and effort, read its full prompt, and add your own instructions to it. Changes apply to sessions started afterwards. Prompt changes ask once more and need your passkey once one is set up; `klyro role` does the same in a terminal.",
+  "date": "2026-12-11"
+ },
+ {
+  "file": "changes/setup-wizard.md",
+  "type": "feature",
+  "text": "Set up Klyro on a new machine with `./zuke setup`: a step-by-step terminal wizard that checks the tools, puts `klyro` on your PATH, asks for your settings, schedules the jobs, runs `klyro doctor`, helps you register your passkey, adds a first track and turns on phone access over Tailscale. It skips what is already done, so you can run it again at any time.",
+  "date": "2026-12-11"
+ },
+ {
+  "file": "changes/updates-page.md",
+  "type": "feature",
+  "text": "A new Updates page lists what an update would bring, one line per merged PR, and updates Klyro with one click. The hourly job checks for updates, so the list is current without opening a terminal.",
+  "date": "2026-12-11"
+ },
+ {
+  "file": "changes/worker-sandbox.md",
+  "type": "feature",
+  "text": "Workers now run inside Claude Code's Bash sandbox with deny rules for your credentials and a network allowlist (GitHub and the package registries, plus `sessions.network.allow`), the guard refuses piped installs and token leaks, a PR that adds or changes a dependency waits for your approval (`hold_new_dependencies`), and `klyro doctor` checks each track repo's branch protection.",
+  "date": "2026-12-11"
+ },
+ {
+  "file": "changes/worker-watch.md",
+  "type": "feature",
+  "text": "The Now page now shows what each worker is really doing (working, waiting for permission, waiting on its manager, turn ended, or quiet) and for how long, and a worker that stays stuck after its manager was told lands in \"Needs you\". Workers ask their manager with `klyro worker ask` instead of writing lines nobody reads.",
+  "date": "2026-12-11"
+ }
+]

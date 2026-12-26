@@ -1,7 +1,8 @@
 name: PR
 
-# The gate for anything landing on `main`: `./zuke build` is the same command
-# `deploy.yml` runs (npm ci → sync from Klyro → astro check → astro build → link check), so a broken page
+# The gate for anything landing on `main`, the automated docs sync from
+# klyro-sh/klyro included: `./zuke build` is the same command
+# `deploy.yml` runs (npm ci → astro check → astro build → link check), so a broken page
 # fails here instead of after it is already deployed.
 on:
   pull_request:
@@ -17,6 +18,7 @@ concurrency:
 
 jobs:
   build:
+    # The required check on `main`: renaming it blocks every merge.
     name: Build the site
     runs-on: ubuntu-latest
     steps:

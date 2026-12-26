@@ -1,0 +1,2074 @@
+[
+ {
+  "key": "timeZone",
+  "title": "Time zone",
+  "what": "The IANA time zone Klyro uses for away hours, the daily jobs, snapshots and the memory digest.",
+  "when": "Set it when the machine's clock zone is not the one you work in.",
+  "default": "The machine's time zone.",
+  "risk": "low",
+  "takesEffect": "now",
+  "source": "src/away.ts",
+  "related": [
+   "awayHours",
+   "memoryDigest.at"
+  ]
+ },
+ {
+  "key": "maxWorkingSessions",
+  "title": "Most workers at once",
+  "what": "The most worker sessions running at the same time, across all tracks. The runner starts no new worker past it. A worker that ended its turn and waits, such as for your answer or another ticket, is asleep and does not count, up to twice as many as the limit.",
+  "when": "Raise it to deliver more tickets in parallel; lower it to spend less of your usage limit or to ease load on the machine.",
+  "default": "3 workers.",
+  "units": "sessions",
+  "range": {
+   "min": 1,
+   "max": 20
+  },
+  "risk": "low",
+  "takesEffect": "now",
+  "source": "src/pipeline/runner.ts",
+  "related": [
+   "track.paused",
+   "track.readyFloor"
+  ]
+ },
+ {
+  "key": "awayHours",
+  "title": "Away hours",
+  "what": "A daily window, as { start, end } in 24-hour time, in which sessions treat you as away after 30 minutes without a prompt from you, and send their questions to the decision inbox.",
+  "when": "Set it to the hours you are usually off, such as 23:00 to 08:00, so sessions keep working without waiting on chat.",
+  "default": "null: no away hours; you are away only when you say so with klyro away on.",
+  "risk": "low",
+  "takesEffect": "now",
+  "source": "src/away.ts",
+  "related": [
+   "timeZone"
+  ]
+ },
+ {
+  "key": "sensitivePaths",
+  "title": "Sensitive paths",
+  "what": "Globs of files, relative to a repo's top folder, such as deploy/** or **/*.pem. The clerk always asks you before it merges a PR that changes one, in every repo, whatever auto_merge says. They add to Klyro's built-in list of workflows, build files, launchers, lockfiles and its own guard and update code; gates.sensitiveExcept removes from it.",
+  "when": "Add the paths of a repo whose change you want to see before it merges, such as its deploy scripts.",
+  "default": "[]: only the built-in list.",
+  "risk": "high",
+  "confirm": {
+   "text": "Removing a glob lets PRs that change those files merge without asking you. Change the list?"
+  },
+  "takesEffect": "now",
+  "source": "src/pipeline/sensitive-paths.ts",
+  "related": [
+   "gates.sensitiveExcept",
+   "track.autoMerge",
+   "track.holdNewDependencies"
+  ]
+ },
+ {
+  "key": "gates.autoMerge",
+  "title": "Auto merge on every track",
+  "what": "The clerk merges green, approved and settled PRs without asking you, on every track that does not set its own autoMerge switch. Each such merge leaves a comment on its PR. A PR that changes a sensitive file still asks, unless gates.sensitiveExcept names the file.",
+  "when": "Turn it on when you trust the reviews on all your tracks to stand without you.",
+  "default": "false: the clerk asks you before each merge.",
+  "options": [
+   {
+    "value": "true",
+    "text": "Approved PRs merge without asking, unless the track says otherwise."
+   },
+   {
+    "value": "false",
+    "text": "Each merge waits for your answer, unless the track says otherwise."
+   }
+  ],
+  "risk": "high",
+  "confirm": {
+   "text": "This decides for every track without its own switch whether approved PRs merge without asking you. Change it?"
+  },
+  "takesEffect": "now",
+  "source": "src/tracks/registry.ts",
+  "related": [
+   "track.autoMerge",
+   "gates.requireSignature",
+   "sensitivePaths"
+  ]
+ },
+ {
+  "key": "gates.holdNewDependencies",
+  "title": "Ask before new dependencies on every track",
+  "what": "The merge question names each dependency a PR adds or changes, on every track that does not set its own holdNewDependencies switch. Off drops only those lines: dependency files still ask through the sensitive-path gate, unless gates.sensitiveExcept names them.",
+  "when": "Leave it on, so the question tells you which dependencies change.",
+  "default": "true: the question names them.",
+  "options": [
+   {
+    "value": "true",
+    "text": "The merge question names dependency changes."
+   },
+   {
+    "value": "false",
+    "text": "The question leaves them out; dependency files still ask through the sensitive-path gate, unless gates.sensitiveExcept names them."
+   }
+  ],
+  "risk": "high",
+  "confirm": {
+   "text": "This decides for every track without its own switch whether merge questions name dependency changes. Change it?"
+  },
+  "takesEffect": "now",
+  "source": "src/tracks/registry.ts",
+  "related": [
+   "track.holdNewDependencies",
+   "sensitivePaths"
+  ]
+ },
+ {
+  "key": "gates.requireSignature",
+  "title": "Passkey for ask-first answers on every track",
+  "what": "An answer to an ask-first decision, a merge included, needs your passkey signature, on every track that does not set its own requireSignature switch. Each answer taken without one is recorded. A merge approved in the web app is signed also with this off, once the Mac has a passkey.",
+  "when": "Leave it on. Turn it off only when no track has anything at stake.",
+  "default": "true: ask-first answers need your passkey.",
+  "options": [
+   {
+    "value": "true",
+    "text": "Ask-first answers need your passkey, unless the track says otherwise."
+   },
+   {
+    "value": "false",
+    "text": "Any answer counts, signed or not, unless the track says otherwise."
+   }
+  ],
+  "risk": "high",
+  "confirm": {
+   "text": "This decides for every track without its own switch whether ask-first answers, merges included, need your passkey. Change it?"
+  },
+  "takesEffect": "now",
+  "source": "src/tracks/registry.ts",
+  "related": [
+   "track.requireSignature",
+   "gates.autoMerge"
+  ]
+ },
+ {
+  "key": "gates.acceptResults",
+  "title": "Accept results without asking",
+  "what": "What happens when a ships: none ticket, one that opens no PR, reports its result. With auto, the clerk accepts the result and closes the ticket without asking you, when the brief was reviewed as it stands and has no risk: line, and the result's acceptance list marks every item PASS. Each one leaves a comment on the ticket. Any other result still asks. It holds for every track; no track switch overrides it.",
+  "when": "Set it to auto when you trust your workers' own reports on tickets that change no files.",
+  "default": "ask: you accept each result in the inbox.",
+  "options": [
+   {
+    "value": "ask",
+    "text": "Each result waits for your answer in the inbox."
+   },
+   {
+    "value": "auto",
+    "text": "A result that marks every acceptance item PASS closes its ticket without asking, unless its brief has a risk: line or is not reviewed as it stands."
+   }
+  ],
+  "risk": "high",
+  "confirm": {
+   "text": "With auto, Klyro closes a ships: none ticket when its result marks every acceptance item PASS, without asking you. The result is posted under your login (a worker's report posts there too), and Klyro does not read it against the brief. Change it?"
+  },
+  "takesEffect": "now",
+  "source": "src/pipeline/acceptance.ts",
+  "related": [
+   "gates.autoMerge",
+   "gates.requireSignature"
+  ]
+ },
+ {
+  "key": "gates.sensitiveExcept",
+  "title": "Sensitive files that need no question",
+  "what": "Globs of files on Klyro's built-in sensitive list, such as build.ts, whose change no longer makes the clerk ask before a merge. Start one with owner/repo: to limit it to that repo, as in my-org/app:build.ts. Klyro's own guard and update code needs klyro-sh/klyro: in front. * and ** match no name that starts with a dot, so name .github/** itself. Your own sensitive paths still ask, and so do an ask-before-merge label, a changed dependency while its gate is on, and a track without auto merge. A PR you were already asked about still waits for that answer.",
+  "when": "Add the files you keep being asked about and always approve.",
+  "default": "[]: every file on the built-in list asks.",
+  "risk": "high",
+  "confirm": {
+   "text": "On a track with auto merge, a PR that changes these files merges once it is green and approved, without asking you. The built-in list covers CI workflows, build files, lockfiles, and Klyro's own guard and update code. Change the list?"
+  },
+  "takesEffect": "now",
+  "source": "src/pipeline/sensitive-paths.ts",
+  "related": [
+   "sensitivePaths",
+   "gates.autoMerge",
+   "gates.holdNewDependencies"
+  ]
+ },
+ {
+  "key": "gates.messagePeople",
+  "title": "Message people without asking",
+  "what": "What happens when a track's manager wants to message someone other than you and Klyro's sessions. With decide, the manager decides it and goes ahead without asking you. Each use is recorded as a gate-skipped event, and klyro doctor counts them. Workers and the triage still ask. It holds for every track; no track switch overrides it.",
+  "when": "Set it to decide when you trust your managers to write to other people in your name.",
+  "default": "ask: you answer each one in the inbox.",
+  "options": [
+   {
+    "value": "ask",
+    "text": "Each message to other people waits for your answer in the inbox."
+   },
+   {
+    "value": "decide",
+    "text": "A manager goes ahead with the option it recommends, and Klyro records it."
+   }
+  ],
+  "risk": "high",
+  "confirm": {
+   "text": "With decide, a manager goes ahead and messages people other than you without asking you and without your passkey. Klyro records the decision, but does not check what the manager then does. Change it?"
+  },
+  "takesEffect": "now",
+  "source": "src/decisions/inbox.ts",
+  "related": [
+   "gates.breakingChanges",
+   "gates.requireSignature"
+  ]
+ },
+ {
+  "key": "gates.breakingChanges",
+  "title": "Break existing users without asking",
+  "what": "What happens when a track's manager wants to change a public contract in a way that breaks existing users. With decide, the manager decides it and goes ahead without asking you. Each use is recorded as a gate-skipped event, and klyro doctor counts them. Workers and the triage still ask. It holds for every track; no track switch overrides it.",
+  "when": "Set it to decide when nobody depends on your public contracts yet.",
+  "default": "ask: you answer each one in the inbox.",
+  "options": [
+   {
+    "value": "ask",
+    "text": "Each breaking change waits for your answer in the inbox."
+   },
+   {
+    "value": "decide",
+    "text": "A manager goes ahead with the option it recommends, and Klyro records it."
+   }
+  ],
+  "risk": "high",
+  "confirm": {
+   "text": "With decide, a manager goes ahead with changes that break existing users without asking you and without your passkey. Klyro records the decision, but does not check what the manager then does. Change it?"
+  },
+  "takesEffect": "now",
+  "source": "src/decisions/inbox.ts",
+  "related": [
+   "gates.messagePeople",
+   "gates.requireSignature"
+  ]
+ },
+ {
+  "key": "gates.folderTrust",
+  "title": "Repositories whose worker folders need no question",
+  "what": "Repositories, as owner/repo in lower case, whose new worker folders the clerk trusts without asking you, for workers on Claude Code and on Codex CLI. Each folder is still checked: it must be Klyro's own worktree for a working ticket, or the clerk asks you. The clerk does not trust a folder that holds project settings files of the worker's own runtime: on Claude Code it asks you, on Codex CLI you answer in the session's window. Each use is recorded as a gate-skipped event. A listed repository still asks after you chose ask-each-time or revoked its standing approval, or when a question about it is open or ran out unanswered.",
+  "when": "Add a repository when you always trust its new worker folders. To stop it, remove the repository from this list; klyro repo-trust revoke does not stop the list.",
+  "default": "[]: the clerk asks you for each new worker folder, unless you signed a standing approval for its repository.",
+  "risk": "high",
+  "confirm": {
+   "text": "The clerk will trust new worker folders of every repository on this list without asking you and without your passkey, for as long as it is listed. A trusted folder lets Claude Code or Codex load the project settings and hooks in it. Klyro still checks each folder and records each use. Only removing a repository from the list stops it. Change the list?"
+  },
+  "takesEffect": "now",
+  "source": "src/pipeline/trust.ts",
+  "related": [
+   "gates.requireSignature"
+  ]
+ },
+ {
+  "key": "defaultRuntime",
+  "title": "Default runtime",
+  "what": "The AI runtime every session role and the blind pick run on when they name none: an id from runtimes, or claude-code, which always exists.",
+  "when": "Change it to move every role that names no runtime to another configured runtime at once.",
+  "default": "claude-code: Claude Code, as runtimes.claude-code configures it.",
+  "risk": "high",
+  "confirm": {
+   "text": "Every new session and blind pick that names no runtime will run this runtime's program. Change it?"
+  },
+  "takesEffect": "next-session",
+  "source": "src/runtimes/index.ts",
+  "related": [
+   "runtimes",
+   "sessions.manager.runtime",
+   "sessions.worker.runtime",
+   "sessions.triage.runtime",
+   "inbox.blindPickRuntime"
+  ]
+ },
+ {
+  "key": "runtimes",
+  "title": "Runtimes",
+  "what": "The AI runtimes Klyro may run, by id, such as { \"claude-code\": { \"kind\": \"claude-code\", \"command\": \"/opt/claude\" } }. Each has a kind (claude-code, codex, or local-pi for a model on this machine) and that kind's settings. A local-pi runtime takes only local, its server and model, and answers one-shot prompts: klyro local-ask and the blind pick. A codex runtime takes only command, answers the blind pick and runs a read-only helper bound to it. The id claude-code exists without an entry, with Claude Code's defaults.",
+  "when": "Under Runtimes in Safety, change how Claude Code runs, or add a runtime: a second install under another id, Codex for the blind pick or a reviewer, or a local model. Only klyro config set runtimes in a terminal sets them all at once.",
+  "default": "{}: only claude-code, with its defaults.",
+  "risk": "high",
+  "confirm": {
+   "text": "This changes which program every session on these runtimes runs and with what permissions, and it can turn Klyro's guard off. Change the runtimes?"
+  },
+  "takesEffect": "next-session",
+  "source": "src/runtimes/index.ts",
+  "related": [
+   "defaultRuntime",
+   "runtimes.claude-code.command",
+   "runtimes.claude-code.permissionMode",
+   "runtimes.claude-code.plugin"
+  ]
+ },
+ {
+  "key": "runtimes.claude-code.command",
+  "title": "Claude Code command",
+  "what": "The Claude Code CLI Klyro runs for every session on the claude-code runtime: a name on PATH or an absolute path.",
+  "when": "Change it only when Claude Code is installed under another name or outside PATH.",
+  "default": "claude, found on PATH.",
+  "risk": "high",
+  "confirm": {
+   "text": "Every new session will run the program named here, with your sign-in, and Klyro's rules hold only as far as that program applies them. Change it?"
+  },
+  "takesEffect": "next-session",
+  "source": "src/runtimes/claude-code/index.ts",
+  "related": [
+   "runtimes.claude-code.plugin",
+   "runtimes.claude-code.permissionMode",
+   "sessions.claude"
+  ]
+ },
+ {
+  "key": "runtimes.claude-code.permissionMode",
+  "title": "Permission mode",
+  "what": "Passed to Claude Code as --permission-mode for every session on the claude-code runtime: how much a session may do without asking.",
+  "when": "Change it only when you know which prompts you want sessions to skip or keep.",
+  "default": "null: Claude Code's own default mode.",
+  "options": [
+   {
+    "value": "acceptEdits",
+    "text": "File edits are accepted without asking; other actions still ask."
+   },
+   {
+    "value": "auto",
+    "text": "Claude Code's automatic mode: an automated check reviews each action."
+   },
+   {
+    "value": "bypassPermissions",
+    "text": "Nothing asks: every action runs. Only the sandbox and deny rules still hold."
+   },
+   {
+    "value": "manual",
+    "text": "Every action asks first."
+   },
+   {
+    "value": "dontAsk",
+    "text": "Actions not already allowed are refused instead of asking."
+   },
+   {
+    "value": "plan",
+    "text": "Sessions only plan and change nothing."
+   }
+  ],
+  "risk": "high",
+  "confirm": {
+   "text": "This changes what every new session may do without asking you. Change the permission mode?"
+  },
+  "takesEffect": "next-session",
+  "source": "src/runtimes/claude-code/index.ts",
+  "related": [
+   "sessions.sandbox.enabled",
+   "runtimes.claude-code.plugin",
+   "sessions.permissionMode"
+  ]
+ },
+ {
+  "key": "runtimes.claude-code.plugin",
+  "title": "Klyro plugin",
+  "what": "Loads Klyro's Claude Code plugin into every session on the claude-code runtime: the rules, the playbooks, the helper agents and the guard that refuses merges, approvals and credential reads.",
+  "when": "Leave it on. Turn it off only to debug a session without Klyro's plugin.",
+  "default": "true: every session loads the plugin.",
+  "options": [
+   {
+    "value": "true",
+    "text": "Sessions load Klyro's rules, playbooks, helpers and guard."
+   },
+   {
+    "value": "false",
+    "text": "Sessions start without them: no guard, and no Klyro playbook."
+   }
+  ],
+  "risk": "high",
+  "confirm": {
+   "value": false,
+   "text": "New sessions will start without Klyro's rules and guard, so nothing refuses a merge, an approval or a credential read. Turn the plugin off?"
+  },
+  "takesEffect": "next-session",
+  "source": "src/runtimes/claude-code/index.ts",
+  "related": [
+   "sessions.sandbox.enabled",
+   "runtimes.claude-code.command",
+   "sessions.plugin"
+  ]
+ },
+ {
+  "key": "sessions.claude",
+  "title": "Claude Code command (old key)",
+  "what": "Read for compatibility only: a config file that sets it still works, as runtimes.claude-code.command with the same value. runtimes.claude-code.command wins when only it is set, and a file that sets both to different values does not load.",
+  "when": "Never set it: klyro config set refuses it. Set runtimes.claude-code.command instead.",
+  "default": "Unset: Klyro reads the new key.",
+  "risk": "high",
+  "confirm": {
+   "text": "Set runtimes.claude-code.command instead."
+  },
+  "takesEffect": "next-session",
+  "source": "src/config.ts",
+  "related": [
+   "runtimes.claude-code.command"
+  ]
+ },
+ {
+  "key": "sessions.permissionMode",
+  "title": "Permission mode (old key)",
+  "what": "Read for compatibility only: a config file that sets it still works, as runtimes.claude-code.permissionMode with the same value. runtimes.claude-code.permissionMode wins when only it is set, and a file that sets both to different values does not load.",
+  "when": "Never set it: klyro config set refuses it. Set runtimes.claude-code.permissionMode instead.",
+  "default": "Unset: Klyro reads the new key.",
+  "risk": "high",
+  "confirm": {
+   "text": "Set runtimes.claude-code.permissionMode instead."
+  },
+  "takesEffect": "next-session",
+  "source": "src/config.ts",
+  "related": [
+   "runtimes.claude-code.permissionMode"
+  ]
+ },
+ {
+  "key": "sessions.plugin",
+  "title": "Klyro plugin (old key)",
+  "what": "Read for compatibility only: a config file that sets it still works, as runtimes.claude-code.plugin with the same value. runtimes.claude-code.plugin wins when only it is set, and a file that sets both to different values does not load.",
+  "when": "Never set it: klyro config set refuses it. Set runtimes.claude-code.plugin instead.",
+  "default": "Unset: Klyro reads the new key.",
+  "risk": "high",
+  "confirm": {
+   "text": "Set runtimes.claude-code.plugin instead."
+  },
+  "takesEffect": "next-session",
+  "source": "src/config.ts",
+  "related": [
+   "runtimes.claude-code.plugin"
+  ]
+ },
+ {
+  "key": "sessions.manager.model",
+  "title": "Manager model",
+  "what": "The model manager sessions run on, passed to their runtime.",
+  "when": "Use a stronger model for harder work, or a smaller one to spend less of your usage limit.",
+  "default": "null: the runtime's own default model.",
+  "risk": "low",
+  "takesEffect": "next-session",
+  "source": "src/sessions/service.ts",
+  "related": [
+   "sessions.manager.effort",
+   "sessions.manager.autoCompactPercent",
+   "sessions.manager.remoteControl"
+  ]
+ },
+ {
+  "key": "sessions.manager.effort",
+  "title": "Manager effort",
+  "what": "How much manager sessions think before acting, passed to their runtime as its effort level.",
+  "when": "Raise it when sessions miss things; lower it to save tokens on routine work.",
+  "default": "null: the runtime's own default effort.",
+  "options": [
+   {
+    "value": "low",
+    "text": "Fastest and cheapest; little thinking before acting."
+   },
+   {
+    "value": "medium",
+    "text": "Some thinking; a balance of cost and care."
+   },
+   {
+    "value": "high",
+    "text": "More thinking before each step."
+   },
+   {
+    "value": "xhigh",
+    "text": "Much more thinking; slower and dearer."
+   },
+   {
+    "value": "max",
+    "text": "The most thinking Claude Code allows; the slowest and dearest."
+   }
+  ],
+  "risk": "low",
+  "takesEffect": "next-session",
+  "source": "src/sessions/service.ts",
+  "related": [
+   "sessions.manager.model",
+   "sessions.manager.autoCompactPercent",
+   "sessions.manager.remoteControl"
+  ]
+ },
+ {
+  "key": "sessions.manager.autoCompactPercent",
+  "title": "Manager auto-compact point",
+  "what": "The share of the context window at which a manager session compacts its conversation. null leaves the runtime's own threshold.",
+  "when": "Lower it to keep long sessions lean and cheap; raise it to keep more detail before a compaction.",
+  "default": "50 percent.",
+  "units": "percent",
+  "range": {
+   "min": 1,
+   "max": 100
+  },
+  "risk": "low",
+  "takesEffect": "next-session",
+  "source": "src/sessions/service.ts",
+  "related": [
+   "sessions.manager.model",
+   "sessions.manager.effort",
+   "sessions.manager.remoteControl"
+  ]
+ },
+ {
+  "key": "sessions.manager.remoteControl",
+  "title": "Manager Remote Control",
+  "what": "Whether manager sessions start with Claude Code's Remote Control. This is Claude Code's feature, not Klyro's remote access.",
+  "when": "Set it to owner to follow these sessions from the Claude app, or off to keep them local.",
+  "default": "owner: follows your own Claude Code setting.",
+  "options": [
+   {
+    "value": "off",
+    "text": "Starts without Claude Code's Remote Control; you can still turn it on in the session with /remote-control."
+   },
+   {
+    "value": "owner",
+    "text": "Follows your own Claude Code setting for Remote Control."
+   }
+  ],
+  "risk": "low",
+  "takesEffect": "next-session",
+  "source": "src/sessions/service.ts",
+  "related": [
+   "sessions.manager.model",
+   "sessions.manager.effort",
+   "sessions.manager.autoCompactPercent",
+   "remote.enabled"
+  ]
+ },
+ {
+  "key": "sessions.manager.runtime",
+  "title": "Manager runtime",
+  "what": "The AI runtime manager sessions run on: an id from runtimes, or claude-code, which always exists.",
+  "when": "Set it to run these sessions on another configured runtime, such as a second Claude Code install.",
+  "default": "null: defaultRuntime.",
+  "risk": "high",
+  "confirm": {
+   "text": "New manager sessions will run on this runtime's program and settings. Change it?"
+  },
+  "takesEffect": "next-session",
+  "source": "src/runtimes/index.ts",
+  "related": [
+   "defaultRuntime",
+   "runtimes",
+   "sessions.manager.model"
+  ]
+ },
+ {
+  "key": "sessions.worker.model",
+  "title": "Worker model",
+  "what": "The model worker sessions run on, passed to their runtime.",
+  "when": "Use a stronger model for harder work, or a smaller one to spend less of your usage limit.",
+  "default": "null: the runtime's own default model.",
+  "risk": "low",
+  "takesEffect": "next-session",
+  "source": "src/sessions/service.ts",
+  "related": [
+   "sessions.worker.effort",
+   "sessions.worker.autoCompactPercent",
+   "sessions.worker.remoteControl"
+  ]
+ },
+ {
+  "key": "sessions.worker.effort",
+  "title": "Worker effort",
+  "what": "How much worker sessions think before acting, passed to their runtime as its effort level.",
+  "when": "Raise it when sessions miss things; lower it to save tokens on routine work.",
+  "default": "null: the runtime's own default effort.",
+  "options": [
+   {
+    "value": "low",
+    "text": "Fastest and cheapest; little thinking before acting."
+   },
+   {
+    "value": "medium",
+    "text": "Some thinking; a balance of cost and care."
+   },
+   {
+    "value": "high",
+    "text": "More thinking before each step."
+   },
+   {
+    "value": "xhigh",
+    "text": "Much more thinking; slower and dearer."
+   },
+   {
+    "value": "max",
+    "text": "The most thinking Claude Code allows; the slowest and dearest."
+   }
+  ],
+  "risk": "low",
+  "takesEffect": "next-session",
+  "source": "src/sessions/service.ts",
+  "related": [
+   "sessions.worker.model",
+   "sessions.worker.autoCompactPercent",
+   "sessions.worker.remoteControl"
+  ]
+ },
+ {
+  "key": "sessions.worker.autoCompactPercent",
+  "title": "Worker auto-compact point",
+  "what": "The share of the context window at which a worker session compacts its conversation. null leaves the runtime's own threshold.",
+  "when": "Lower it to keep long sessions lean and cheap; raise it to keep more detail before a compaction.",
+  "default": "null: the runtime's own threshold.",
+  "units": "percent",
+  "range": {
+   "min": 1,
+   "max": 100
+  },
+  "risk": "low",
+  "takesEffect": "next-session",
+  "source": "src/sessions/service.ts",
+  "related": [
+   "sessions.worker.model",
+   "sessions.worker.effort",
+   "sessions.worker.remoteControl"
+  ]
+ },
+ {
+  "key": "sessions.worker.remoteControl",
+  "title": "Worker Remote Control",
+  "what": "Whether worker sessions start with Claude Code's Remote Control. This is Claude Code's feature, not Klyro's remote access.",
+  "when": "Set it to owner to follow these sessions from the Claude app, or off to keep them local.",
+  "default": "off: workers start without Remote Control.",
+  "options": [
+   {
+    "value": "off",
+    "text": "Starts without Claude Code's Remote Control; you can still turn it on in the session with /remote-control."
+   },
+   {
+    "value": "owner",
+    "text": "Follows your own Claude Code setting for Remote Control."
+   }
+  ],
+  "risk": "low",
+  "takesEffect": "next-session",
+  "source": "src/sessions/service.ts",
+  "related": [
+   "sessions.worker.model",
+   "sessions.worker.effort",
+   "sessions.worker.autoCompactPercent",
+   "remote.enabled"
+  ]
+ },
+ {
+  "key": "sessions.worker.runtime",
+  "title": "Worker runtime",
+  "what": "The AI runtime worker sessions run on: an id from runtimes, or claude-code, which always exists. A small-ticket worker runs on it too.",
+  "when": "Set it to run these sessions on another configured runtime, such as a second Claude Code install or Codex CLI. No worker starts on Codex CLI yet.",
+  "default": "null: defaultRuntime.",
+  "risk": "high",
+  "confirm": {
+   "text": "New worker sessions will run on this runtime's program and settings. Change it?"
+  },
+  "takesEffect": "next-session",
+  "source": "src/runtimes/index.ts",
+  "related": [
+   "defaultRuntime",
+   "runtimes",
+   "sessions.worker.model"
+  ]
+ },
+ {
+  "key": "sessions.worker.small.model",
+  "title": "Small-ticket worker model",
+  "what": "The model of a worker the runner starts on a brief marked size: small.",
+  "when": "Set a smaller model so small tickets cost less.",
+  "default": "null: the worker's own model.",
+  "risk": "low",
+  "takesEffect": "next-session",
+  "source": "src/sessions/service.ts",
+  "related": [
+   "sessions.worker.small.effort",
+   "sessions.worker.model"
+  ]
+ },
+ {
+  "key": "sessions.worker.small.effort",
+  "title": "Small-ticket worker effort",
+  "what": "The effort of a worker the runner starts on a brief marked size: small.",
+  "when": "Set a lower effort so small tickets cost less.",
+  "default": "null: the worker's own effort.",
+  "options": [
+   {
+    "value": "low",
+    "text": "Fastest and cheapest; little thinking before acting."
+   },
+   {
+    "value": "medium",
+    "text": "Some thinking; a balance of cost and care."
+   },
+   {
+    "value": "high",
+    "text": "More thinking before each step."
+   },
+   {
+    "value": "xhigh",
+    "text": "Much more thinking; slower and dearer."
+   },
+   {
+    "value": "max",
+    "text": "The most thinking Claude Code allows; the slowest and dearest."
+   }
+  ],
+  "risk": "low",
+  "takesEffect": "next-session",
+  "source": "src/sessions/service.ts",
+  "related": [
+   "sessions.worker.small.model",
+   "sessions.worker.effort"
+  ]
+ },
+ {
+  "key": "sessions.triage.model",
+  "title": "Triage model",
+  "what": "The model triage sessions run on, passed to their runtime.",
+  "when": "Use a stronger model for harder work, or a smaller one to spend less of your usage limit.",
+  "default": "null: the manager's model is used, or the runtime's default when that is unset too.",
+  "risk": "low",
+  "takesEffect": "next-session",
+  "source": "src/sessions/service.ts",
+  "related": [
+   "sessions.triage.effort",
+   "sessions.triage.autoCompactPercent",
+   "sessions.triage.remoteControl"
+  ]
+ },
+ {
+  "key": "sessions.triage.effort",
+  "title": "Triage effort",
+  "what": "How much triage sessions think before acting, passed to their runtime as its effort level.",
+  "when": "Raise it when sessions miss things; lower it to save tokens on routine work.",
+  "default": "null: the manager's effort is used, or the runtime's default when that is unset too.",
+  "options": [
+   {
+    "value": "low",
+    "text": "Fastest and cheapest; little thinking before acting."
+   },
+   {
+    "value": "medium",
+    "text": "Some thinking; a balance of cost and care."
+   },
+   {
+    "value": "high",
+    "text": "More thinking before each step."
+   },
+   {
+    "value": "xhigh",
+    "text": "Much more thinking; slower and dearer."
+   },
+   {
+    "value": "max",
+    "text": "The most thinking Claude Code allows; the slowest and dearest."
+   }
+  ],
+  "risk": "low",
+  "takesEffect": "next-session",
+  "source": "src/sessions/service.ts",
+  "related": [
+   "sessions.triage.model",
+   "sessions.triage.autoCompactPercent",
+   "sessions.triage.remoteControl"
+  ]
+ },
+ {
+  "key": "sessions.triage.autoCompactPercent",
+  "title": "Triage auto-compact point",
+  "what": "The share of the context window at which a triage session compacts its conversation. null leaves the runtime's own threshold.",
+  "when": "Lower it to keep long sessions lean and cheap; raise it to keep more detail before a compaction.",
+  "default": "null: the runtime's own threshold.",
+  "units": "percent",
+  "range": {
+   "min": 1,
+   "max": 100
+  },
+  "risk": "low",
+  "takesEffect": "next-session",
+  "source": "src/sessions/service.ts",
+  "related": [
+   "sessions.triage.model",
+   "sessions.triage.effort",
+   "sessions.triage.remoteControl"
+  ]
+ },
+ {
+  "key": "sessions.triage.remoteControl",
+  "title": "Triage Remote Control",
+  "what": "Whether triage sessions start with Claude Code's Remote Control. This is Claude Code's feature, not Klyro's remote access.",
+  "when": "Set it to owner to follow these sessions from the Claude app, or off to keep them local.",
+  "default": "off: the triage starts without Remote Control.",
+  "options": [
+   {
+    "value": "off",
+    "text": "Starts without Claude Code's Remote Control; you can still turn it on in the session with /remote-control."
+   },
+   {
+    "value": "owner",
+    "text": "Follows your own Claude Code setting for Remote Control."
+   }
+  ],
+  "risk": "low",
+  "takesEffect": "next-session",
+  "source": "src/sessions/service.ts",
+  "related": [
+   "sessions.triage.model",
+   "sessions.triage.effort",
+   "sessions.triage.autoCompactPercent",
+   "remote.enabled"
+  ]
+ },
+ {
+  "key": "sessions.triage.runtime",
+  "title": "Triage runtime",
+  "what": "The AI runtime triage sessions run on: an id from runtimes, or claude-code, which always exists.",
+  "when": "Set it to run these sessions on another configured runtime, such as a second Claude Code install.",
+  "default": "null: the manager's runtime, or defaultRuntime when that is unset too.",
+  "risk": "high",
+  "confirm": {
+   "text": "New triage sessions will run on this runtime's program and settings. Change it?"
+  },
+  "takesEffect": "next-session",
+  "source": "src/runtimes/index.ts",
+  "related": [
+   "defaultRuntime",
+   "runtimes",
+   "sessions.triage.model"
+  ]
+ },
+ {
+  "key": "sessions.agents",
+  "title": "Helper agent models",
+  "what": "A model per helper agent, such as klyro-lookup, replacing the one its file ships with. An agent left out keeps its shipped model. Set it in the Roles section.",
+  "when": "Move a helper to a stronger model when its work falls short, or to a smaller one to save tokens.",
+  "default": "{}: every helper keeps the model its file ships with.",
+  "options": [
+   {
+    "value": "haiku",
+    "text": "The smallest and cheapest model."
+   },
+   {
+    "value": "sonnet",
+    "text": "The middle model."
+   },
+   {
+    "value": "opus",
+    "text": "A strong model for judgement work."
+   },
+   {
+    "value": "fable",
+    "text": "The strongest model."
+   }
+  ],
+  "risk": "low",
+  "takesEffect": "next-session",
+  "source": "src/roles.ts",
+  "related": [
+   "sessions.worker.model",
+   "sessions.manager.model"
+  ]
+ },
+ {
+  "key": "sessions.agentRuntimes.klyro-brief-reviewer",
+  "title": "Brief reviewer runtime",
+  "what": "The AI runtime the helper agent klyro-brief-reviewer runs on: an id from runtimes, or claude-code, which always exists. On another runtime than the session that calls it, it runs as its own process with klyro helper, and never falls back to another runtime.",
+  "when": "Set it for a second opinion from another configured runtime, such as Codex or a second Claude Code install. On Codex it reads with shell commands that Codex's sandbox keeps to the session's folder, without writes or network, and what it reads goes to your Codex provider.",
+  "default": "null: the helper runs in the session that calls it.",
+  "risk": "high",
+  "confirm": {
+   "text": "klyro-brief-reviewer will run on this runtime's program and settings, and the code and briefs it reads go to that runtime. Change it?"
+  },
+  "takesEffect": "next-session",
+  "source": "src/runtimes/catalog.ts",
+  "related": [
+   "runtimes",
+   "sessions.agents"
+  ]
+ },
+ {
+  "key": "sessions.agentRuntimes.klyro-code-reviewer",
+  "title": "Code reviewer runtime",
+  "what": "The AI runtime the helper agent klyro-code-reviewer runs on: an id from runtimes, or claude-code, which always exists. On another runtime than the session that calls it, it runs as its own process with klyro helper, and never falls back to another runtime.",
+  "when": "Set it for a second opinion from another configured runtime, such as Codex or a second Claude Code install. On Codex it reads with shell commands that Codex's sandbox keeps to the session's folder, without writes or network, and what it reads goes to your Codex provider.",
+  "default": "null: the helper runs in the session that calls it.",
+  "risk": "high",
+  "confirm": {
+   "text": "klyro-code-reviewer will run on this runtime's program and settings, and the code and briefs it reads go to that runtime. Change it?"
+  },
+  "takesEffect": "next-session",
+  "source": "src/runtimes/catalog.ts",
+  "related": [
+   "runtimes",
+   "sessions.agents"
+  ]
+ },
+ {
+  "key": "sessions.agentRuntimes.klyro-premise-checker",
+  "title": "Premise checker runtime",
+  "what": "The AI runtime the helper agent klyro-premise-checker runs on: an id from runtimes, or claude-code, which always exists. On another runtime than the session that calls it, it runs as its own process with klyro helper, and never falls back to another runtime.",
+  "when": "Set it for a second opinion from another configured runtime, such as Codex or a second Claude Code install. On Codex it reads with shell commands that Codex's sandbox keeps to the session's folder, without writes or network, and what it reads goes to your Codex provider.",
+  "default": "null: the helper runs in the session that calls it.",
+  "risk": "high",
+  "confirm": {
+   "text": "klyro-premise-checker will run on this runtime's program and settings, and the code and briefs it reads go to that runtime. Change it?"
+  },
+  "takesEffect": "next-session",
+  "source": "src/runtimes/catalog.ts",
+  "related": [
+   "runtimes",
+   "sessions.agents"
+  ]
+ },
+ {
+  "key": "sessions.agentRuntimes.klyro-security-reviewer",
+  "title": "Security reviewer runtime",
+  "what": "The AI runtime the helper agent klyro-security-reviewer runs on: an id from runtimes, or claude-code, which always exists. On another runtime than the session that calls it, it runs as its own process with klyro helper, and never falls back to another runtime.",
+  "when": "Set it for a second opinion from another configured runtime, such as Codex or a second Claude Code install. On Codex it reads with shell commands that Codex's sandbox keeps to the session's folder, without writes or network, and what it reads goes to your Codex provider.",
+  "default": "null: the helper runs in the session that calls it.",
+  "risk": "high",
+  "confirm": {
+   "text": "klyro-security-reviewer will run on this runtime's program and settings, and the code and briefs it reads go to that runtime. Change it?"
+  },
+  "takesEffect": "next-session",
+  "source": "src/runtimes/catalog.ts",
+  "related": [
+   "runtimes",
+   "sessions.agents"
+  ]
+ },
+ {
+  "key": "sessions.sandbox.enabled",
+  "title": "Session sandbox",
+  "what": "Starts every session with Klyro's own Claude Code settings: deny rules for credentials and Klyro's secrets, and for workers the Bash sandbox with a network allowlist.",
+  "when": "Leave it on. Turning it off lets sessions read your credentials and reach any host.",
+  "default": "true: sessions start sandboxed.",
+  "options": [
+   {
+    "value": "true",
+    "text": "Deny rules for every session, and the Bash sandbox for workers."
+   },
+   {
+    "value": "false",
+    "text": "No deny rules and no sandbox: a session can read your credentials and reach any host."
+   }
+  ],
+  "risk": "high",
+  "confirm": {
+   "value": false,
+   "text": "New sessions will start without deny rules or the Bash sandbox, so a prompt injection could read your credentials. Turn the sandbox off?"
+  },
+  "takesEffect": "next-session",
+  "source": "src/sessions/sandbox.ts",
+  "related": [
+   "sessions.sandbox.whenUnavailable",
+   "sessions.sandbox.writable",
+   "sessions.network.allow"
+  ]
+ },
+ {
+  "key": "sessions.sandbox.whenUnavailable",
+  "title": "When the sandbox cannot run",
+  "what": "What a worker does where the Bash sandbox cannot run, such as Linux without bubblewrap or socat.",
+  "when": "Keep refuse. Choose guard-only only on a machine where you cannot install the sandbox's tools.",
+  "default": "refuse: no worker starts.",
+  "options": [
+   {
+    "value": "refuse",
+    "text": "Starts no worker until the sandbox can run."
+   },
+   {
+    "value": "guard-only",
+    "text": "Starts the worker with the deny rules and the plugin's guard, but no OS sandbox."
+   }
+  ],
+  "risk": "high",
+  "confirm": {
+   "text": "Where the Bash sandbox cannot run, guard-only starts workers without it, held only by deny rules and the guard; refuse starts no worker. Change it?"
+  },
+  "takesEffect": "next-session",
+  "source": "src/sessions/service.ts",
+  "related": [
+   "sessions.sandbox.enabled"
+  ]
+ },
+ {
+  "key": "sessions.sandbox.writable",
+  "title": "More writable folders",
+  "what": "Folders a worker's sandboxed commands may write to, beside its worktree, the temp folder and the package caches.",
+  "when": "Add a folder a repo's build must write to, such as a tool's own cache.",
+  "default": "[]: none beyond the worktree, temp and package caches.",
+  "risk": "high",
+  "confirm": {
+   "text": "Workers will be able to write to these folders. Change the list?"
+  },
+  "takesEffect": "next-session",
+  "source": "src/sessions/sandbox.ts",
+  "related": [
+   "sessions.sandbox.enabled",
+   "sessions.network.allow"
+  ]
+ },
+ {
+  "key": "sessions.network.allow",
+  "title": "More allowed hosts",
+  "what": "Hosts a worker's sandboxed commands may reach, beside GitHub and the package registries. *.example.com covers subdomains.",
+  "when": "Add a host a repo's build or tests need, such as a private registry.",
+  "default": "[]: only GitHub and the package registries.",
+  "risk": "high",
+  "confirm": {
+   "text": "Workers will be able to send data to these hosts. Change the list?"
+  },
+  "takesEffect": "next-session",
+  "source": "src/sessions/sandbox.ts",
+  "related": [
+   "sessions.sandbox.writable",
+   "sessions.sandbox.enabled"
+  ]
+ },
+ {
+  "key": "inbox.port",
+  "title": "Web app port",
+  "what": "The local port the web app is served on, at http://localhost:<port>. After a change the page answers at the new address once klyro inbox serve restarts, and no longer at the old one. While passkey sign-in is on, each browser signs in there again with its passkey.",
+  "when": "Change it when another program already uses the port. If the new port is taken, neither this page nor the Tailscale page comes up: run klyro config set inbox.port <port> with a free port in a terminal on Klyro's Mac, then restart klyro inbox serve.",
+  "default": "6767.",
+  "units": "port",
+  "range": {
+   "min": 1024,
+   "max": 65535
+  },
+  "risk": "low",
+  "takesEffect": "restart",
+  "source": "src/commands/decisions.ts",
+  "related": [
+   "remote.port"
+  ]
+ },
+ {
+  "key": "inbox.blindPickModel",
+  "title": "Blind pick model",
+  "what": "The model of the second, blind pick on important decisions, made without seeing the session's recommendation.",
+  "when": "Set a model to have the blind pick run on a different model from the sessions.",
+  "default": "null: the blind pick runtime's default model.",
+  "risk": "low",
+  "takesEffect": "now",
+  "source": "src/context.ts",
+  "related": [
+   "inbox.blindPickRuntime"
+  ]
+ },
+ {
+  "key": "inbox.blindPickRuntime",
+  "title": "Blind pick runtime",
+  "what": "The AI runtime the second, blind pick runs on: an id from runtimes, or claude-code, which always exists.",
+  "when": "Set it to have the blind pick run on another configured runtime.",
+  "default": "null: defaultRuntime.",
+  "risk": "high",
+  "confirm": {
+   "text": "The blind pick on important decisions will run this runtime's program. Change it?"
+  },
+  "takesEffect": "now",
+  "source": "src/runtimes/index.ts",
+  "related": [
+   "inbox.blindPickModel",
+   "defaultRuntime"
+  ]
+ },
+ {
+  "key": "snapshots.dir",
+  "title": "Snapshot folder",
+  "what": "Where the daily snapshots go: an absolute path outside Klyro's own folders.",
+  "when": "Point it at a folder your backups cover.",
+  "default": "null: ~/klyro-snapshots.",
+  "risk": "low",
+  "takesEffect": "now",
+  "source": "src/snapshot.ts",
+  "related": [
+   "snapshots.keepDays"
+  ]
+ },
+ {
+  "key": "snapshots.keepDays",
+  "title": "Snapshot days kept",
+  "what": "How many days of daily snapshots to keep; older ones are removed.",
+  "when": "Raise it to keep more history; lower it to save disk.",
+  "default": "14 days.",
+  "units": "days",
+  "range": {
+   "min": 1,
+   "max": 365
+  },
+  "risk": "low",
+  "takesEffect": "now",
+  "source": "src/snapshot.ts",
+  "related": [
+   "snapshots.dir"
+  ]
+ },
+ {
+  "key": "selfImprovement.enabled",
+  "title": "Self-improvement",
+  "what": "Runs the daily friction triage, a model session that fixes the causes of logged friction, and the weekly scorecard.",
+  "when": "Turn it off to spend no tokens on Klyro's own improvement.",
+  "default": "true: the triage and the scorecard run.",
+  "options": [
+   {
+    "value": "true",
+    "text": "The daily triage and the weekly scorecard run when due."
+   },
+   {
+    "value": "false",
+    "text": "Neither runs."
+   }
+  ],
+  "risk": "low",
+  "takesEffect": "now",
+  "source": "src/commands/extras.ts",
+  "related": [
+   "selfImprovement.triageStopAfter",
+   "selfImprovement.fixes",
+   "selfImprovement.repo"
+  ]
+ },
+ {
+  "key": "selfImprovement.repo",
+  "title": "Klyro repository",
+  "what": "The Klyro repository, as owner/repo, that the triage sends its fixes to.",
+  "when": "Set it to your own fork or the origin of your clone.",
+  "default": "klyro-sh/klyro.",
+  "risk": "high",
+  "confirm": {
+   "text": "The triage will send fixes and issues about Klyro to this repository. Change it?"
+  },
+  "takesEffect": "now",
+  "source": "src/commands/tracks.ts",
+  "related": [
+   "selfImprovement.fixes",
+   "selfImprovement.track"
+  ]
+ },
+ {
+  "key": "selfImprovement.triageStopAfter",
+  "title": "Triage stop rule",
+  "what": "After this many triage runs in a row that fixed nothing and opened no PR or issue, the triage stops starting sessions until klyro triage --resume. 0 never stops.",
+  "when": "Lower it to stop spending sooner when the triage finds nothing.",
+  "default": "3 runs.",
+  "units": "runs",
+  "range": {
+   "min": 0,
+   "max": 30
+  },
+  "risk": "low",
+  "takesEffect": "now",
+  "source": "src/commands/extras.ts",
+  "related": [
+   "selfImprovement.enabled"
+  ]
+ },
+ {
+  "key": "selfImprovement.fixes",
+  "title": "What the triage does with a fix",
+  "what": "Whether the triage only files an issue for a fix to Klyro, or makes the fix and opens a PR.",
+  "when": "Choose prs once you trust the triage's fixes.",
+  "default": "issues: it files an issue with the cause and the fix it proposes.",
+  "options": [
+   {
+    "value": "issues",
+    "text": "Opens an issue in selfImprovement.repo with the cause and the proposed fix."
+   },
+   {
+    "value": "prs",
+    "text": "Makes the fix and opens a PR, from a fork when you cannot push to the repo."
+   }
+  ],
+  "risk": "high",
+  "confirm": {
+   "text": "With prs, the triage writes and pushes code changes to Klyro on its own; with issues, it only files an issue. Change what it does with fixes?"
+  },
+  "takesEffect": "now",
+  "source": "src/commands/extras.ts",
+  "related": [
+   "selfImprovement.repo",
+   "selfImprovement.track"
+  ]
+ },
+ {
+  "key": "selfImprovement.track",
+  "title": "Triage track",
+  "what": "A track, as owner/repo#n, that the triage files its Klyro fixes on as tickets, so they go through briefs, workers and the clerk under that track's switches.",
+  "when": "Set it so the triage's fixes follow the same pipeline and switches as your other work.",
+  "default": "null: the triage opens its own PRs or issues.",
+  "risk": "high",
+  "confirm": {
+   "text": "With prs, fixes become tickets on the saved track where Klyro can file them, and PRs where it cannot or no track is set. With issues, fixes become issues, whatever the track is. Change it?"
+  },
+  "takesEffect": "now",
+  "source": "src/commands/extras.ts",
+  "related": [
+   "selfImprovement.fixes",
+   "selfImprovement.repo"
+  ]
+ },
+ {
+  "key": "memoryDigest.enabled",
+  "title": "Memory digest",
+  "what": "Writes a daily digest of what sessions saved to and retired from repo memory, to reports/memory-<date>.md. Code only, no model.",
+  "when": "Turn it off when you do not read the digest.",
+  "default": "true: the digest is written daily.",
+  "options": [
+   {
+    "value": "true",
+    "text": "The hourly job writes the day's digest."
+   },
+   {
+    "value": "false",
+    "text": "No digest is written."
+   }
+  ],
+  "risk": "low",
+  "takesEffect": "now",
+  "source": "src/memory-digest.ts",
+  "related": [
+   "memoryDigest.at",
+   "memoryDigest.minActivity"
+  ]
+ },
+ {
+  "key": "memoryDigest.at",
+  "title": "Memory digest time",
+  "what": "The local time, in timeZone, from which the hourly job writes the day's digest, as HH:MM.",
+  "when": "Set it to just before you usually read it.",
+  "default": "09:00.",
+  "risk": "low",
+  "takesEffect": "now",
+  "source": "src/memory-digest.ts",
+  "related": [
+   "memoryDigest.enabled",
+   "timeZone"
+  ]
+ },
+ {
+  "key": "memoryDigest.minActivity",
+  "title": "Memory digest threshold",
+  "what": "The activity (facts added, facts retired and new recalls) a repo needs since its last digest to be listed.",
+  "when": "Raise it to list only busy repos.",
+  "default": "3 changes.",
+  "units": "changes",
+  "range": {
+   "min": 1,
+   "max": 1000
+  },
+  "risk": "low",
+  "takesEffect": "now",
+  "source": "src/memory-digest.ts",
+  "related": [
+   "memoryDigest.enabled"
+  ]
+ },
+ {
+  "key": "remote.enabled",
+  "title": "Remote access",
+  "what": "Serves Inbox, Sessions, More and the OAuth approval page to your other devices over Tailscale, through tailscale serve. klyro remote setup turns it on.",
+  "when": "Turn it on to answer decisions from your phone.",
+  "default": "false: Klyro is served only on this machine.",
+  "options": [
+   {
+    "value": "true",
+    "text": "Served over Tailscale to your own login."
+   },
+   {
+    "value": "false",
+    "text": "Served only on localhost."
+   }
+  ],
+  "risk": "high",
+  "confirm": {
+   "value": true,
+   "text": "Klyro will be reachable from your Tailscale devices. Change remote access?"
+  },
+  "takesEffect": "now",
+  "source": "src/remote/access.ts",
+  "related": [
+   "remote.login",
+   "remote.full",
+   "remote.port",
+   "remote.httpsPort"
+  ]
+ },
+ {
+  "key": "remote.login",
+  "title": "Remote login",
+  "what": "The only Tailscale login let in, recorded by klyro remote setup.",
+  "when": "Leave it to klyro remote setup.",
+  "default": "null: set by klyro remote setup.",
+  "risk": "high",
+  "confirm": {
+   "text": "This Tailscale login will be the one let in to Klyro from other devices. Change it?"
+  },
+  "takesEffect": "now",
+  "source": "src/remote/access.ts",
+  "related": [
+   "remote.enabled"
+  ]
+ },
+ {
+  "key": "remote.port",
+  "title": "Remote backend port",
+  "what": "The loopback port tailscale serve proxies to; nothing else reaches it. Set up reads it, and Klyro listens on the port of the route that set up recorded, so saving a new one moves nothing by itself.",
+  "when": "Change it when another program already uses the port. To use the new port, set up remote access again: the route Klyro added gets the new port and keeps its Tailscale address, so no device registers again. A route Klyro did not add, or one that was changed, is left as it is, and set up then takes another HTTPS port: the Tailscale address changes, so each device registers its passkey again with a new code.",
+  "default": "6780.",
+  "units": "port",
+  "range": {
+   "min": 1024,
+   "max": 65535
+  },
+  "risk": "high",
+  "confirm": {
+   "text": "The next set up of remote access will use this local port; saving it changes no route that is there now. Change it?"
+  },
+  "takesEffect": "remote-setup",
+  "source": "src/remote/admin.ts",
+  "related": [
+   "remote.enabled",
+   "inbox.port"
+  ]
+ },
+ {
+  "key": "remote.httpsPort",
+  "title": "Remote HTTPS port",
+  "what": "The HTTPS port klyro remote setup tries when 443 is taken in your own serve config. It is read only when set up adds a route: a route in place keeps its port, so saving a new one moves nothing by itself.",
+  "when": "Change it when 8443 is taken too. To move a route that is in place, set up again with the port named: klyro remote setup --https-port <port>, or the port field of Set up. When the Tailscale address changes, its port included, each device registers its passkey again with a new code. Set up removes the old route only when it is still exactly the one Klyro added, and says so when it leaves one.",
+  "default": "8443.",
+  "units": "port",
+  "range": {
+   "min": 1,
+   "max": 65535
+  },
+  "risk": "high",
+  "confirm": {
+   "text": "The next set up of remote access that adds a route will try this HTTPS port when 443 is taken; saving it changes no route that is there now. Change it?"
+  },
+  "takesEffect": "remote-setup",
+  "source": "src/remote/admin.ts",
+  "related": [
+   "remote.enabled",
+   "remote.port"
+  ]
+ },
+ {
+  "key": "remote.full",
+  "title": "Full portal over Tailscale",
+  "what": "Serves the whole portal over Tailscale, not only Inbox, Sessions, More and the OAuth approval page: every localhost route, the owner actions and the web terminal, to your login on an untagged device. Passkey registration and enrollment stay on the localhost page.",
+  "when": "Turn it on to run Klyro from another laptop on your tailnet without an SSH tunnel.",
+  "default": "false: only Inbox, Sessions, More and the OAuth approval page are served remotely.",
+  "options": [
+   {
+    "value": "true",
+    "text": "Every page, action and the terminal over Tailscale."
+   },
+   {
+    "value": "false",
+    "text": "Only Inbox, Sessions, More and the OAuth approval page over Tailscale."
+   }
+  ],
+  "risk": "high",
+  "confirm": {
+   "value": true,
+   "text": "While remote access is on, anyone holding an unlocked device signed in to your Tailscale login can then use the whole portal: every owner action (starting, stopping and typing into sessions, ticket status and merges, the runner and the clerk, health actions and settings) and the web terminal, which runs commands on Klyro's Mac as you. While identity.signIn is on, the device also needs a passkey sign-in; while it is off, it needs none. Turn the full portal on?"
+  },
+  "takesEffect": "now",
+  "source": "src/remote/access.ts",
+  "related": [
+   "remote.enabled"
+  ]
+ },
+ {
+  "key": "identity.signIn",
+  "title": "Passkey sign-in",
+  "what": "Asks for your passkey on the localhost page and the Tailscale page: without a signed-in session, every API call and the web terminal are refused. On the Tailscale page a device needs a code for its first sign-in: from klyro identity code for a passkey it has, or from klyro remote enroll to register one. A change counts within 5 seconds.",
+  "when": "Leave it on, so a program that can reach the port, such as a Klyro session, cannot act as you. Turn it off only when a program of your own must call the API, or while you cannot sign in: any local program, and any device let in over Tailscale, can then act as you.",
+  "default": "true: both pages ask for a passkey sign-in.",
+  "options": [
+   {
+    "value": "true",
+    "text": "Both pages need a passkey sign-in."
+   },
+   {
+    "value": "false",
+    "text": "Any local program that can reach the port is trusted, and any device let in over Tailscale."
+   }
+  ],
+  "risk": "high",
+  "confirm": {
+   "text": "Turning sign-in off lets any local program, and any device let in over Tailscale, act as you without a sign-in. Turning it on needs a passkey that is yours, and a code from klyro identity code for the first sign-in; streams and terminals already open without a sign-in end within seconds. Change it?"
+  },
+  "takesEffect": "now",
+  "source": "src/context.ts",
+  "related": [
+   "remote.enabled"
+  ]
+ },
+ {
+  "key": "qualityGate.requiredScanners",
+  "title": "Required scanners",
+  "what": "Scanners whose absence keeps klyro/security from passing. A scanner left out may be missing: the gap is written in the status and the PR body instead.",
+  "when": "Add a scanner once it is installed, so a missing one blocks the merge.",
+  "default": "[\"gitleaks\"]: only gitleaks is required.",
+  "options": [
+   {
+    "value": "gitleaks",
+    "text": "Finds secrets in the change."
+   },
+   {
+    "value": "osv-scanner",
+    "text": "Finds known vulnerabilities in dependencies."
+   },
+   {
+    "value": "semgrep",
+    "text": "Finds unsafe code patterns."
+   }
+  ],
+  "risk": "high",
+  "confirm": {
+   "text": "This changes which scanners must run before a PR can pass the security check. Change the list?"
+  },
+  "takesEffect": "now",
+  "source": "src/quality/report.ts",
+  "related": [
+   "qualityGate.semgrepConfig",
+   "track.qualityGate"
+  ]
+ },
+ {
+  "key": "qualityGate.semgrepConfig",
+  "title": "Semgrep ruleset",
+  "what": "The ruleset klyro check scan passes to semgrep as --config.",
+  "when": "Set your own ruleset. auto needs semgrep's metrics on, so it is not the default.",
+  "default": "p/default.",
+  "risk": "high",
+  "confirm": {
+   "text": "This changes which rules semgrep checks PRs against. Change the ruleset?"
+  },
+  "takesEffect": "now",
+  "source": "src/quality/scan.ts",
+  "related": [
+   "qualityGate.requiredScanners"
+  ]
+ },
+ {
+  "key": "github.searchSpacingMs",
+  "title": "Search spacing",
+  "what": "The pause between two GitHub searches, so bursts stay under GitHub's search limit.",
+  "when": "Raise it if GitHub answers with secondary rate limits.",
+  "default": "2000 milliseconds.",
+  "units": "milliseconds",
+  "range": {
+   "min": 0,
+   "max": 60000
+  },
+  "risk": "low",
+  "takesEffect": "now",
+  "source": "src/cli.ts",
+  "related": []
+ },
+ {
+  "key": "github.budgetGuardPercent",
+  "title": "Budget guard",
+  "what": "Below this share of the owner's GitHub GraphQL or core budget, Klyro's runner skips its reads, the clerk reads only tickets with an open PR, wait-review sleeps until the reset, and sessions' gh reads are refused. 0 turns the guard off.",
+  "when": "Raise it to keep more of the budget for your own use; set 0 to turn the guard off.",
+  "default": "20 percent.",
+  "units": "percent",
+  "range": {
+   "min": 0,
+   "max": 50
+  },
+  "risk": "low",
+  "takesEffect": "now",
+  "source": "src/github/budget-guard.ts",
+  "related": [
+   "github.searchSpacingMs"
+  ]
+ },
+ {
+  "key": "github.acceptedBypass",
+  "title": "Accepted branch bypasses",
+  "what": "Repos, as owner/repo, whose default branch someone may bypass because you chose so: klyro doctor names the bypass without a warning. Every other gap still warns.",
+  "when": "Add a repo where you keep an admin bypass on purpose.",
+  "default": "[]: every bypass warns.",
+  "risk": "high",
+  "confirm": {
+   "text": "klyro doctor will stop warning that these repos' default branches can be bypassed. Change the list?"
+  },
+  "takesEffect": "now",
+  "source": "src/doctor.ts",
+  "related": []
+ },
+ {
+  "key": "github.checksApp.id",
+  "title": "Klyro checks App",
+  "what": "The numeric id of your own Klyro GitHub App. With it set, the clerk also counts that App's newest check run on a PR's head for each quality gate context, and that run then decides alone.",
+  "when": "Set it only for an App whose private key no workflow a PR can change can read: never an Actions secret.",
+  "default": "null: only the statuses Klyro sets count.",
+  "range": {
+   "max": 9007199254740991
+  },
+  "risk": "high",
+  "confirm": {
+   "text": "Check runs from this App will decide the quality gate on their own. Change it?"
+  },
+  "takesEffect": "now",
+  "source": "src/pipeline/clerk.ts",
+  "related": [
+   "track.qualityGate"
+  ]
+ },
+ {
+  "key": "providers.tracker",
+  "title": "Tracker",
+  "what": "Whether Klyro also runs Linear tracks, whose refs start with linear:. GitHub tracks keep working either way, and pull requests stay on GitHub.",
+  "when": "Select Linear after setting the Linear team mapping (providers.linear, under Providers in General in Settings) and the owner-only key.",
+  "default": "github: GitHub Issues only.",
+  "options": [
+   {
+    "value": "github",
+    "text": "GitHub Issues only."
+   },
+   {
+    "value": "linear",
+    "text": "GitHub Issues, and the issues of the mapped Linear team."
+   }
+  ],
+  "risk": "high",
+  "confirm": {
+   "text": "This turns Linear tracks on or off. GitHub tracks keep working either way. Change it?"
+  },
+  "takesEffect": "now",
+  "source": "src/doctor.ts",
+  "related": [
+   "providers.codeHost",
+   "providers.repoCodeHosts"
+  ]
+ },
+ {
+  "key": "providers.linear",
+  "title": "Linear team mapping",
+  "what": "Workspace URL key, team prefix, team UUID and GitHub repository for Linear issues.",
+  "when": "Set workspace, prefix, team and repo before selecting Linear. Keep the API key only in linear.key.",
+  "default": "null: no Linear team configured.",
+  "risk": "high",
+  "confirm": {
+   "text": "Changing the team mapping changes which issues Klyro can manage. Change it?"
+  },
+  "takesEffect": "now",
+  "source": "src/linear/config.ts",
+  "related": [
+   "providers.tracker"
+  ]
+ },
+ {
+  "key": "providers.codeHost",
+  "title": "Code host",
+  "what": "The code host of every repo not listed in providers.repoCodeHosts; GitHub is the only code host today.",
+  "when": "Leave it: GitHub is the only code host today.",
+  "default": "github: GitHub.",
+  "options": [
+   {
+    "value": "github",
+    "text": "GitHub."
+   }
+  ],
+  "risk": "high",
+  "confirm": {
+   "text": "Klyro will open, check and merge the changes of every repo not listed per repo on this code host. Change it?"
+  },
+  "takesEffect": "now",
+  "source": "src/doctor.ts",
+  "related": [
+   "providers.repoCodeHosts",
+   "providers.tracker"
+  ]
+ },
+ {
+  "key": "providers.repoCodeHosts",
+  "title": "Code host per repo",
+  "what": "A repo's own code host, keyed by lowercase owner/repo, so one track may hold repos on different code hosts; GitHub is the only code host today.",
+  "when": "Add a repo only when it lives on a code host other than providers.codeHost.",
+  "default": "{}: every repo uses providers.codeHost.",
+  "risk": "high",
+  "confirm": {
+   "text": "Klyro will open, check and merge these repos' changes on the code hosts named here. Change it?"
+  },
+  "takesEffect": "now",
+  "source": "src/doctor.ts",
+  "related": [
+   "providers.codeHost",
+   "providers.tracker"
+  ]
+ },
+ {
+  "key": "watchdog.autoFix",
+  "title": "Watchdog fixes",
+  "what": "Lets the clerk fix a stalled worker itself: a message to one idle on a review that asks for changes, one restart per run of failures of one stalled on an API error, and a compaction typed into an idle one whose screen asks for it. Off, it only reports.",
+  "when": "Turn it off to have every stall reported to you instead.",
+  "default": "true: the clerk fixes what it can.",
+  "options": [
+   {
+    "value": "true",
+    "text": "The clerk messages, restarts or compacts a stalled worker."
+   },
+   {
+    "value": "false",
+    "text": "The clerk only reports stalls."
+   }
+  ],
+  "risk": "low",
+  "takesEffect": "now",
+  "source": "src/pipeline/watchdog.ts",
+  "related": [
+   "watchdog.thresholdMinutes",
+   "watchdog.capPerHour",
+   "watchdog.stopAfter"
+  ]
+ },
+ {
+  "key": "watchdog.thresholdMinutes",
+  "title": "Stall threshold",
+  "what": "How long a session must stay stalled, or a track short of startable tickets, before the clerk acts.",
+  "when": "Raise it if the clerk acts on sessions that were only slow.",
+  "default": "15 minutes.",
+  "units": "minutes",
+  "range": {
+   "min": 5,
+   "max": 240
+  },
+  "risk": "low",
+  "takesEffect": "now",
+  "source": "src/pipeline/watchdog.ts",
+  "related": [
+   "watchdog.autoFix"
+  ]
+ },
+ {
+  "key": "watchdog.capPerHour",
+  "title": "Watchdog fixes per hour",
+  "what": "The hourly limit the clerk checks before each automatic message, restart or compaction of a session. A review message counts only the review messages of the last 60 minutes; a restart or a compaction counts every message, restart and compaction of that hour.",
+  "when": "Raise it for faster fixes; each one costs the session tokens.",
+  "default": "1 fix.",
+  "units": "fixes",
+  "range": {
+   "min": 1,
+   "max": 6
+  },
+  "risk": "low",
+  "takesEffect": "now",
+  "source": "src/pipeline/watchdog.ts",
+  "related": [
+   "watchdog.stopAfter"
+  ]
+ },
+ {
+  "key": "watchdog.stopAfter",
+  "title": "Watchdog stop rule",
+  "what": "The most automatic messages that did not clear the cause, and the most restarts of one session after API errors, before the clerk raises it to you and stops. Each is counted on its own, and a restart that does not clear its run of failures is raised at once.",
+  "when": "Lower it to hear about stuck sessions sooner.",
+  "default": "2 fixes.",
+  "units": "fixes",
+  "range": {
+   "min": 1,
+   "max": 10
+  },
+  "risk": "low",
+  "takesEffect": "now",
+  "source": "src/pipeline/watchdog.ts",
+  "related": [
+   "watchdog.capPerHour"
+  ]
+ },
+ {
+  "key": "janitor.enabled",
+  "title": "Janitor",
+  "what": "Cleans up after workers: worktrees, klyro/* branches of merged or closed tickets, per-session files and Docker resources. Uncommitted or unpushed work is never removed, only reported.",
+  "when": "Turn it off only to keep everything for a while.",
+  "default": "true: the clerk runs it.",
+  "options": [
+   {
+    "value": "true",
+    "text": "The clerk sweeps after its run."
+   },
+   {
+    "value": "false",
+    "text": "Nothing is swept; klyro janitor run still works."
+   }
+  ],
+  "risk": "low",
+  "takesEffect": "now",
+  "source": "src/pipeline/actions.ts",
+  "related": [
+   "janitor.intervalMinutes",
+   "janitor.docker",
+   "janitor.disposableIgnored"
+  ]
+ },
+ {
+  "key": "janitor.intervalMinutes",
+  "title": "Janitor interval",
+  "what": "The clerk's run sweeps at most this often; klyro janitor run sweeps at once.",
+  "when": "Lower it to free disk sooner.",
+  "default": "60 minutes.",
+  "units": "minutes",
+  "range": {
+   "min": 10,
+   "max": 1440
+  },
+  "risk": "low",
+  "takesEffect": "now",
+  "source": "src/janitor/janitor.ts",
+  "related": [
+   "janitor.enabled"
+  ]
+ },
+ {
+  "key": "janitor.docker",
+  "title": "Docker cleanup",
+  "what": "Removes the Docker containers, networks, volumes and images Klyro's workers made.",
+  "when": "Turn it off to keep workers' Docker resources for debugging.",
+  "default": "true: they are removed.",
+  "options": [
+   {
+    "value": "true",
+    "text": "Workers' Docker resources are removed."
+   },
+   {
+    "value": "false",
+    "text": "They are kept."
+   }
+  ],
+  "risk": "low",
+  "takesEffect": "now",
+  "source": "src/janitor/janitor.ts",
+  "related": [
+   "janitor.enabled"
+  ]
+ },
+ {
+  "key": "janitor.reportKeptAfterDays",
+  "title": "Report kept worktrees after",
+  "what": "A kept worktree (uncommitted or unpushed work) untouched this many days is reported to its track's manager.",
+  "when": "Lower it to hear about forgotten work sooner.",
+  "default": "7 days.",
+  "units": "days",
+  "range": {
+   "min": 1,
+   "max": 365
+  },
+  "risk": "low",
+  "takesEffect": "now",
+  "source": "src/janitor/janitor.ts",
+  "related": [
+   "janitor.warnGb"
+  ]
+ },
+ {
+  "key": "janitor.warnGb",
+  "title": "Kept worktrees warning",
+  "what": "Health warns when kept worktrees take more than this much disk.",
+  "when": "Raise it on a machine with plenty of disk.",
+  "default": "20 GB.",
+  "units": "GB",
+  "range": {
+   "min": 1,
+   "max": 10000
+  },
+  "risk": "low",
+  "takesEffect": "now",
+  "source": "src/doctor.ts",
+  "related": [
+   "janitor.reportKeptAfterDays"
+  ]
+ },
+ {
+  "key": "janitor.disposableIgnored",
+  "title": "Disposable ignored files",
+  "what": "Git-ignored folders and files a worktree may hold and still be removed: dependencies, builds and caches that come back. A name matches a path segment; *.ext matches a file name's end. Any other ignored file, such as .env, keeps the worktree.",
+  "when": "Add a build folder your repos make that is safe to lose.",
+  "default": "node_modules, dist, build, out, .next, .nuxt, target, .venv, venv, __pycache__, coverage, .turbo, .cache, .parcel-cache, .pytest_cache, .mypy_cache, .gradle, .DS_Store, .eslintcache, .zuke, .dart_tool, *.log, *.tsbuildinfo and *.pyc.",
+  "risk": "high",
+  "confirm": {
+   "text": "This replaces the whole list. A finished worktree whose work is on GitHub can be removed, with its ignored files, when all of them match the saved list. Change the list?"
+  },
+  "takesEffect": "now",
+  "source": "src/janitor/janitor.ts",
+  "related": [
+   "janitor.enabled"
+  ]
+ },
+ {
+  "key": "runner.intervalMinutes",
+  "title": "Runner interval",
+  "what": "How often the scheduled runner restores ended sessions and starts workers on ready tickets. Its job looks every 5 minutes and runs at the first look after this.",
+  "when": "Lower it to start ready tickets sooner; each run reads every active track from GitHub, so a shorter interval uses more of its hourly budget.",
+  "default": "15 minutes.",
+  "units": "minutes",
+  "range": {
+   "min": 5,
+   "max": 60
+  },
+  "risk": "low",
+  "takesEffect": "now",
+  "source": "src/pipeline/runner-tick.ts",
+  "related": [
+   "maxWorkingSessions",
+   "github.budgetGuardPercent"
+  ]
+ },
+ {
+  "key": "updates.auto",
+  "title": "Auto update",
+  "what": "Updates Klyro on its own: when the clone is behind its tracked branch, a job runs the same update as klyro update, with no owner and no model.",
+  "when": "Turn it on only when the tracked branch is protected, since whatever lands there is built and run unattended.",
+  "default": "false: you update with klyro update.",
+  "options": [
+   {
+    "value": "true",
+    "text": "Klyro updates itself when its branch moves."
+   },
+   {
+    "value": "false",
+    "text": "Updates wait for you."
+   }
+  ],
+  "risk": "high",
+  "confirm": {
+   "value": true,
+   "text": "Code merged to Klyro's tracked branch will be built and run with nobody checking it. Change auto update?"
+  },
+  "takesEffect": "now",
+  "source": "src/autoupdate.ts",
+  "related": [
+   "updates.intervalMinutes"
+  ]
+ },
+ {
+  "key": "updates.intervalMinutes",
+  "title": "Auto update interval",
+  "what": "How often auto update checks the tracked branch; the check runs at the job's first tick after this.",
+  "when": "Lower it to pick up fixes sooner.",
+  "default": "30 minutes.",
+  "units": "minutes",
+  "range": {
+   "min": 10,
+   "max": 1440
+  },
+  "risk": "low",
+  "takesEffect": "now",
+  "source": "src/autoupdate.ts",
+  "related": [
+   "updates.auto"
+  ]
+ },
+ {
+  "key": "track.autoMerge",
+  "title": "Auto merge",
+  "what": "The clerk merges this track's green, approved and settled PRs without asking you.",
+  "when": "Turn it on for a track whose reviews you trust to stand without you.",
+  "default": "false: the clerk asks you before each merge.",
+  "options": [
+   {
+    "value": "true",
+    "text": "Approved PRs merge without asking."
+   },
+   {
+    "value": "false",
+    "text": "Each merge waits for your answer."
+   }
+  ],
+  "risk": "high",
+  "confirm": {
+   "value": true,
+   "text": "The clerk will merge this track's approved PRs without asking you. Turn it on?"
+  },
+  "takesEffect": "now",
+  "source": "src/pipeline/clerk.ts",
+  "related": [
+   "track.requireSignature",
+   "track.holdNewDependencies",
+   "track.qualityGate"
+  ]
+ },
+ {
+  "key": "track.requireSignature",
+  "title": "Passkey for ask-first answers",
+  "what": "An answer to an ask-first decision on this track, a merge included, needs your passkey signature. A merge approved in the web app is signed also with this off, once the Mac has a passkey.",
+  "when": "Leave it on. Turn it off only on a track with nothing at stake.",
+  "default": "true: ask-first answers need your passkey.",
+  "options": [
+   {
+    "value": "true",
+    "text": "Ask-first answers need your passkey."
+   },
+   {
+    "value": "false",
+    "text": "Any answer counts, signed or not."
+   }
+  ],
+  "risk": "high",
+  "confirm": {
+   "value": false,
+   "text": "Answers to ask-first decisions on this track, merges included, will no longer need your passkey. Turn it off?"
+  },
+  "takesEffect": "now",
+  "source": "src/decisions/inbox.ts",
+  "related": [
+   "track.autoMerge"
+  ]
+ },
+ {
+  "key": "track.scenarioBeforeMerge",
+  "title": "Scenario before merge",
+  "what": "A PR whose brief has a scenario merges only once the scenario passed on the PR's latest commit.",
+  "when": "Turn it on for a track where a run-through catches what tests miss.",
+  "default": "false: scenarios are not required.",
+  "options": [
+   {
+    "value": "true",
+    "text": "The scenario must pass on the PR's head before it merges."
+   },
+   {
+    "value": "false",
+    "text": "PRs merge without a scenario run."
+   }
+  ],
+  "risk": "high",
+  "confirm": {
+   "value": false,
+   "text": "The clerk will merge this track's PRs without their brief's scenario having passed. Turn it off?"
+  },
+  "takesEffect": "now",
+  "source": "src/pipeline/clerk.ts",
+  "related": [
+   "track.qualityGate"
+  ]
+ },
+ {
+  "key": "track.requireBriefReview",
+  "title": "Reviewed briefs only",
+  "what": "The runner starts a worker only on a ready ticket whose brief was checked and reviewed, and not changed since.",
+  "when": "Turn it off only for a track whose tickets were made ready before brief review existed.",
+  "default": "true: only reviewed briefs start.",
+  "options": [
+   {
+    "value": "true",
+    "text": "Only reviewed, unchanged briefs start."
+   },
+   {
+    "value": "false",
+    "text": "Any ready ticket starts."
+   }
+  ],
+  "risk": "high",
+  "confirm": {
+   "value": false,
+   "text": "The runner will start workers on ready tickets whose brief was never checked and reviewed, or changed after its review. Turn it off?"
+  },
+  "takesEffect": "now",
+  "source": "src/pipeline/runner.ts",
+  "related": [
+   "track.paused"
+  ]
+ },
+ {
+  "key": "track.paused",
+  "title": "Paused",
+  "what": "The runner starts no new worker on this track. Running sessions go on.",
+  "when": "Pause a track to hold its work, such as during a release.",
+  "default": "false: the track runs.",
+  "options": [
+   {
+    "value": "true",
+    "text": "No new worker starts."
+   },
+   {
+    "value": "false",
+    "text": "The runner starts workers as usual."
+   }
+  ],
+  "risk": "low",
+  "takesEffect": "now",
+  "source": "src/pipeline/runner.ts",
+  "related": [
+   "maxWorkingSessions"
+  ]
+ },
+ {
+  "key": "track.readyFloor",
+  "title": "Ready floor",
+  "what": "The clerk wakes the track's manager when fewer startable tickets remain than this.",
+  "when": "Raise it to keep more briefs ready ahead of the workers.",
+  "default": "2 tickets.",
+  "units": "tickets",
+  "range": {
+   "min": 0,
+   "max": 50
+  },
+  "risk": "low",
+  "takesEffect": "now",
+  "source": "src/pipeline/clerk.ts",
+  "related": [
+   "maxWorkingSessions"
+  ]
+ },
+ {
+  "key": "track.qualityGate",
+  "title": "Quality gate",
+  "what": "A PR merges only once klyro/security, klyro/review and klyro/proof passed on its head.",
+  "when": "Leave it on. Turn it off only for a track with no code at stake.",
+  "default": "true: the quality gate is required.",
+  "options": [
+   {
+    "value": "true",
+    "text": "The three statuses must pass before a merge."
+   },
+   {
+    "value": "false",
+    "text": "PRs merge without them."
+   }
+  ],
+  "risk": "high",
+  "confirm": {
+   "value": false,
+   "text": "The clerk will merge this track's PRs without Klyro's security and code review statuses. Turn the quality gate off?"
+  },
+  "takesEffect": "now",
+  "source": "src/pipeline/clerk.ts",
+  "related": [
+   "qualityGate.requiredScanners",
+   "github.checksApp.id"
+  ]
+ },
+ {
+  "key": "track.holdNewDependencies",
+  "title": "Ask before new dependencies",
+  "what": "A PR that adds or changes a dependency waits for your word, even with auto merge on.",
+  "when": "Leave it on, so no new code from a registry merges unseen.",
+  "default": "true: such PRs wait for you.",
+  "options": [
+   {
+    "value": "true",
+    "text": "Dependency changes wait for your approval."
+   },
+   {
+    "value": "false",
+    "text": "They merge like any other PR."
+   }
+  ],
+  "risk": "high",
+  "confirm": {
+   "value": false,
+   "text": "PRs that add or change a dependency will merge without asking you. Turn it off?"
+  },
+  "takesEffect": "now",
+  "source": "src/pipeline/clerk.ts",
+  "related": [
+   "track.autoMerge"
+  ]
+ }
+]

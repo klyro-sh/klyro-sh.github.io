@@ -1,0 +1,2552 @@
+[
+ {
+  "name": "klyro doctor",
+  "description": "Check that Klyro's tools, config, state and GitHub access are in place",
+  "usage": "[options]",
+  "args": [],
+  "options": [
+   {
+    "flags": "--json",
+    "description": "print the results as JSON"
+   }
+  ],
+  "commands": []
+ },
+ {
+  "name": "klyro config",
+  "description": "Read and change Klyro's settings",
+  "usage": "[options] [command]",
+  "args": [],
+  "options": [],
+  "commands": [
+   {
+    "name": "klyro config path",
+    "description": "Print where the config file and state live",
+    "usage": "[options]",
+    "args": [],
+    "options": [],
+    "commands": []
+   },
+   {
+    "name": "klyro config show",
+    "description": "Print the settings in use, defaults included",
+    "usage": "[options]",
+    "args": [],
+    "options": [],
+    "commands": []
+   },
+   {
+    "name": "klyro config get",
+    "description": "Print one setting, such as maxWorkingSessions or github.searchSpacingMs",
+    "usage": "[options] <key>",
+    "args": [
+     {
+      "name": "key",
+      "description": "",
+      "required": true
+     }
+    ],
+    "options": [],
+    "commands": []
+   },
+   {
+    "name": "klyro config explain",
+    "description": "Explain one setting or track switch (track.<name>): what it does, its default, range, risk and when it takes effect",
+    "usage": "[options] <key>",
+    "args": [
+     {
+      "name": "key",
+      "description": "",
+      "required": true
+     }
+    ],
+    "options": [],
+    "commands": []
+   },
+   {
+    "name": "klyro config set",
+    "description": "Change one setting; the value is read as JSON when it parses, else as text",
+    "usage": "[options] <key> <value>",
+    "args": [
+     {
+      "name": "key",
+      "description": "",
+      "required": true
+     },
+     {
+      "name": "value",
+      "description": "",
+      "required": true
+     }
+    ],
+    "options": [],
+    "commands": []
+   }
+  ]
+ },
+ {
+  "name": "klyro track",
+  "description": "Run parent issues as tracks; their sub-issues are the tickets",
+  "usage": "[options] [command]",
+  "args": [],
+  "options": [],
+  "commands": [
+   {
+    "name": "klyro track add",
+    "description": "Run a parent issue as a track here: labels it klyro:track and registers it",
+    "usage": "[options] <issue>",
+    "args": [
+     {
+      "name": "issue",
+      "description": "",
+      "required": true
+     }
+    ],
+    "options": [],
+    "commands": []
+   },
+   {
+    "name": "klyro track remove",
+    "description": "Stop running a track here and remove its klyro:track label; tickets keep their labels",
+    "usage": "[options] <issue>",
+    "args": [
+     {
+      "name": "issue",
+      "description": "",
+      "required": true
+     }
+    ],
+    "options": [],
+    "commands": []
+   },
+   {
+    "name": "klyro track list",
+    "description": "List the tracks on this machine, their names and their switches, without calling GitHub",
+    "usage": "[options]",
+    "args": [],
+    "options": [
+     {
+      "flags": "--json",
+      "description": "print as JSON"
+     }
+    ],
+    "commands": []
+   },
+   {
+    "name": "klyro track show",
+    "description": "Read tracks from GitHub and show each ticket's status; every track here when no issue is named",
+    "usage": "[options] [issue]",
+    "args": [
+     {
+      "name": "issue",
+      "description": "",
+      "required": false
+     }
+    ],
+    "options": [
+     {
+      "flags": "--json",
+      "description": "print as JSON"
+     }
+    ],
+    "commands": []
+   },
+   {
+    "name": "klyro track set",
+    "description": "Set a track switch: autoMerge, requireSignature, scenarioBeforeMerge, requireBriefReview, paused, readyFloor, qualityGate, holdNewDependencies",
+    "usage": "[options] <issue> <switch> <value>",
+    "args": [
+     {
+      "name": "issue",
+      "description": "",
+      "required": true
+     },
+     {
+      "name": "switch",
+      "description": "",
+      "required": true
+     },
+     {
+      "name": "value",
+      "description": "",
+      "required": true
+     }
+    ],
+    "options": [],
+    "commands": []
+   },
+   {
+    "name": "klyro track name",
+    "description": "Set a track's short name, at most 40 characters; \"\" goes back to the one from its issue title",
+    "usage": "[options] <issue> <name>",
+    "args": [
+     {
+      "name": "issue",
+      "description": "",
+      "required": true
+     },
+     {
+      "name": "name",
+      "description": "",
+      "required": true
+     }
+    ],
+    "options": [],
+    "commands": []
+   }
+  ]
+ },
+ {
+  "name": "klyro ticket",
+  "description": "Read and move tickets",
+  "usage": "[options] [command]",
+  "args": [],
+  "options": [],
+  "commands": [
+   {
+    "name": "klyro ticket show",
+    "description": "Show one ticket: status, blockers and its track",
+    "usage": "[options] <issue>",
+    "args": [
+     {
+      "name": "issue",
+      "description": "",
+      "required": true
+     }
+    ],
+    "options": [
+     {
+      "flags": "--json",
+      "description": "print as JSON"
+     }
+    ],
+    "commands": []
+   },
+   {
+    "name": "klyro ticket text",
+    "description": "Print an issue's title, body without its brief, and all its comments, for a manager, the triage and the owner",
+    "usage": "[options] <issue>",
+    "args": [
+     {
+      "name": "issue",
+      "description": "",
+      "required": true
+     }
+    ],
+    "options": [
+     {
+      "flags": "--json",
+      "description": "print them as JSON"
+     }
+    ],
+    "commands": []
+   },
+   {
+    "name": "klyro ticket signatures",
+    "description": "Say whether the branch a ticket's PRs go to requires signed commits, or that this is not known",
+    "usage": "[options] <ticket>",
+    "args": [
+     {
+      "name": "ticket",
+      "description": "",
+      "required": true
+     }
+    ],
+    "options": [
+     {
+      "flags": "--json",
+      "description": "print it as JSON"
+     }
+    ],
+    "commands": []
+   },
+   {
+    "name": "klyro ticket add",
+    "description": "Open a new ticket on a track, as a sub-issue labelled new; its manager briefs it",
+    "usage": "[options] <track>",
+    "args": [
+     {
+      "name": "track",
+      "description": "",
+      "required": true
+     }
+    ],
+    "options": [
+     {
+      "flags": "--title <title>",
+      "description": "the issue title"
+     },
+     {
+      "flags": "--body-file <file>",
+      "description": "a file with the issue body: what is wrong, the evidence, and the fix"
+     },
+     {
+      "flags": "--repo <owner/repo>",
+      "description": "the repo to open it in; the track's own by default"
+     }
+    ],
+    "commands": []
+   },
+   {
+    "name": "klyro ticket issue",
+    "description": "Open an issue on no track in the repo Klyro's fixes go to (selfImprovement.repo), for the triage session and the owner; the same command run again opens no second one",
+    "usage": "[options]",
+    "args": [],
+    "options": [
+     {
+      "flags": "--title <title>",
+      "description": "the issue's title, one plain line"
+     },
+     {
+      "flags": "--body-file <file>",
+      "description": "a file with the issue's text, in the folder this runs in"
+     }
+    ],
+    "commands": []
+   },
+   {
+    "name": "klyro ticket close",
+    "description": "Close a ticket whose problem is already gone: one the owner opened, new or ready, with no worker, open PR or open decision",
+    "usage": "[options] <issue>",
+    "args": [
+     {
+      "name": "issue",
+      "description": "",
+      "required": true
+     }
+    ],
+    "options": [
+     {
+      "flags": "--body-file <file>",
+      "description": "a file with the closing comment: what fixed it and how you checked"
+     }
+    ],
+    "commands": []
+   },
+   {
+    "name": "klyro ticket block",
+    "description": "Add a \"blocked by\" link: the runner starts the ticket only once the other one is closed",
+    "usage": "[options] <ticket>",
+    "args": [
+     {
+      "name": "ticket",
+      "description": "",
+      "required": true
+     }
+    ],
+    "options": [
+     {
+      "flags": "--by <ticket>",
+      "description": "the ticket that must close first; it may be in another repo and on no track"
+     }
+    ],
+    "commands": []
+   },
+   {
+    "name": "klyro ticket priority",
+    "description": "Put a ticket ahead of the others: the runner claims it first, and its manager briefs it first; off takes that back",
+    "usage": "[options] <issue> <on|off>",
+    "args": [
+     {
+      "name": "issue",
+      "description": "",
+      "required": true
+     },
+     {
+      "name": "on|off",
+      "description": "",
+      "required": true
+     }
+    ],
+    "options": [],
+    "commands": []
+   },
+   {
+    "name": "klyro ticket status",
+    "description": "Set a ticket's status label: new, ready, working, review, held, done",
+    "usage": "[options] <issue> <status>",
+    "args": [
+     {
+      "name": "issue",
+      "description": "",
+      "required": true
+     },
+     {
+      "name": "status",
+      "description": "",
+      "required": true
+     }
+    ],
+    "options": [],
+    "commands": []
+   },
+   {
+    "name": "klyro ticket approve-merge",
+    "description": "Let the clerk merge this ticket's open PR at its current head, on a track that does not require signatures",
+    "usage": "[options] <issue>",
+    "args": [
+     {
+      "name": "issue",
+      "description": "",
+      "required": true
+     }
+    ],
+    "options": [],
+    "commands": []
+   }
+  ]
+ },
+ {
+  "name": "klyro session",
+  "description": "Start, list, message and stop Claude Code sessions under tmux",
+  "usage": "[options] [command]",
+  "args": [],
+  "options": [],
+  "commands": [
+   {
+    "name": "klyro session start",
+    "description": "Start a worker for a ticket (in its own git worktree) or a manager for a track",
+    "usage": "[options] <role> <issue>",
+    "args": [
+     {
+      "name": "role",
+      "description": "",
+      "required": true
+     },
+     {
+      "name": "issue",
+      "description": "",
+      "required": true
+     }
+    ],
+    "options": [
+     {
+      "flags": "--prompt <text>",
+      "description": "the first message, in place of the default"
+     },
+     {
+      "flags": "--track <issue>",
+      "description": "for a worker: the track its ticket belongs to, so `klyro worker ask` reaches its manager (default: the registered track that is the ticket's parent)"
+     }
+    ],
+    "commands": []
+   },
+   {
+    "name": "klyro session list",
+    "description": "List Klyro's sessions and whether each is running",
+    "usage": "[options]",
+    "args": [],
+    "options": [
+     {
+      "flags": "--json",
+      "description": "print as JSON"
+     }
+    ],
+    "commands": []
+   },
+   {
+    "name": "klyro session choose",
+    "description": "Pick an option of the Claude Code menu a session shows, such as a permission prompt; only while it shows one",
+    "usage": "[options] <session> <option>",
+    "args": [
+     {
+      "name": "session",
+      "description": "",
+      "required": true
+     },
+     {
+      "name": "option",
+      "description": "",
+      "required": true
+     }
+    ],
+    "options": [],
+    "commands": []
+   },
+   {
+    "name": "klyro session send",
+    "description": "Type a message into a session and submit it; the session is a name or its issue",
+    "usage": "[options] <session> <message...>",
+    "args": [
+     {
+      "name": "session",
+      "description": "",
+      "required": true
+     },
+     {
+      "name": "message",
+      "description": "",
+      "required": true
+     }
+    ],
+    "options": [],
+    "commands": []
+   },
+   {
+    "name": "klyro session compact",
+    "description": "Type /compact into an idle session of your own track; a manager only",
+    "usage": "[options] <session>",
+    "args": [
+     {
+      "name": "session",
+      "description": "",
+      "required": true
+     }
+    ],
+    "options": [],
+    "commands": []
+   },
+   {
+    "name": "klyro session carry-on",
+    "description": "Resume a session whose turn ended on an API error at <at> (epoch ms) once its retry is due; the stop-failure hook starts this",
+    "usage": "[options] <session> <at>",
+    "args": [
+     {
+      "name": "session",
+      "description": "",
+      "required": true
+     },
+     {
+      "name": "at",
+      "description": "",
+      "required": true
+     }
+    ],
+    "options": [],
+    "commands": []
+   },
+   {
+    "name": "klyro session resume-wait",
+    "description": "Tell a worker whose compaction is done to carry on, for its compact wait recorded at <at> (epoch ms); the session-start hook starts this",
+    "usage": "[options] <session> <at>",
+    "args": [
+     {
+      "name": "session",
+      "description": "",
+      "required": true
+     },
+     {
+      "name": "at",
+      "description": "",
+      "required": true
+     }
+    ],
+    "options": [],
+    "commands": []
+   },
+   {
+    "name": "klyro session peek",
+    "description": "Print the last lines of a session's screen",
+    "usage": "[options] <session>",
+    "args": [
+     {
+      "name": "session",
+      "description": "",
+      "required": true
+     }
+    ],
+    "options": [
+     {
+      "flags": "--lines <n>",
+      "description": "how many lines",
+      "default": "40"
+     }
+    ],
+    "commands": []
+   },
+   {
+    "name": "klyro session attach",
+    "description": "Open a session in this terminal; detach with Ctrl-b d",
+    "usage": "[options] <session>",
+    "args": [
+     {
+      "name": "session",
+      "description": "",
+      "required": true
+     }
+    ],
+    "options": [],
+    "commands": []
+   },
+   {
+    "name": "klyro session restore",
+    "description": "Start again the managers and workers a reboot or a tmux crash ended, each resuming its own conversation; the runner job runs it",
+    "usage": "[options]",
+    "args": [],
+    "options": [
+     {
+      "flags": "--dry-run",
+      "description": "show what it would restore; start nothing and take no lock"
+     },
+     {
+      "flags": "--json",
+      "description": "print as JSON"
+     }
+    ],
+    "commands": []
+   },
+   {
+    "name": "klyro session stop",
+    "description": "End a session; a worker's worktree is removed unless it has uncommitted changes or --keep-worktree",
+    "usage": "[options] <session>",
+    "args": [
+     {
+      "name": "session",
+      "description": "",
+      "required": true
+     }
+    ],
+    "options": [
+     {
+      "flags": "--keep-worktree",
+      "description": "keep the worker's worktree and branch for a later start"
+     },
+     {
+      "flags": "--force",
+      "description": "remove the worktree even with uncommitted changes, which are lost"
+     }
+    ],
+    "commands": []
+   }
+  ]
+ },
+ {
+  "name": "klyro worker",
+  "description": "Commands a Klyro worker session runs",
+  "usage": "[options] [command]",
+  "args": [],
+  "options": [],
+  "commands": [
+   {
+    "name": "klyro worker ask",
+    "description": "Ask this worker's manager; the question goes to the track's events and the answer comes back as a message",
+    "usage": "[options] <question...>",
+    "args": [
+     {
+      "name": "question",
+      "description": "",
+      "required": true
+     }
+    ],
+    "options": [],
+    "commands": []
+   },
+   {
+    "name": "klyro worker push",
+    "description": "Push this worker's branch to its GitHub repo over HTTPS with gh's sign-in, without repo hooks (run the checks first)",
+    "usage": "[options]",
+    "args": [],
+    "options": [
+     {
+      "flags": "--force-with-lease",
+      "description": "after a rebase: replace the remote branch only if it is where you last saw it"
+     }
+    ],
+    "commands": []
+   },
+   {
+    "name": "klyro worker report",
+    "description": "For a ships: none ticket: post the result file as a result comment and move the ticket to review",
+    "usage": "[options]",
+    "args": [],
+    "options": [
+     {
+      "flags": "--file <file>",
+      "description": "the result: the plain name of a file in the top folder of this worker's worktree (run from there)"
+     }
+    ],
+    "commands": []
+   },
+   {
+    "name": "klyro worker issue",
+    "description": "Print a ticket's title, body without its brief, and all its comments; this worker's own ticket when none is named (run from the worktree's top folder)",
+    "usage": "[options] [ticket]",
+    "args": [
+     {
+      "name": "ticket",
+      "description": "",
+      "required": false
+     }
+    ],
+    "options": [
+     {
+      "flags": "--json",
+      "description": "print them as JSON"
+     }
+    ],
+    "commands": []
+   },
+   {
+    "name": "klyro worker follow-up",
+    "description": "Open an issue for work this worker leaves out, in its own ticket's repo and tracker, on no track; the same command run again opens no second one",
+    "usage": "[options]",
+    "args": [],
+    "options": [
+     {
+      "flags": "--title <text>",
+      "description": "the issue's title, one plain line"
+     },
+     {
+      "flags": "--body-file <file>",
+      "description": "the issue's text: the plain name of a file in the top folder of this worker's worktree (run from there)"
+     }
+    ],
+    "commands": []
+   },
+   {
+    "name": "klyro worker artifact",
+    "description": "Save an artifact of a CI run on your own PR's head as one zip file in the top folder of this worker's worktree (run from there); it is never unpacked",
+    "usage": "[options] <run> <name>",
+    "args": [
+     {
+      "name": "run",
+      "description": "",
+      "required": true
+     },
+     {
+      "name": "name",
+      "description": "",
+      "required": true
+     }
+    ],
+    "options": [],
+    "commands": []
+   },
+   {
+    "name": "klyro worker wait-review",
+    "description": "Wait, in code, for the review of this worker's PR head and its checks; run it as a background shell after a push or a review request",
+    "usage": "[options]",
+    "args": [],
+    "options": [
+     {
+      "flags": "--timeout <minutes>",
+      "description": "give up after this many minutes (1 to 120)",
+      "default": "30"
+     },
+     {
+      "flags": "--after-request",
+      "description": "the wait follows a review request with nothing to push: a change request older than your newest comment on the PR does not end it"
+     }
+    ],
+    "commands": []
+   },
+   {
+    "name": "klyro worker waiting",
+    "description": "Record what you wait on before ending your turn: ci, review, compact, ticket <owner/repo#n> for another ticket to be done, or decision <id> for the owner to answer it; Klyro tells you when to carry on (push first)",
+    "usage": "[options] <on> [target]",
+    "args": [
+     {
+      "name": "on",
+      "description": "",
+      "required": true
+     },
+     {
+      "name": "target",
+      "description": "",
+      "required": false
+     }
+    ],
+    "options": [],
+    "commands": []
+   },
+   {
+    "name": "klyro worker fetch",
+    "description": "Fetch origin's branches over HTTPS with gh's sign-in; then rebase as its own command",
+    "usage": "[options]",
+    "args": [],
+    "options": [],
+    "commands": []
+   }
+  ]
+ },
+ {
+  "name": "klyro change",
+  "description": "Read changes (pull requests), their review threads, their reviewers' verdicts and their comments, and open, edit, mark ready, re-run the failed CI of, comment on, and reply in and resolve the review threads of a worker's own, through the code host with the owner's sign-in",
+  "usage": "[options] [command]",
+  "args": [],
+  "options": [],
+  "commands": [
+   {
+    "name": "klyro change view",
+    "description": "Print a change's state, head, base branch, head checks and review decision",
+    "usage": "[options] <change>",
+    "args": [
+     {
+      "name": "change",
+      "description": "",
+      "required": true
+     }
+    ],
+    "options": [
+     {
+      "flags": "--body",
+      "description": "print the change's body too"
+     },
+     {
+      "flags": "--save-body <file>",
+      "description": "only write the body of this worker's own open PR, without its quality section, to this new file in the worktree's top folder, such as pr-body.md (worker sessions only)"
+     },
+     {
+      "flags": "--json",
+      "description": "print it as JSON"
+     }
+    ],
+    "commands": []
+   },
+   {
+    "name": "klyro change checks",
+    "description": "Print every check run and commit status on a change's head, failures first, or the end of one job's log",
+    "usage": "[options] <change>",
+    "args": [
+     {
+      "name": "change",
+      "description": "",
+      "required": true
+     }
+    ],
+    "options": [
+     {
+      "flags": "--log <job>",
+      "description": "print the end of the log of this finished job on the head instead: the number after /job/ in its link"
+     },
+     {
+      "flags": "--skip <n>",
+      "description": "with --log, leave out the n newest lines, to read further back"
+     },
+     {
+      "flags": "--json",
+      "description": "print them as JSON"
+     }
+    ],
+    "commands": []
+   },
+   {
+    "name": "klyro change list",
+    "description": "Print the changes that close a ticket, open ones first",
+    "usage": "[options] <ticket>",
+    "args": [
+     {
+      "name": "ticket",
+      "description": "",
+      "required": true
+     }
+    ],
+    "options": [
+     {
+      "flags": "--json",
+      "description": "print them as JSON"
+     }
+    ],
+    "commands": []
+   },
+   {
+    "name": "klyro change repo",
+    "description": "Print a repo's open changes, newest first, for a manager, the triage and the owner",
+    "usage": "[options] <repo>",
+    "args": [
+     {
+      "name": "repo",
+      "description": "",
+      "required": true
+     }
+    ],
+    "options": [
+     {
+      "flags": "--json",
+      "description": "print them as JSON"
+     }
+    ],
+    "commands": []
+   },
+   {
+    "name": "klyro change threads",
+    "description": "Print a change's unresolved review threads with their comments, and how many resolved ones it left out",
+    "usage": "[options] <change>",
+    "args": [
+     {
+      "name": "change",
+      "description": "",
+      "required": true
+     }
+    ],
+    "options": [
+     {
+      "flags": "--all",
+      "description": "print the resolved threads too"
+     },
+     {
+      "flags": "--json",
+      "description": "print them as JSON"
+     }
+    ],
+    "commands": []
+   },
+   {
+    "name": "klyro change reviews",
+    "description": "Print each reviewer's newest verdict on a change, whether it counts, and whether the head is approved by the rule the clerk merges by",
+    "usage": "[options] <change>",
+    "args": [
+     {
+      "name": "change",
+      "description": "",
+      "required": true
+     }
+    ],
+    "options": [
+     {
+      "flags": "--json",
+      "description": "print them as JSON"
+     }
+    ],
+    "commands": []
+   },
+   {
+    "name": "klyro change comments",
+    "description": "Print a change's conversation comments and the texts of its submitted reviews (klyro change threads prints its review threads)",
+    "usage": "[options] <change>",
+    "args": [
+     {
+      "name": "change",
+      "description": "",
+      "required": true
+     }
+    ],
+    "options": [
+     {
+      "flags": "--json",
+      "description": "print them as JSON"
+     }
+    ],
+    "commands": []
+   },
+   {
+    "name": "klyro change open",
+    "description": "Open this worker's draft PR from its branch, for its own ticket (worker sessions only)",
+    "usage": "[options]",
+    "args": [],
+    "options": [
+     {
+      "flags": "--title <text>",
+      "description": "the PR's title, one line"
+     },
+     {
+      "flags": "--body-file <file>",
+      "description": "the file in the worktree's top folder that holds the PR's body"
+     }
+    ],
+    "commands": []
+   },
+   {
+    "name": "klyro change edit",
+    "description": "Change the title, body or both of this worker's own open PR, keeping its quality section (worker sessions only)",
+    "usage": "[options]",
+    "args": [],
+    "options": [
+     {
+      "flags": "--title <text>",
+      "description": "the PR's new title, one line"
+     },
+     {
+      "flags": "--body-file <file>",
+      "description": "the file in the worktree's top folder that holds the PR's new body"
+     }
+    ],
+    "commands": []
+   },
+   {
+    "name": "klyro change ready",
+    "description": "Mark this worker's own draft PR ready for review (worker sessions only)",
+    "usage": "[options]",
+    "args": [],
+    "options": [],
+    "commands": []
+   },
+   {
+    "name": "klyro change rerun",
+    "description": "Re-run the failed CI runs on the head of this worker's own open PR, each a limited number of times (worker sessions only)",
+    "usage": "[options]",
+    "args": [],
+    "options": [],
+    "commands": []
+   },
+   {
+    "name": "klyro change comment",
+    "description": "Comment on this worker's own open PR (worker sessions only)",
+    "usage": "[options]",
+    "args": [],
+    "options": [
+     {
+      "flags": "--body-file <file>",
+      "description": "the file in the worktree's top folder that holds the comment"
+     }
+    ],
+    "commands": []
+   },
+   {
+    "name": "klyro change reply",
+    "description": "Reply in a review thread of this worker's own open PR, without resolving it (worker sessions only)",
+    "usage": "[options] <thread>",
+    "args": [
+     {
+      "name": "thread",
+      "description": "",
+      "required": true
+     }
+    ],
+    "options": [
+     {
+      "flags": "--body-file <file>",
+      "description": "the file in the worktree's top folder that holds the reply"
+     }
+    ],
+    "commands": []
+   },
+   {
+    "name": "klyro change resolve",
+    "description": "Resolve a review thread of this worker's own open PR (worker sessions only)",
+    "usage": "[options] <thread>",
+    "args": [
+     {
+      "name": "thread",
+      "description": "",
+      "required": true
+     }
+    ],
+    "options": [],
+    "commands": []
+   }
+  ]
+ },
+ {
+  "name": "klyro runner",
+  "description": "Claim the top startable ticket of each active track and start its worker",
+  "usage": "[options]",
+  "args": [],
+  "options": [
+   {
+    "flags": "--peek",
+    "description": "only show what would be claimed; change nothing"
+   },
+   {
+    "flags": "--ticket <issue>",
+    "description": "claim this one ready ticket now and start its worker, with the checks a run makes"
+   },
+   {
+    "flags": "--scheduled",
+    "description": "run only when runner.intervalMinutes has passed since the last scheduled run; the runner job uses this"
+   },
+   {
+    "flags": "--json",
+    "description": "print as JSON"
+   }
+  ],
+  "commands": []
+ },
+ {
+  "name": "klyro clerk",
+  "description": "Follow each ticket's PR, merge what is green, approved and settled, and write events",
+  "usage": "[options]",
+  "args": [],
+  "options": [
+   {
+    "flags": "--dry-run",
+    "description": "show what it would do; change nothing"
+   },
+   {
+    "flags": "--json",
+    "description": "print as JSON"
+   }
+  ],
+  "commands": []
+ },
+ {
+  "name": "klyro events",
+  "description": "Read a track's events; managers wait on them",
+  "usage": "[options] [command]",
+  "args": [],
+  "options": [],
+  "commands": [
+   {
+    "name": "klyro events show",
+    "description": "Print a track's events",
+    "usage": "[options] <track>",
+    "args": [
+     {
+      "name": "track",
+      "description": "",
+      "required": true
+     }
+    ],
+    "options": [
+     {
+      "flags": "--after <id>",
+      "description": "only events after this id",
+      "default": "0"
+     },
+     {
+      "flags": "--json",
+      "description": "print as JSON lines"
+     }
+    ],
+    "commands": []
+   },
+   {
+    "name": "klyro events wait",
+    "description": "Wait for events past the acknowledged cursor and print them; exit 1 on timeout",
+    "usage": "[options] <track>",
+    "args": [
+     {
+      "name": "track",
+      "description": "",
+      "required": true
+     }
+    ],
+    "options": [
+     {
+      "flags": "--timeout-minutes <n>",
+      "description": "give up after this many minutes",
+      "default": "720"
+     },
+     {
+      "flags": "--json",
+      "description": "print as JSON lines"
+     }
+    ],
+    "commands": []
+   },
+   {
+    "name": "klyro events ack",
+    "description": "Mark events up to this id as handled, so wait does not print them again",
+    "usage": "[options] <track> <id>",
+    "args": [
+     {
+      "name": "track",
+      "description": "",
+      "required": true
+     },
+     {
+      "name": "id",
+      "description": "",
+      "required": true
+     }
+    ],
+    "options": [],
+    "commands": []
+   }
+  ]
+ },
+ {
+  "name": "klyro install",
+  "description": "Schedule the runner (every runner.intervalMinutes) and the clerk (every 10 minutes)",
+  "usage": "[options]",
+  "args": [],
+  "options": [],
+  "commands": []
+ },
+ {
+  "name": "klyro uninstall",
+  "description": "Remove the runner and clerk schedules; state and sessions are kept",
+  "usage": "[options]",
+  "args": [],
+  "options": [],
+  "commands": []
+ },
+ {
+  "name": "klyro janitor",
+  "description": "Clean up what workers left: worktrees, finished klyro/* branches, session files, Docker resources",
+  "usage": "[options] [command]",
+  "args": [],
+  "options": [],
+  "commands": [
+   {
+    "name": "klyro janitor run",
+    "description": "Sweep now; uncommitted or unpushed work is kept and listed, never removed",
+    "usage": "[options]",
+    "args": [],
+    "options": [
+     {
+      "flags": "--dry-run",
+      "description": "list what would be removed and the space it frees; change nothing"
+     },
+     {
+      "flags": "--json",
+      "description": "print as JSON"
+     }
+    ],
+    "commands": []
+   },
+   {
+    "name": "klyro janitor status",
+    "description": "Show what the last sweep found and removed",
+    "usage": "[options]",
+    "args": [],
+    "options": [
+     {
+      "flags": "--json",
+      "description": "print as JSON"
+     }
+    ],
+    "commands": []
+   }
+  ]
+ },
+ {
+  "name": "klyro update",
+  "description": "Pull the branch this clone tracks, build it, swap it in and re-install the jobs",
+  "usage": "[options]",
+  "args": [],
+  "options": [
+   {
+    "flags": "--force",
+    "description": "rebuild even when the clone and its build are current"
+   }
+  ],
+  "commands": []
+ },
+ {
+  "name": "klyro brief",
+  "description": "Read and write the brief in a ticket's issue body",
+  "usage": "[options] [command]",
+  "args": [],
+  "options": [],
+  "commands": [
+   {
+    "name": "klyro brief template",
+    "description": "Print an empty brief to fill in",
+    "usage": "[options]",
+    "args": [],
+    "options": [],
+    "commands": []
+   },
+   {
+    "name": "klyro brief show",
+    "description": "Print a ticket's brief",
+    "usage": "[options] <ticket>",
+    "args": [
+     {
+      "name": "ticket",
+      "description": "",
+      "required": true
+     }
+    ],
+    "options": [
+     {
+      "flags": "--json",
+      "description": "print the parsed brief as JSON"
+     },
+     {
+      "flags": "--save",
+      "description": "inside a Klyro session: write what it would print to a file of the session's own, for helper agents that have no shell, and print that file's path"
+     },
+     {
+      "flags": "--acceptance",
+      "description": "print only the acceptance items, one `<n>: <item>` line each, to copy into a result's acceptance list"
+     }
+    ],
+    "commands": []
+   },
+   {
+    "name": "klyro brief checkout",
+    "description": "Make a fresh shallow checkout of the default branch of the ticket's repo in a new folder code-<id>, to check a brief's facts against (the owner or a track's manager)",
+    "usage": "[options] <ticket>",
+    "args": [
+     {
+      "name": "ticket",
+      "description": "",
+      "required": true
+     }
+    ],
+    "options": [],
+    "commands": []
+   },
+   {
+    "name": "klyro brief check",
+    "description": "Check that a ticket's brief is complete, as `klyro brief write` checks it, and say whether it was reviewed; exits 1 when it is not complete",
+    "usage": "[options] <ticket>",
+    "args": [
+     {
+      "name": "ticket",
+      "description": "",
+      "required": true
+     }
+    ],
+    "options": [],
+    "commands": []
+   },
+   {
+    "name": "klyro brief hash",
+    "description": "Print the sha256 of a brief file as Klyro would write it into the ticket; the review record names it",
+    "usage": "[options] <ticket>",
+    "args": [
+     {
+      "name": "ticket",
+      "description": "",
+      "required": true
+     }
+    ],
+    "options": [
+     {
+      "flags": "--file <path>",
+      "description": "the brief in markdown; - reads standard input"
+     }
+    ],
+    "commands": []
+   },
+   {
+    "name": "klyro brief write",
+    "description": "Put a brief into the ticket's issue body, replacing the old one; the same text again affirms it after someone else edited the issue",
+    "usage": "[options] <ticket>",
+    "args": [
+     {
+      "name": "ticket",
+      "description": "",
+      "required": true
+     }
+    ],
+    "options": [
+     {
+      "flags": "--file <path>",
+      "description": "the brief in markdown; - reads standard input"
+     },
+     {
+      "flags": "--note <text>",
+      "description": "what changed and why; required when revising a brief"
+     },
+     {
+      "flags": "--ready",
+      "description": "then move the ticket from new to ready; needs --reviewed"
+     },
+     {
+      "flags": "--reviewed <path>",
+      "description": "the JSON record of this brief's premise check and review (the klyro:brief skill)"
+     }
+    ],
+    "commands": []
+   }
+  ]
+ },
+ {
+  "name": "klyro hook",
+  "description": "Hooks for Klyro sessions; the session's runtime runs these",
+  "usage": "[options] [command]",
+  "args": [],
+  "options": [],
+  "commands": [
+   {
+    "name": "klyro hook session-start",
+    "description": "Print the rules and this session's role as SessionStart context",
+    "usage": "[options]",
+    "args": [],
+    "options": [
+     {
+      "flags": "--runtime <kind>",
+      "description": "the runtime kind that sends the call",
+      "default": "claude-code"
+     }
+    ],
+    "commands": []
+   },
+   {
+    "name": "klyro hook prompt",
+    "description": "UserPromptSubmit: note that the owner is here, and end away mode when they type",
+    "usage": "[options]",
+    "args": [],
+    "options": [
+     {
+      "flags": "--runtime <kind>",
+      "description": "the runtime kind that sends the call",
+      "default": "claude-code"
+     }
+    ],
+    "commands": []
+   },
+   {
+    "name": "klyro hook ask",
+    "description": "PreToolUse for a question tool: refused: a worker asks its manager, any other session the decision inbox",
+    "usage": "[options]",
+    "args": [],
+    "options": [
+     {
+      "flags": "--runtime <kind>",
+      "description": "the runtime kind that sends the call",
+      "default": "claude-code"
+     }
+    ],
+    "commands": []
+   },
+   {
+    "name": "klyro hook notification",
+    "description": "Notification: record that the session shows a prompt or waits for input",
+    "usage": "[options]",
+    "args": [],
+    "options": [
+     {
+      "flags": "--runtime <kind>",
+      "description": "the runtime kind that sends the call",
+      "default": "claude-code"
+     }
+    ],
+    "commands": []
+   },
+   {
+    "name": "klyro hook stop",
+    "description": "Stop: record that the session ended its turn",
+    "usage": "[options]",
+    "args": [],
+    "options": [
+     {
+      "flags": "--runtime <kind>",
+      "description": "the runtime kind that sends the call",
+      "default": "claude-code"
+     }
+    ],
+    "commands": []
+   },
+   {
+    "name": "klyro hook session-end",
+    "description": "SessionEnd: record that Claude Code ended the session",
+    "usage": "[options]",
+    "args": [],
+    "options": [
+     {
+      "flags": "--runtime <kind>",
+      "description": "the runtime kind that sends the call",
+      "default": "claude-code"
+     }
+    ],
+    "commands": []
+   },
+   {
+    "name": "klyro hook stop-failure",
+    "description": "StopFailure: record that an API error ended the turn, and schedule a retry when one may help",
+    "usage": "[options]",
+    "args": [],
+    "options": [
+     {
+      "flags": "--runtime <kind>",
+      "description": "the runtime kind that sends the call",
+      "default": "claude-code"
+     }
+    ],
+    "commands": []
+   },
+   {
+    "name": "klyro hook guard-bash",
+    "description": "Refuse Bash commands a Klyro session must not run",
+    "usage": "[options]",
+    "args": [],
+    "options": [
+     {
+      "flags": "--runtime <kind>",
+      "description": "the runtime kind that sends the call",
+      "default": "claude-code"
+     }
+    ],
+    "commands": []
+   },
+   {
+    "name": "klyro hook guard-file",
+    "description": "Refuse file tool calls on credentials, Klyro's secrets, or a .env file outside the session's folder",
+    "usage": "[options]",
+    "args": [],
+    "options": [
+     {
+      "flags": "--runtime <kind>",
+      "description": "the runtime kind that sends the call",
+      "default": "claude-code"
+     }
+    ],
+    "commands": []
+   },
+   {
+    "name": "klyro hook guard-tool",
+    "description": "Refuse every tool call a Klyro session must not make, on a runtime that sends all of them to one hook",
+    "usage": "[options]",
+    "args": [],
+    "options": [
+     {
+      "flags": "--runtime <kind>",
+      "description": "the runtime kind that sends the call",
+      "default": "claude-code"
+     }
+    ],
+    "commands": []
+   },
+   {
+    "name": "klyro hook guard-helper",
+    "description": "Refuse a helper process's reads outside its session's folder, of credentials, or that cannot be checked",
+    "usage": "[options]",
+    "args": [],
+    "options": [
+     {
+      "flags": "--runtime <kind>",
+      "description": "the runtime kind that sends the call",
+      "default": "claude-code"
+     }
+    ],
+    "commands": []
+   }
+  ]
+ },
+ {
+  "name": "klyro away",
+  "description": "Away mode: sessions are told you are away, decide what they can and leave the rest in the decision inbox",
+  "usage": "[options] [command]",
+  "args": [],
+  "options": [],
+  "commands": [
+   {
+    "name": "klyro away on",
+    "description": "Turn away mode on until you type in a session or run `klyro away off`",
+    "usage": "[options]",
+    "args": [],
+    "options": [],
+    "commands": []
+   },
+   {
+    "name": "klyro away off",
+    "description": "Turn away mode off",
+    "usage": "[options]",
+    "args": [],
+    "options": [],
+    "commands": []
+   },
+   {
+    "name": "klyro away status",
+    "description": "Say whether away mode is on, and why",
+    "usage": "[options]",
+    "args": [],
+    "options": [],
+    "commands": []
+   }
+  ]
+ },
+ {
+  "name": "klyro snapshot",
+  "description": "Write today's snapshot of Klyro's state and settings, and remove ones past snapshots.keepDays",
+  "usage": "[options]",
+  "args": [],
+  "options": [
+   {
+    "flags": "--if-due",
+    "description": "do nothing when today's snapshot exists"
+   }
+  ],
+  "commands": []
+ },
+ {
+  "name": "klyro friction",
+  "description": "The friction log: what failed or slowed a session down",
+  "usage": "[options] [command]",
+  "args": [],
+  "options": [],
+  "commands": [
+   {
+    "name": "klyro friction add",
+    "description": "Append what failed, so the daily triage can fix its cause",
+    "usage": "[options]",
+    "args": [],
+    "options": [
+     {
+      "flags": "--what <text>",
+      "description": "what failed or was slow (start a slowdown with `slow: `)"
+     },
+     {
+      "flags": "--workaround <text>",
+      "description": "what you did instead"
+     },
+     {
+      "flags": "--cause <text>",
+      "description": "the root cause, when known"
+     },
+     {
+      "flags": "--status <status>",
+      "description": "one of open, worked-around, fixed, expected",
+      "default": "open"
+     },
+     {
+      "flags": "--detail <text>",
+      "description": "a link, an error line, or the fix"
+     },
+     {
+      "flags": "--by-owner",
+      "description": "the owner asked for this entry; the triage may start again today for it"
+     }
+    ],
+    "commands": []
+   },
+   {
+    "name": "klyro friction list",
+    "description": "Print friction entries",
+    "usage": "[options]",
+    "args": [],
+    "options": [
+     {
+      "flags": "--pending",
+      "description": "only entries the triage has not handled"
+     }
+    ],
+    "commands": []
+   },
+   {
+    "name": "klyro friction handle",
+    "description": "Mark an entry handled (the triage runs this)",
+    "usage": "[options] <id>",
+    "args": [
+     {
+      "name": "id",
+      "description": "",
+      "required": true
+     }
+    ],
+    "options": [
+     {
+      "flags": "--outcome <outcome>",
+      "description": "one of fixed, pr, issue, duplicate, declined"
+     },
+     {
+      "flags": "--detail <text>",
+      "description": "the PR or issue link, or why"
+     }
+    ],
+    "commands": []
+   }
+  ]
+ },
+ {
+  "name": "klyro triage",
+  "description": "Start the triage session for the friction log entries that wait",
+  "usage": "[options]",
+  "args": [],
+  "options": [
+   {
+    "flags": "--if-due",
+    "description": "at most once a day, or sooner for a new owner-reported entry"
+   },
+   {
+    "flags": "--resume",
+    "description": "turn the triage back on after its stop rule paused it, then start it now (with --if-due, only if it has not run today)"
+   }
+  ],
+  "commands": []
+ },
+ {
+  "name": "klyro scorecard",
+  "description": "Write the scorecard: throughput, time per stage, decisions, and fixes that did not hold",
+  "usage": "[options]",
+  "args": [],
+  "options": [
+   {
+    "flags": "--days <n>",
+    "description": "the period, in days",
+    "default": "7"
+   },
+   {
+    "flags": "--if-due",
+    "description": "only when no scorecard from the last 7 days exists"
+   }
+  ],
+  "commands": []
+ },
+ {
+  "name": "klyro memory-digest",
+  "description": "Write the repo memory digest: facts added, retired and recalled since each repo's last digest",
+  "usage": "[options]",
+  "args": [],
+  "options": [
+   {
+    "flags": "--if-due",
+    "description": "only at or after memoryDigest.at, and once a day"
+   }
+  ],
+  "commands": []
+ },
+ {
+  "name": "klyro stats",
+  "description": "Print one report: what Klyro's sessions spent, or which helper agents ran through klyro helper",
+  "usage": "[options]",
+  "args": [],
+  "options": [
+   {
+    "flags": "--cost",
+    "description": "the token cost report: model requests and tokens per role and helper agent"
+   },
+   {
+    "flags": "--helpers",
+    "description": "the helper agents that ran through klyro helper: on which runtime, how long they took and which failed"
+   },
+   {
+    "flags": "--days <n>",
+    "description": "the period, in days",
+    "default": "7"
+   }
+  ],
+  "commands": []
+ },
+ {
+  "name": "klyro daily",
+  "description": "What the hourly job runs: today's snapshot, the triage, the weekly scorecard and the memory digest, each only when due",
+  "usage": "[options]",
+  "args": [],
+  "options": [],
+  "commands": []
+ },
+ {
+  "name": "klyro finding",
+  "description": "Small problems noticed outside a ticket, too minor for one of their own",
+  "usage": "[options] [command]",
+  "args": [],
+  "options": [],
+  "commands": [
+   {
+    "name": "klyro finding add",
+    "description": "Record a low-priority problem, or count it when it is already recorded",
+    "usage": "[options] <repo> <what>",
+    "args": [
+     {
+      "name": "repo",
+      "description": "",
+      "required": true
+     },
+     {
+      "name": "what",
+      "description": "",
+      "required": true
+     }
+    ],
+    "options": [
+     {
+      "flags": "--priority <priority>",
+      "description": "low, lowest or unrated; medium and above belongs in a ticket"
+     },
+     {
+      "flags": "--where <file[:line]>",
+      "description": "the file, from the repo's root, with an optional line number"
+     }
+    ],
+    "commands": []
+   },
+   {
+    "name": "klyro finding list",
+    "description": "Print open findings, of every repo or the one named",
+    "usage": "[options] [repo]",
+    "args": [
+     {
+      "name": "repo",
+      "description": "",
+      "required": false
+     }
+    ],
+    "options": [
+     {
+      "flags": "--all",
+      "description": "dismissed and promoted findings too"
+     },
+     {
+      "flags": "--json",
+      "description": "print the stored findings as JSON"
+     }
+    ],
+    "commands": []
+   },
+   {
+    "name": "klyro finding dismiss",
+    "description": "Close a finding that needs no work",
+    "usage": "[options] <id>",
+    "args": [
+     {
+      "name": "id",
+      "description": "",
+      "required": true
+     }
+    ],
+    "options": [
+     {
+      "flags": "--reason <why>",
+      "description": "why it needs no work"
+     }
+    ],
+    "commands": []
+   },
+   {
+    "name": "klyro finding promote",
+    "description": "Turn a finding into a klyro:new ticket on a track of its repo",
+    "usage": "[options] <id>",
+    "args": [
+     {
+      "name": "id",
+      "description": "",
+      "required": true
+     }
+    ],
+    "options": [
+     {
+      "flags": "--track <owner/repo#n>",
+      "description": "a track of the finding's repo, registered here"
+     }
+    ],
+    "commands": []
+   }
+  ]
+ },
+ {
+  "name": "klyro remember",
+  "description": "Store a short fact about a repo for later sessions, or count it when it is already stored",
+  "usage": "[options] <repo> <fact>",
+  "args": [
+   {
+    "name": "repo",
+    "description": "",
+    "required": true
+   },
+   {
+    "name": "fact",
+    "description": "",
+    "required": true
+   }
+  ],
+  "options": [],
+  "commands": []
+ },
+ {
+  "name": "klyro recall",
+  "description": "Print a repo's facts, newest first, or only those holding every word",
+  "usage": "[options] <repo> [words...]",
+  "args": [
+   {
+    "name": "repo",
+    "description": "",
+    "required": true
+   },
+   {
+    "name": "words",
+    "description": "",
+    "required": false
+   }
+  ],
+  "options": [
+   {
+    "flags": "--json",
+    "description": "print the matched facts as JSON"
+   },
+   {
+    "flags": "--all",
+    "description": "include retired facts, with when, by whom and why"
+   }
+  ],
+  "commands": []
+ },
+ {
+  "name": "klyro forget",
+  "description": "Retire a fact that is wrong or stale: recall stops listing it, and recall --all shows it with the reason",
+  "usage": "[options] <repo> <id>",
+  "args": [
+   {
+    "name": "repo",
+    "description": "",
+    "required": true
+   },
+   {
+    "name": "id",
+    "description": "",
+    "required": true
+   }
+  ],
+  "options": [
+   {
+    "flags": "--reason <text>",
+    "description": "why the fact no longer holds, in one short line"
+   }
+  ],
+  "commands": []
+ },
+ {
+  "name": "klyro overlaps",
+  "description": "List open tickets of one repo whose briefs or PRs name the same files",
+  "usage": "[options] [command] [track]",
+  "args": [
+   {
+    "name": "track",
+    "description": "only pairs with a ticket of this track",
+    "required": false
+   }
+  ],
+  "options": [
+   {
+    "flags": "--ticket <issue>",
+    "description": "only this ticket's pairs, with the files --file names as its files"
+   },
+   {
+    "flags": "--file <brief.md>",
+    "description": "the draft brief of --ticket"
+   },
+   {
+    "flags": "--json",
+    "description": "print as JSON, with every file"
+   }
+  ],
+  "commands": [
+   {
+    "name": "klyro overlaps accept",
+    "description": "Record that two tickets may run together, whatever files they share",
+    "usage": "[options] <ticket> <other>",
+    "args": [
+     {
+      "name": "ticket",
+      "description": "",
+      "required": true
+     },
+     {
+      "name": "other",
+      "description": "",
+      "required": true
+     }
+    ],
+    "options": [
+     {
+      "flags": "--reason <why>",
+      "description": "why the pair may run together"
+     }
+    ],
+    "commands": []
+   }
+  ]
+ },
+ {
+  "name": "klyro remote",
+  "description": "Reach Klyro from your other devices over Tailscale, on HTTPS through tailscale serve",
+  "usage": "[options] [command]",
+  "args": [],
+  "options": [],
+  "commands": [
+   {
+    "name": "klyro remote setup",
+    "description": "Add Klyro's HTTPS route to tailscale serve (without touching yours), record your Tailscale login, and turn remote access on",
+    "usage": "[options]",
+    "args": [],
+    "options": [
+     {
+      "flags": "--https-port <port>",
+      "description": "use this HTTPS port, also when Klyro has a route on another one; by default the port of Klyro's route, else 443, or remote.httpsPort (8443) when 443 is taken"
+     }
+    ],
+    "commands": []
+   },
+   {
+    "name": "klyro remote off",
+    "description": "Turn remote access off and remove the route Klyro added to tailscale serve (and nothing else)",
+    "usage": "[options]",
+    "args": [],
+    "options": [],
+    "commands": []
+   },
+   {
+    "name": "klyro remote status",
+    "description": "Say whether remote access is on, for whom, where, and whether Klyro's route is in place",
+    "usage": "[options]",
+    "args": [],
+    "options": [],
+    "commands": []
+   },
+   {
+    "name": "klyro remote enroll",
+    "description": "Print a one-time code (10 minutes) that lets one of your devices register a passkey on the Tailscale page",
+    "usage": "[options]",
+    "args": [],
+    "options": [],
+    "commands": []
+   },
+   {
+    "name": "klyro remote keys",
+    "description": "Passkeys registered from your devices over Tailscale, and the mobile app's signing keys",
+    "usage": "[options] [command]",
+    "args": [],
+    "options": [],
+    "commands": [
+     {
+      "name": "klyro remote keys list",
+      "description": "List them; an app signing key with its fingerprint, and whether its client is still approved",
+      "usage": "[options]",
+      "args": [],
+      "options": [],
+      "commands": []
+     },
+     {
+      "name": "klyro remote keys remove",
+      "description": "Remove one (by id, or its first 6 or more characters). A passkey: answers it signed stop counting as signed, owner rulings it signed become ordinary facts, and the OAuth clients it approved go with their app signing keys. An app signing key goes with its client, only for you in a terminal",
+      "usage": "[options] <id>",
+      "args": [
+       {
+        "name": "id",
+        "description": "",
+        "required": true
+       }
+      ],
+      "options": [],
+      "commands": []
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "name": "klyro identity",
+  "description": "Passkey sign-in to Klyro's web app: codes, OAuth clients and reset (the owner only, in a terminal)",
+  "usage": "[options] [command]",
+  "args": [],
+  "options": [],
+  "commands": [
+   {
+    "name": "klyro identity code",
+    "description": "Print a one-time sign-in code (10 minutes, one use, five tries)",
+    "usage": "[options]",
+    "args": [],
+    "options": [],
+    "commands": []
+   },
+   {
+    "name": "klyro identity reset",
+    "description": "Forget every sign-in device and session and every OAuth client, then print a new code; passkeys and the app's signing keys stay as they are",
+    "usage": "[options]",
+    "args": [],
+    "options": [],
+    "commands": []
+   },
+   {
+    "name": "klyro identity clients",
+    "description": "List the OAuth clients you approved and the ones that wait",
+    "usage": "[options] [command]",
+    "args": [],
+    "options": [],
+    "commands": [
+     {
+      "name": "klyro identity clients revoke",
+      "description": "Remove a client, its tokens and its app signing key; the first 6 or more characters of its id are enough",
+      "usage": "[options] <id>",
+      "args": [
+       {
+        "name": "id",
+        "description": "",
+        "required": true
+       }
+      ],
+      "options": [],
+      "commands": []
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "name": "klyro mcp",
+  "description": "Serve Klyro's MCP server over stdio, for your own MCP client: reads, findings, friction entries, and withdrawing a decision with a code you type",
+  "usage": "[options]",
+  "args": [],
+  "options": [
+   {
+    "flags": "--install",
+    "description": "print the command that connects each configured AI runtime that is an MCP client to it; changes nothing"
+   },
+   {
+    "flags": "--http",
+    "description": "with --install: the command for a client on another device, over Tailscale"
+   }
+  ],
+  "commands": []
+ },
+ {
+  "name": "klyro api",
+  "description": "Klyro's HTTP API",
+  "usage": "[options] [command]",
+  "args": [],
+  "options": [],
+  "commands": [
+   {
+    "name": "klyro api openapi",
+    "description": "Print the API's OpenAPI 3.1 document (also served at /api/v1/openapi.json), or write it to a file",
+    "usage": "[options]",
+    "args": [],
+    "options": [
+     {
+      "flags": "--out <file>",
+      "description": "write it here instead"
+     }
+    ],
+    "commands": []
+   }
+  ]
+ },
+ {
+  "name": "klyro prove",
+  "description": "Show the PR's tests depend on its change: run the repo's test command at the head (it must pass), then with the non-test files put back to the merge base (it must fail); runs in the sandbox, no model",
+  "usage": "[options]",
+  "args": [],
+  "options": [
+   {
+    "flags": "--base <ref>",
+    "description": "the PR's base branch as origin/<branch>, fetched first with `klyro worker fetch`"
+   },
+   {
+    "flags": "--out <file>",
+    "description": "where to write the result (JSON), outside the worktree"
+   },
+   {
+    "flags": "--dir <path>",
+    "description": "the worktree; the current folder when omitted"
+   },
+   {
+    "flags": "--restore",
+    "description": "only put back the files of an interrupted klyro prove"
+   }
+  ],
+  "commands": []
+ },
+ {
+  "name": "klyro check",
+  "description": "The quality gate: scan a PR's diff, and record its security and code review, its proof and its scenario, on the PR",
+  "usage": "[options] [command]",
+  "args": [],
+  "options": [],
+  "commands": [
+   {
+    "name": "klyro check scan",
+    "description": "Run the installed scanners (gitleaks, osv-scanner, semgrep) on what this branch changes since its base; no model runs",
+    "usage": "[options]",
+    "args": [],
+    "options": [
+     {
+      "flags": "--dir <path>",
+      "description": "the ticket's worktree, made by Klyro; the current folder when omitted"
+     },
+     {
+      "flags": "--base <ref>",
+      "description": "the branch the PR goes into, such as origin/main; the remote's default branch when omitted"
+     },
+     {
+      "flags": "--json",
+      "description": "print the scan as JSON"
+     }
+    ],
+    "commands": []
+   },
+   {
+    "name": "klyro check report",
+    "description": "Check a findings, proof or scenario result file, write it into the PR body and set the klyro/security, klyro/review, klyro/proof or klyro/scenario status on the PR's head",
+    "usage": "[options]",
+    "args": [],
+    "options": [
+     {
+      "flags": "--kind <kind>",
+      "description": "one of security, review, proof, scenario"
+     },
+     {
+      "flags": "--file <path>",
+      "description": "the findings file, the klyro prove result file (for klyro/proof) or the scenario result file (JSON; see the klyro:worker playbook)"
+     },
+     {
+      "flags": "--ticket <issue>",
+      "description": "the ticket the PR closes; KLYRO_REF when omitted"
+     },
+     {
+      "flags": "--dir <path>",
+      "description": "the ticket's worktree, made by Klyro; the current folder when omitted"
+     }
+    ],
+    "commands": []
+   }
+  ]
+ },
+ {
+  "name": "klyro role",
+  "description": "Tune each role: its model, effort, auto-compact, Remote Control and your prompt additions; changes apply to sessions started after them",
+  "usage": "[options] [command]",
+  "args": [],
+  "options": [],
+  "commands": [
+   {
+    "name": "klyro role list",
+    "description": "List the roles with their settings and how long your additions are",
+    "usage": "[options]",
+    "args": [],
+    "options": [],
+    "commands": []
+   },
+   {
+    "name": "klyro role show",
+    "description": "Print a role's effective prompt: what Klyro ships, then your additions",
+    "usage": "[options] <role>",
+    "args": [
+     {
+      "name": "role",
+      "description": "",
+      "required": true
+     }
+    ],
+    "options": [],
+    "commands": []
+   },
+   {
+    "name": "klyro role set",
+    "description": "Set a session role's model, effort, autoCompactPercent (1-100, or `claude` for Claude Code's own threshold) or remoteControl (off, owner), or a helper agent's model (haiku, sonnet, opus, fable), or worker.small's model or effort (null uses the worker's); `default` or an empty value unsets it, which for autoCompactPercent and remoteControl brings back the role's own default",
+    "usage": "[options] <role> <key> <value>",
+    "args": [
+     {
+      "name": "role",
+      "description": "",
+      "required": true
+     },
+     {
+      "name": "key",
+      "description": "",
+      "required": true
+     },
+     {
+      "name": "value",
+      "description": "",
+      "required": true
+     }
+    ],
+    "options": [],
+    "commands": []
+   },
+   {
+    "name": "klyro role prompt",
+    "description": "Set your additions to a role's prompt from a file, or clear them",
+    "usage": "[options] <role>",
+    "args": [
+     {
+      "name": "role",
+      "description": "",
+      "required": true
+     }
+    ],
+    "options": [
+     {
+      "flags": "--file <file>",
+      "description": "a markdown file with the additions"
+     },
+     {
+      "flags": "--clear",
+      "description": "remove the additions"
+     }
+    ],
+    "commands": []
+   }
+  ]
+ },
+ {
+  "name": "klyro helper",
+  "description": "Run a read-only helper agent as its own process, from inside a Klyro session, and print its reply",
+  "usage": "[options] <name>",
+  "args": [
+   {
+    "name": "name",
+    "description": "",
+    "required": true
+   }
+  ],
+  "options": [
+   {
+    "flags": "--runtime <id>",
+    "description": "the runtime to run it on; without it, the one sessions.agentRuntimes.<name> binds the helper to, else the calling session's. A worker's helper runs on no other"
+   },
+   {
+    "flags": "--file <path>",
+    "description": "a file in the session's folder with the prompt; without it, the prompt is read from standard input. A worker always names a file in its worktree, and runs klyro helper <name> --file <path> as its own command, with no pipe or redirect"
+   }
+  ],
+  "commands": []
+ },
+ {
+  "name": "klyro local-ask",
+  "description": "Send one prompt from stdin to a configured local Pi model and report token usage",
+  "usage": "[options] <runtime>",
+  "args": [
+   {
+    "name": "runtime",
+    "description": "",
+    "required": true
+   }
+  ],
+  "options": [],
+  "commands": []
+ },
+ {
+  "name": "klyro decision",
+  "description": "Ask the owner in the decision inbox, and read the answers",
+  "usage": "[options] [command]",
+  "args": [],
+  "options": [],
+  "commands": [
+   {
+    "name": "klyro decision post",
+    "description": "Post a decision from a JSON file (see the klyro:decision-brief skill); prints its id, or `Not asked:` when a gate the owner set lets the track's manager decide it",
+    "usage": "[options]",
+    "args": [],
+    "options": [
+     {
+      "flags": "--file <path>",
+      "description": "the decision as JSON; - reads standard input"
+     }
+    ],
+    "commands": []
+   },
+   {
+    "name": "klyro decision show",
+    "description": "Print a decision and its answer",
+    "usage": "[options] <id>",
+    "args": [
+     {
+      "name": "id",
+      "description": "",
+      "required": true
+     }
+    ],
+    "options": [
+     {
+      "flags": "--json",
+      "description": "print it as JSON"
+     }
+    ],
+    "commands": []
+   },
+   {
+    "name": "klyro decision list",
+    "description": "List open decisions and answers not acted on yet",
+    "usage": "[options]",
+    "args": [],
+    "options": [
+     {
+      "flags": "--all",
+      "description": "include acted-on and withdrawn ones"
+     },
+     {
+      "flags": "--track <track>",
+      "description": "only this track's"
+     }
+    ],
+    "commands": []
+   },
+   {
+    "name": "klyro decision wait",
+    "description": "Block until the owner answers; exits 1 if the time runs out or the decision was withdrawn",
+    "usage": "[options] <id>",
+    "args": [
+     {
+      "name": "id",
+      "description": "",
+      "required": true
+     }
+    ],
+    "options": [
+     {
+      "flags": "--timeout-minutes <n>",
+      "description": "give up after this long",
+      "default": "720"
+     }
+    ],
+    "commands": []
+   },
+   {
+    "name": "klyro decision answer",
+    "description": "Answer from the terminal (owner only); an answer that needs a passkey is refused here",
+    "usage": "[options] <id> <option>",
+    "args": [
+     {
+      "name": "id",
+      "description": "",
+      "required": true
+     },
+     {
+      "name": "option",
+      "description": "",
+      "required": true
+     }
+    ],
+    "options": [
+     {
+      "flags": "--note <text>",
+      "description": "a note for the asker"
+     }
+    ],
+    "commands": []
+   },
+   {
+    "name": "klyro decision acted",
+    "description": "Record that you acted on the answer; refused if the answer is no longer <option>",
+    "usage": "[options] <id> <option>",
+    "args": [
+     {
+      "name": "id",
+      "description": "",
+      "required": true
+     },
+     {
+      "name": "option",
+      "description": "",
+      "required": true
+     }
+    ],
+    "options": [],
+    "commands": []
+   },
+   {
+    "name": "klyro decision ask-again",
+    "description": "Ask the owner once more about a held review finding they answered with \"fix\", when it cannot be fixed as asked; prints the new id (the owner or the track's manager)",
+    "usage": "[options] <id>",
+    "args": [
+     {
+      "name": "id",
+      "description": "",
+      "required": true
+     }
+    ],
+    "options": [
+     {
+      "flags": "--reason <text>",
+      "description": "why it cannot be fixed as asked, up to 600 characters"
+     }
+    ],
+    "commands": []
+   },
+   {
+    "name": "klyro decision withdraw",
+    "description": "Take a decision back, so a late answer is refused",
+    "usage": "[options] <id>",
+    "args": [
+     {
+      "name": "id",
+      "description": "",
+      "required": true
+     }
+    ],
+    "options": [
+     {
+      "flags": "--reason <text>",
+      "description": "why it is no longer needed"
+     }
+    ],
+    "commands": []
+   },
+   {
+    "name": "klyro decision verify",
+    "description": "Check a decision's answer and signature from the files; exits 0 only when it may be acted on",
+    "usage": "[options] <id>",
+    "args": [
+     {
+      "name": "id",
+      "description": "",
+      "required": true
+     }
+    ],
+    "options": [],
+    "commands": []
+   }
+  ]
+ },
+ {
+  "name": "klyro inbox",
+  "description": "The decision inbox page",
+  "usage": "[options] [command]",
+  "args": [],
+  "options": [],
+  "commands": [
+   {
+    "name": "klyro inbox serve",
+    "description": "Serve the web app (Inbox, Board, Sessions, Shipped, Memory, System, Settings) on http://localhost:<port>; the scheduled job runs this",
+    "usage": "[options]",
+    "args": [],
+    "options": [
+     {
+      "flags": "--port <port>",
+      "description": "override inbox.port"
+     }
+    ],
+    "commands": []
+   },
+   {
+    "name": "klyro inbox url",
+    "description": "Print the inbox page's address",
+    "usage": "[options]",
+    "args": [],
+    "options": [],
+    "commands": []
+   }
+  ]
+ },
+ {
+  "name": "klyro passkey",
+  "description": "The owner's passkey for signing risky answers",
+  "usage": "[options] [command]",
+  "args": [],
+  "options": [],
+  "commands": [
+   {
+    "name": "klyro passkey status",
+    "description": "Say whether a passkey is registered",
+    "usage": "[options]",
+    "args": [],
+    "options": [],
+    "commands": []
+   },
+   {
+    "name": "klyro passkey remove",
+    "description": "Forget the registered passkey, to register another on the inbox page; signed answers it made stop verifying",
+    "usage": "[options]",
+    "args": [],
+    "options": [],
+    "commands": []
+   }
+  ]
+ },
+ {
+  "name": "klyro repo-trust",
+  "description": "Standing approvals for the clerk to trust a repository's new worker folders",
+  "usage": "[options] [command]",
+  "args": [],
+  "options": [],
+  "commands": [
+   {
+    "name": "klyro repo-trust ask",
+    "description": "Ask the owner, in the inbox, to let the clerk trust <owner/repo>'s new worker folders for 30 days",
+    "usage": "[options] <repo>",
+    "args": [
+     {
+      "name": "repo",
+      "description": "",
+      "required": true
+     }
+    ],
+    "options": [
+     {
+      "flags": "--track <track>",
+      "description": "the track whose manager hears the answer (owner/repo#n); default: the first registered track in the repo"
+     }
+    ],
+    "commands": []
+   },
+   {
+    "name": "klyro repo-trust revoke",
+    "description": "End <owner/repo>'s standing approval; the clerk then asks for each new worker folder again",
+    "usage": "[options] <repo>",
+    "args": [
+     {
+      "name": "repo",
+      "description": "",
+      "required": true
+     }
+    ],
+    "options": [],
+    "commands": []
+   },
+   {
+    "name": "klyro repo-trust list",
+    "description": "List each repository's standing approval, from its latest decision",
+    "usage": "[options]",
+    "args": [],
+    "options": [],
+    "commands": []
+   }
+  ]
+ }
+]
