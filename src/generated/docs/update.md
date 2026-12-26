@@ -28,3 +28,18 @@ If an update is interrupted in the middle of the swap (the Mac sleeps, or you pr
 2. Or delete `.klyro-previous/` and run `./zuke smoke` in the clone to build the checked-out commit.
 
 `klyro update` refuses to run while `.klyro-previous/` holds anything, and says the same.
+
+## Verify your install
+
+```bash
+klyro verify
+```
+
+`klyro verify` checks the clone Klyro runs from. It prints one line per check and exits with 1 if any check fails:
+
+- `dependencies`: every package in `node_modules/` holds the files of the tarball that `package-lock.json` names by its hash, and nothing else is there.
+- `signatures`: npm verifies the registry signatures of the installed packages.
+
+It contacts the npm registry, and downloads the tarballs npm's cache does not hold (about 250 with an empty cache). It changes nothing in the clone. `--json` prints the result as JSON.
+
+It does not check yet that the clone is a signed release, or that `dist/` matches what the release published. Those checks come later.
