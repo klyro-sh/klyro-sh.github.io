@@ -2142,6 +2142,10 @@
       "description": "the branch the PR goes into, such as origin/main; the remote's default branch when omitted"
      },
      {
+      "flags": "--change <change>",
+      "description": "a pull request on the triage's record, as owner/repo#n or its link, in place of a worktree and a ticket; for the triage session and the owner"
+     },
+     {
       "flags": "--json",
       "description": "print the scan as JSON"
      }
@@ -2169,6 +2173,10 @@
      {
       "flags": "--dir <path>",
       "description": "the ticket's worktree, made by Klyro; the current folder when omitted"
+     },
+     {
+      "flags": "--change <change>",
+      "description": "a pull request on the triage's record, as owner/repo#n or its link, in place of a worktree and a ticket; for the triage session and the owner; only for security and review"
      }
     ],
     "commands": []
