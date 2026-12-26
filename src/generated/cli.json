@@ -1153,20 +1153,20 @@
  },
  {
   "name": "klyro janitor",
-  "description": "Clean up what workers left: worktrees, finished klyro/* branches, session files, Docker resources",
+  "description": "Clean up what workers left: worktrees, finished klyro/* branches, session files, Docker resources; and close old findings",
   "usage": "[options] [command]",
   "args": [],
   "options": [],
   "commands": [
    {
     "name": "klyro janitor run",
-    "description": "Sweep now; uncommitted or unpushed work is kept and listed, never removed",
+    "description": "Sweep now; uncommitted or unpushed work is kept and listed, never removed, and an old finding is closed, never removed",
     "usage": "[options]",
     "args": [],
     "options": [
      {
       "flags": "--dry-run",
-      "description": "list what would be removed and the space it frees; change nothing"
+      "description": "list what would be removed, the space it frees and the findings it would close; change nothing"
      },
      {
       "flags": "--json",
@@ -1177,7 +1177,7 @@
    },
    {
     "name": "klyro janitor status",
-    "description": "Show what the last sweep found and removed",
+    "description": "Show what the last sweep found, removed and closed",
     "usage": "[options]",
     "args": [],
     "options": [
@@ -1755,7 +1755,7 @@
     "options": [
      {
       "flags": "--all",
-      "description": "dismissed and promoted findings too"
+      "description": "dismissed, promoted and expired findings too"
      },
      {
       "flags": "--json",
