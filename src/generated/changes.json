@@ -49,6 +49,13 @@
   "pull": 861
  },
  {
+  "file": "changes/klyro-853.md",
+  "type": "change",
+  "text": "Nothing changes for you: the clerk merges, asks and waits exactly as before. Inside Klyro, its merge rules that need only the pull request (the settle time, the sensitive files and dependencies, the quality gate) now stand on their own, so a later update can let it merge the triage's pull requests by the same rules.",
+  "date": "2026-12-26",
+  "pull": 860
+ },
+ {
   "file": "changes/klyro-852.md",
   "type": "change",
   "text": "The Inbox is ready for a new question: whether to merge a pull request of the daily triage, which is on no track. It will show \"Triage\" in place of a track, and your answer will always need your passkey or your Klyro app's key, whatever your signature settings say. Klyro does not ask this question yet; a later update turns it on.",
