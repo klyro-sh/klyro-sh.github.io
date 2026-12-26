@@ -1,5 +1,12 @@
 [
  {
+  "file": "changes/klyro-872.md",
+  "type": "feature",
+  "text": "Settings > Roles now says what each role and helper agent does, in plain words. Open one to read who starts it, what it may do, when another model makes sense and what to add to its prompt. `klyro role list` and `klyro role show` print the same, and both now include the blind pick (`klyro role show blind-pick`).",
+  "date": "2026-12-26",
+  "pull": 903
+ },
+ {
   "file": "changes/klyro-859.md",
   "type": "fix",
   "text": "The daily snapshot is written again on an install with much state, where it failed with \"tar: timed out after 30000 ms\". Snapshots are also smaller: they leave out Klyro's own copies of the scanned repositories and the code checkouts in managers' folders, which Klyro can fetch again. The managers' briefs, records and notes stay in. Writing one may now take up to 10 minutes, and two snapshots at the same time no longer break each other.",
