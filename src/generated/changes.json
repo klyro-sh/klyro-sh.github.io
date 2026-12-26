@@ -7,6 +7,13 @@
   "pull": 866
  },
  {
+  "file": "changes/klyro-164.md",
+  "type": "change",
+  "text": "Signed releases are being prepared. The repo now lists the key that may sign a Klyro release, Klyro has the code that checks a release tag against that list, and `docs/releasing.md` says how to cut one. Nothing uses the check yet: `klyro update` works as before and follows the branch your clone tracks. Moving only to signed releases comes in a later update.",
+  "date": "2026-12-26",
+  "pull": 861
+ },
+ {
   "file": "changes/klyro-852.md",
   "type": "change",
   "text": "The Inbox is ready for a new question: whether to merge a pull request of the daily triage, which is on no track. It will show \"Triage\" in place of a track, and your answer will always need your passkey or your Klyro app's key, whatever your signature settings say. Klyro does not ask this question yet; a later update turns it on.",
