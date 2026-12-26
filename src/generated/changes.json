@@ -1,5 +1,12 @@
 [
  {
+  "file": "changes/klyro-891.md",
+  "type": "change",
+  "text": "Groundwork for the proxy that will carry the network of sessions with secrets: Klyro can now make, renew and read one owner-only file per session with that session's port, token and allowed hosts. Nothing uses these files yet, so your sessions run as before. The daily snapshot leaves them out.",
+  "date": "2026-12-26",
+  "pull": 908
+ },
+ {
   "file": "changes/klyro-879.md",
   "type": "fix",
   "text": "The terminal on the Sessions page no longer has a thick black border. It has a fine edge, rounded corners and more space around the text, in the light and the dark theme, and the read-only screen over Tailscale looks the same. While your keys go to the session, the edge changes to the colour of the line \"Typing into …\".",
@@ -26,6 +33,13 @@
   "text": "A manager that writes a brief now sees the open findings on the files the brief names, so a small known problem can be fixed in the pull request that changes the file anyway. `klyro finding list <owner/repo> --brief <file>` prints them; the manager decides which ones fit, and nothing acts on a finding by itself.",
   "date": "2026-12-26",
   "pull": 899
+ },
+ {
+  "file": "changes/klyro-887.md",
+  "type": "feature",
+  "text": "Klyro now closes old findings on its own: one that a single session saw, and that nobody reported again for 30 days. For one recorded before this update, that counts from its first report. None is deleted: `klyro finding list --all` shows them, and a new report opens one again. System > Improve and the janitor's report count them. Change the time under Settings > Housekeeping (\"Close old findings after\") or with `klyro config set janitor.findingDays <days>`; 0 turns it off. With the default nothing closes before 12 January 2027, as findings were first recorded on 13 December 2026.",
+  "date": "2026-12-26",
+  "pull": 898
  },
  {
   "file": "changes/klyro-876.md",
