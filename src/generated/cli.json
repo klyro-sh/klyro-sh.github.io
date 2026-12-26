@@ -1760,6 +1760,10 @@
      {
       "flags": "--json",
       "description": "print the stored findings as JSON"
+     },
+     {
+      "flags": "--brief <file.md>",
+      "description": "only open findings on the files this draft brief names"
      }
     ],
     "commands": []
