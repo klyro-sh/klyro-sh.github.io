@@ -2575,5 +2575,18 @@
     "commands": []
    }
   ]
+ },
+ {
+  "name": "klyro verify",
+  "description": "Check this install: the dependencies match package-lock.json and their registry signatures verify; may download tarballs",
+  "usage": "[options]",
+  "args": [],
+  "options": [
+   {
+    "flags": "--json",
+    "description": "print as JSON"
+   }
+  ],
+  "commands": []
  }
 ]
