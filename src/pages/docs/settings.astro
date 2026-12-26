@@ -1,0 +1,52 @@
+---
+import Docs from "../../layouts/Docs.astro";
+import { inline } from "../../data/docs.ts";
+import data from "../../generated/settings.json";
+
+interface Setting {
+  key: string; title: string; what: string; when: string; default: string; risk: string; takesEffect: string;
+  units?: string; range?: { min?: number; max?: number }; options?: { value: string; text: string }[]; confirm?: { text: string };
+}
+const settings = data as Setting[];
+const groupOf = (key: string) => (key.includes(".") ? key.slice(0, key.indexOf(".")) : "general");
+const groups = [...new Set(settings.map((s) => groupOf(s.key)))].sort((a, b) => Number(b === "general") - Number(a === "general") || Number(b === "track") - Number(a === "track") || a.localeCompare(b));
+const name = (g: string) => (g === "general" ? "General" : g === "track" ? "Track switches" : g);
+const EFFECT: Record<string, string> = {
+  now: "At the next command or scheduled run",
+  "next-session": "For sessions started after the change",
+  restart: "Once klyro inbox serve restarts",
+  "remote-setup": "The next time remote access is set up",
+};
+const headings = groups.map((g) => ({ depth: 2, slug: g, text: name(g) }));
+---
+<Docs title="Settings" source="src/web/shared-settings-help.ts" headings={headings} description="Every Klyro setting: what it does, its default, its range and its risk.">
+  <p>Change a setting on the Settings page, or with <code>klyro config set</code>. Track switches use <code>klyro track set</code>. <code>klyro config explain</code> prints the same text as this page.</p>
+  {groups.map((g) => (
+    <Fragment>
+      <h2 id={g}>{name(g)}</h2>
+      {settings.filter((s) => groupOf(s.key) === g).map((s) => (
+        <section>
+          <h3 id={s.key}>{s.title}</h3>
+          <p><code>{s.key}</code></p>
+          <p set:html={inline(s.what)} />
+          <p set:html={inline(s.when)} />
+          {s.options && <ul>{s.options.map((o) => <li><code>{o.value}</code>: <Fragment set:html={inline(o.text)} /></li>)}</ul>}
+          <dl>
+            <div><dt>Default</dt><dd set:html={inline(s.default)} /></div>
+            {s.range && <div><dt>Range</dt><dd>{s.range.min ?? "no minimum"} to {s.range.max ?? "no maximum"}{s.units && ` ${s.units}`}</dd></div>}
+            <div><dt>Takes effect</dt><dd>{EFFECT[s.takesEffect] ?? s.takesEffect}</dd></div>
+            {s.risk === "high" && <div><dt>Risk</dt><dd>High: it weakens a safety check or opens a way in</dd></div>}
+          </dl>
+        </section>
+      ))}
+    </Fragment>
+  ))}
+</Docs>
+<style>
+  section { border-top: 1px solid var(--line); padding: 4px 0 10px; }
+  h3 { margin-top: 20px; }
+  dl { margin: 0; font-size: 15.5px; }
+  dl div { display: grid; grid-template-columns: 120px minmax(0, 1fr); gap: 12px; padding: 4px 0; }
+  dt { color: var(--muted); }
+  dd { margin: 0; }
+</style>

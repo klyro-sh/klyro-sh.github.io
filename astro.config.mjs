@@ -1,8 +1,10 @@
 // @ts-check
 import { defineConfig } from "astro/config";
+import site from "./src/integrations/site.ts";
 
-// Served from the custom domain klyro.sh (see public/CNAME), at the root, so
-// `base` stays at "/". `site` is the canonical URL of every page.
 export default defineConfig({
   site: "https://klyro.sh",
+  trailingSlash: "always",
+  integrations: [site()],
+  markdown: { shikiConfig: { theme: "github-dark" } },
 });

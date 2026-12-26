@@ -1,0 +1,23 @@
+---
+import Docs from "../../../layouts/Docs.astro";
+import { inline } from "../../../data/docs.ts";
+import cli from "../../../generated/cli.json";
+/** Commands that Klyro's sessions run themselves; the rest are the owner's. */
+const SESSIONS = ["klyro worker", "klyro hook", "klyro helper"];
+const lists = [
+  { title: "Your commands", commands: cli.filter((c) => !SESSIONS.includes(c.name)) },
+  { title: "Commands for Klyro’s sessions", commands: cli.filter((c) => SESSIONS.includes(c.name)) },
+];
+---
+<Docs title="Commands" source="src/cli.ts" description="Every klyro command, with its arguments and options.">
+  <p>Run <code>klyro help</code>, or any command with <code>--help</code>, to see the same text in a terminal.</p>
+  {lists.map((list) => (
+    <Fragment>
+      <h2>{list.title}</h2>
+      <table>
+        <thead><tr><th>Command</th><th>What it does</th></tr></thead>
+        <tbody>{list.commands.map((c) => <tr><td><a href={`/docs/cli/${c.name.slice(6)}/`}><code>{c.name}</code></a></td><td set:html={inline(c.description)} /></tr>)}</tbody>
+      </table>
+    </Fragment>
+  ))}
+</Docs>

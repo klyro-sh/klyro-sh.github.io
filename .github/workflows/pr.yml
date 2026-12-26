@@ -1,7 +1,7 @@
 name: PR
 
 # The gate for anything landing on `main`: `./zuke build` is the same command
-# `deploy.yml` runs (npm ci → astro check → astro build), so a broken page
+# `deploy.yml` runs (npm ci → sync from Klyro → astro check → astro build → link check), so a broken page
 # fails here instead of after it is already deployed.
 on:
   pull_request:

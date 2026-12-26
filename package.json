@@ -4,17 +4,15 @@
   "version": "0.1.0",
   "private": true,
   "description": "The website for Klyro.",
-  "scripts": {
-    "dev": "astro dev",
-    "start": "astro dev",
-    "build": "astro build",
-    "preview": "astro preview",
-    "check": "astro check"
-  },
   "dependencies": {
-    "astro": "^6.4.7",
+    "@zuke/astro": "npm:@zuke-build/astro@^1.1.0",
     "@zuke/core": "npm:@zuke-build/core@^1",
-    "@zuke/npm": "npm:@zuke-build/npm@^1"
+    "@zuke/node": "npm:@zuke-build/node@^1.3.0",
+    "@zuke/npm": "npm:@zuke-build/npm@^1",
+    "astro": "^7.5.3",
+    "github-slugger": "2.0.0",
+    "mermaid": "13.0.0",
+    "pagefind": "1.6.0"
   },
   "devDependencies": {
     "@astrojs/check": "^0.9.9",

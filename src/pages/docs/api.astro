@@ -1,0 +1,57 @@
+---
+import Docs from "../../layouts/Docs.astro";
+import { inline } from "../../data/docs.ts";
+import { BLOB } from "../../data/site.ts";
+import doc from "../../generated/openapi.json";
+
+type Json = Record<string, unknown>;
+interface Operation {
+  operationId: string; summary?: string; description?: string; "x-klyro-app-scope"?: string;
+  parameters?: { name: string; in: string; required?: boolean; description?: string; schema?: unknown }[];
+  requestBody?: { content?: Record<string, { schema?: unknown }> };
+  responses?: Record<string, { description?: string; content?: Record<string, { schema?: unknown }> }>;
+}
+const schemas = doc.components.schemas as Json;
+const METHODS = ["get", "post", "put", "patch", "delete"];
+const operations = Object.entries(doc.paths as unknown as Record<string, Record<string, Operation>>).flatMap(([path, item]) =>
+  METHODS.filter((m) => item[m]).map((method) => ({ path, method, ...item[method]! })),
+);
+const groupOf = (path: string) => path.split("/")[1]!;
+const groups = [...new Set(operations.map((o) => groupOf(o.path)))];
+/** A schema with its first reference opened, as text. */
+const shape = (schema: unknown): string => {
+  const ref = (schema as { $ref?: string } | undefined)?.$ref;
+  return JSON.stringify(ref ? schemas[ref.slice(ref.lastIndexOf("/") + 1)] : schema, null, 2);
+};
+const bodies = (o: Operation) => [
+  ...Object.values(o.requestBody?.content ?? {}).map((c) => ({ title: "Request body", schema: c.schema })),
+  ...Object.entries(o.responses ?? {}).filter(([status]) => status.startsWith("2")).flatMap(([status, r]) => Object.values(r.content ?? {}).map((c) => ({ title: `Response ${status}`, schema: c.schema }))),
+].filter((b) => b.schema);
+const headings = groups.map((g) => ({ depth: 2, slug: g, text: g }));
+---
+<Docs title="HTTP API" source="api/openapi.json" headings={headings} description="Every route of Klyro’s local HTTP API, with its request and response.">
+  <p set:html={inline(doc.info.description)} />
+  <p>Routes start with <code>{doc.servers[0]!.url}</code>. To generate a client, use the <a href={`${BLOB}api/openapi.json`}>OpenAPI document</a>.</p>
+  {groups.map((g) => (
+    <Fragment>
+      <h2 id={g}>{g}</h2>
+      {operations.filter((o) => groupOf(o.path) === g).map((o) => (
+        <section>
+          <h3 id={o.operationId}><span>{o.method.toUpperCase()}</span> {o.path}</h3>
+          {o.summary && <p set:html={inline(o.summary)} />}
+          {o.description && <p set:html={inline(o.description)} />}
+          {o["x-klyro-app-scope"] && <p>Mobile app scope: <code>{o["x-klyro-app-scope"]}</code></p>}
+          {o.parameters && o.parameters.length > 0 && <ul>{o.parameters.map((p) => <li><code>{p.name}</code> ({p.in}{p.required ? ", required" : ""}){p.description && <Fragment>: <Fragment set:html={inline(p.description)} /></Fragment>}</li>)}</ul>}
+          {bodies(o).map((b) => <details data-pagefind-ignore><summary>{b.title}</summary><pre><code>{shape(b.schema)}</code></pre></details>)}
+        </section>
+      ))}
+    </Fragment>
+  ))}
+</Docs>
+<style>
+  section { border-top: 1px solid var(--line); padding: 0 0 14px; }
+  h3 { font-size: 18px; margin-top: 18px; overflow-wrap: anywhere; font-stretch: 100%; }
+  h3 span { display: inline-block; min-width: 52px; color: var(--muted); }
+  summary { cursor: pointer; padding: 8px 0; font-weight: 600; }
+  details :global(pre) { max-height: 420px; }
+</style>

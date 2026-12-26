@@ -1,0 +1,27 @@
+---
+import Docs from "../../layouts/Docs.astro";
+import { inline } from "../../data/docs.ts";
+import { REPO } from "../../data/site.ts";
+import changes from "../../generated/changes.json";
+
+const days = [...new Set(changes.map((c) => c.date))];
+const day = (iso: string) => (iso === "" ? "Earlier" : new Date(`${iso}T00:00:00Z`).toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" }));
+const TYPE: Record<string, string> = { feature: "New", fix: "Fixed", change: "Changed" };
+---
+<Docs title="Changelog" source="changes" description="What changed in Klyro, newest first.">
+  <p>Every change to Klyro, by the day it reached <code>main</code>. Run <code>klyro update</code> to get them.</p>
+  {days.map((d) => (
+    <Fragment>
+      <h2 id={d || "earlier"}>{day(d)}</h2>
+      <ul>
+        {changes.filter((c) => c.date === d).map((c) => (
+          <li><strong>{TYPE[c.type] ?? c.type}.</strong> <Fragment set:html={inline(c.text)} />{"pull" in c && <Fragment> <a href={`${REPO}/pull/${c.pull}`}>Pull request {c.pull}</a></Fragment>}</li>
+        ))}
+      </ul>
+    </Fragment>
+  ))}
+</Docs>
+<style>
+  ul { list-style: none; padding: 0; }
+  li { padding: 10px 0; border-top: 1px solid var(--line); margin: 0; }
+</style>

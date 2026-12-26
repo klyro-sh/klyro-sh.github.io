@@ -1,0 +1,56 @@
+<form role="search" class="search">
+  <label for="search">Search the docs</label>
+  <input id="search" type="search" autocomplete="off" />
+  <p id="search-status" role="status"></p>
+  <ol id="search-results"></ol>
+</form>
+<script>
+  interface Hit { url: string; excerpt: string; meta: Record<string, string> }
+  interface Pagefind { debouncedSearch(text: string): Promise<{ results: { data(): Promise<Hit> }[] } | null> }
+  const input = document.querySelector<HTMLInputElement>("#search")!;
+  const status = document.querySelector("#search-status")!;
+  const list = document.querySelector("#search-results")!;
+  // Written by the build, so it is loaded by address and only when someone searches.
+  const bundle = "/pagefind/pagefind.js";
+  let index: Promise<Pagefind> | undefined;
+  input.closest("form")!.addEventListener("submit", (e) => e.preventDefault());
+  input.addEventListener("input", async () => {
+    const text = input.value.trim();
+    if (text === "") { status.textContent = ""; list.replaceChildren(); return; }
+    try {
+      index ??= import(/* @vite-ignore */ bundle);
+      const found = await (await index).debouncedSearch(text);
+      if (found === null || text !== input.value.trim()) return;
+      const hits = await Promise.all(found.results.slice(0, 8).map((r) => r.data()));
+      if (text !== input.value.trim()) return;
+      status.textContent = found.results.length === 0 ? "Nothing found." : `${found.results.length} ${found.results.length === 1 ? "page" : "pages"} found`;
+      list.replaceChildren(...hits.map((hit) => {
+        const item = document.createElement("li");
+        const link = document.createElement("a");
+        link.href = hit.url;
+        const title = document.createElement("strong");
+        title.textContent = hit.meta.title ?? hit.url;
+        const excerpt = document.createElement("span");
+        excerpt.innerHTML = hit.excerpt; // Pagefind escapes the text and adds only <mark>
+        link.append(title, excerpt);
+        item.append(link);
+        return item;
+      }));
+    } catch {
+      index = undefined;
+      list.replaceChildren();
+      status.textContent = "Search is not available right now.";
+    }
+  });
+</script>
+<style is:global>
+  .search label { display: block; font-size: 15px; font-weight: 650; margin-bottom: 6px; }
+  .search input { width: 100%; height: 44px; padding: 0 12px; font: 16px Archivo, sans-serif; color: var(--ink); background: var(--bg); border: 1px solid #85857f; border-radius: 8px; }
+  #search-status { margin: 8px 0 0; font-size: 15px; color: var(--muted); }
+  #search-status:empty { display: none; }
+  #search-results { list-style: none; margin: 8px 0 0; padding: 0; }
+  #search-results a { display: block; padding: 10px 0; text-decoration: none; border-bottom: 1px solid var(--line); overflow-wrap: anywhere; }
+  #search-results a:hover strong { text-decoration: underline; }
+  #search-results span { display: block; font-size: 14px; line-height: 1.4; color: var(--muted); }
+  #search-results mark { background: var(--mark); color: inherit; }
+</style>

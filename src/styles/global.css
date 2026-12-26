@@ -1,0 +1,87 @@
+/* Colours follow Klyro's web app (web/src/tokens.css in klyro-sh/klyro). */
+@font-face {
+  font-family: Archivo;
+  src: url("/fonts/archivo-latin.woff2") format("woff2");
+  font-weight: 100 900;
+  font-stretch: 62% 125%;
+  font-display: swap;
+}
+:root {
+  color-scheme: light;
+  --bg: #ffffff;
+  --panel: #f7f7f4;
+  --ink: #151515;
+  --muted: #565652;
+  --line: #e3e3df;
+  --brand: #ffd02e;
+  --on-brand: #151515;
+  --button: #151515;
+  --on-button: #ffffff;
+  --hero: #ffd02e;
+  --crew: #e9b800;
+  --cell: #ffffff;
+  --cell-ink: #151515;
+  --cell-alt: #151515;
+  --cell-alt-ink: #ffffff;
+  --night: #151515;
+  --soft: #fff1bd;
+  --mark: #fff1bd;
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #15181b;
+  --panel: #1d2125;
+  --ink: #eceff1;
+  --muted: #a9b1b9;
+  --line: #343a40;
+  --button: #ffd02e;
+  --on-button: #151515;
+  --hero: #15181b;
+  --crew: #1d2125;
+  --cell: #ffd02e;
+  --cell-alt: #0d0f11;
+  --cell-alt-ink: #eceff1;
+  --night: #0d0f11;
+  --soft: #28241a;
+  --mark: #39331a;
+}
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  min-width: 0;
+}
+html {
+  scroll-padding-top: 24px;
+  -webkit-text-size-adjust: 100%;
+}
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font: 17px/1.55 Archivo, system-ui, sans-serif;
+  overflow-x: clip;
+}
+h1, h2, h3 { font-stretch: 108%; line-height: 1.1; letter-spacing: -0.01em; text-wrap: balance; }
+a { color: inherit; text-underline-offset: 3px; }
+:focus-visible { outline: 3px solid currentColor; outline-offset: 3px; border-radius: 4px; }
+img { max-width: 100%; height: auto; }
+code, pre { font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; font-size: 0.88em; }
+.wrap { width: min(1240px, 100% - max(10vw, 40px)); margin-inline: auto; }
+.button {
+  display: inline-flex;
+  align-items: center;
+  min-height: 48px;
+  padding: 0 22px;
+  border: 2px solid var(--button);
+  border-radius: 8px;
+  background: var(--button);
+  color: var(--on-button);
+  font-weight: 650;
+  text-decoration: none;
+}
+.button:hover { text-decoration: underline; }
+.button.plain { background: transparent; color: inherit; border-color: currentColor; }
+.on-brand { --button: #151515; --on-button: #ffffff; background: var(--brand); color: var(--on-brand); }
+.skip { position: absolute; left: -999px; }
+.skip:focus { left: 16px; top: 16px; z-index: 10; background: var(--bg); color: var(--ink); padding: 12px 16px; }

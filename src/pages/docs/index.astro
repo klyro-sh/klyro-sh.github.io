@@ -1,0 +1,14 @@
+---
+import Docs from "../../layouts/Docs.astro";
+import { sidebar } from "../../data/docs.ts";
+const groups = await sidebar();
+---
+<Docs title="Documentation" description="Install Klyro, run your first track, and look up every command, setting and API route.">
+  <p>New to Klyro? <a href="/docs/installation/">Install it</a>, then follow the <a href="/docs/quick-start/">quick start</a> to run your first track. These pages are built from Klyro’s own repository, so they describe its <code>main</code> branch.</p>
+  {groups.map((g) => (
+    <Fragment>
+      <h2>{g.group}</h2>
+      <ul>{g.links.map((l) => <li><a href={l.href}>{l.title}</a></li>)}</ul>
+    </Fragment>
+  ))}
+</Docs>
