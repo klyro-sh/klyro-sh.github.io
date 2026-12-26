@@ -28,6 +28,13 @@
   "pull": 899
  },
  {
+  "file": "changes/klyro-876.md",
+  "type": "change",
+  "text": "On the Board of a wide window each track is now a block of its own, with an edge and clear space to the next, so you see at once which track a ticket or a button belongs to. The track's name is the largest text in its block, a line divides the track's part from its stages, and every track shows the names of its stages, not only the first. The phone's Board is unchanged.",
+  "date": "2026-12-26",
+  "pull": 896
+ },
+ {
   "file": "changes/klyro-858.md",
   "type": "feature",
   "text": "A background job that keeps failing now gets fixed without you having to notice. When a step of the daily job, the runner, the clerk or auto update fails 3 times in a row over at least 2 hours (6 for a network error or a rate limit), Klyro files it in the friction log for the triage. System > Health and `klyro doctor` name each such step in the new Job steps check. When no triage will settle it, for example because the triage itself fails or is off, or 3 days did not help, it shows in your Inbox.",
