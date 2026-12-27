@@ -1,5 +1,12 @@
 [
  {
+  "file": "changes/klyro-965.md",
+  "type": "fix",
+  "text": "`klyro prove` no longer says \"Not proved\" for a pull request that changes only tests when one of them is a suite the test command does not run. It skips the proof, as for any pull request that changes only tests.",
+  "date": "2026-12-27",
+  "pull": 966
+ },
+ {
   "file": "changes/klyro-953.md",
   "type": "change",
   "text": "When a session needs you to run a command, it now asks in the Inbox, with the command and the reason, instead of only saying so in its own session. Sessions that already run follow this once they load their playbook again.",
