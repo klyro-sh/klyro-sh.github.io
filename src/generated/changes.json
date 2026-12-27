@@ -28,6 +28,13 @@
   "pull": 958
  },
  {
+  "file": "changes/klyro-841.md",
+  "type": "feature",
+  "text": "The clerk now follows the pull requests the daily triage opens in Klyro's repository. Once one is approved, green and past the security and code review gates, you get a question in the inbox, and the clerk merges it only on your passkey-signed \"Merge it\". \"Hold it\" keeps it open until a new push. A new push, a conflict or a change request takes the question back. For a triage pull request opened before this update, run `klyro triage follow <link>` once.",
+  "date": "2026-12-27",
+  "pull": 957
+ },
+ {
   "file": "changes/klyro-335.md",
   "type": "change",
   "text": "Nothing to notice: this is about Klyro's own tests. Every store of secrets now has to pass one shared set of tests, so that a store added later keeps the same promises as the one Klyro has today.",
