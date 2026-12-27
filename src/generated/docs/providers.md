@@ -6,15 +6,15 @@ source: "README.md"
 ---
 Klyro reaches the outside world through three kinds of provider, each behind its own interface. The pipeline, the decision inbox and the safety rules are Klyro's own; a provider plugs in underneath them.
 
-The interfaces are in place, and the list of implementations is still short. GitHub Issues is the default tracker, and Linear an optional one. GitHub is the only code host today. Claude Code runs every session; Codex CLI can answer the decision inbox's blind pick and run a read-only helper agent, such as the code reviewer, and a local model can answer one-shot prompts.
+The interfaces are in place, and the list of implementations is still short. GitHub Issues is the default tracker, and Linear an optional one. GitHub is the only code host today. Claude Code runs the sessions by default; Codex CLI can answer the decision inbox's blind pick, run a read-only helper agent, such as the code reviewer, and, as a preview no real Codex has run, run workers. A local model can answer one-shot prompts.
 
 | Provider | What it does | Ships today | Add one |
 | --- | --- | --- | --- |
-| AI runtime | Runs the sessions, their helper agents and one-shot model calls. | [Claude Code](/docs/runtimes/claude-code/), [Codex CLI](/docs/runtimes/codex/) for the blind pick and read-only helpers, and [Local Pi](/docs/runtimes/local-pi/) for one-shot prompts | [docs/runtimes.md](/docs/add-a-runtime/) |
+| AI runtime | Runs the sessions, their helper agents and one-shot model calls. | [Claude Code](/docs/runtimes/claude-code/), [Codex CLI](/docs/runtimes/codex/) for the blind pick, read-only helpers and, as a preview, workers, and [Local Pi](/docs/runtimes/local-pi/) for one-shot prompts | [docs/runtimes.md](/docs/add-a-runtime/) |
 | Tracker | Holds the tracks and their tickets. | GitHub Issues (default), [Linear](/docs/providers/#linear-tracker-adapter) (optional) | [docs/providers.md](/docs/add-a-provider/) |
 | Code host | Holds the branches, changes, checks and reviews. | GitHub | [docs/providers.md](/docs/add-a-provider/) |
 
-GitHub tracks always work, and `providers.tracker` set to `linear` turns on Linear tracks beside them. The code host is chosen per repo with `providers.codeHost` and `providers.repoCodeHosts`. A role can run on its own runtime: set `sessions.<role>.runtime`. Today every role needs Claude Code. A read-only helper can run on Codex CLI (`sessions.agentRuntimes.<name>`); what it reads goes to your Codex provider. Gemini CLI, and sessions on Codex or on local models, are planned in [klyro-sh/klyro#272](https://github.com/klyro-sh/klyro/issues/272) and not supported yet.
+GitHub tracks always work, and `providers.tracker` set to `linear` turns on Linear tracks beside them. The code host is chosen per repo with `providers.codeHost` and `providers.repoCodeHosts`. A role can run on its own runtime: set `sessions.<role>.runtime`. The manager and the triage need Claude Code. A worker can also run on Codex CLI (`sessions.worker.runtime`, with `sessions.worker.allowPreviewRuntime` on), as a preview written from Codex's source that no real Codex has run, and so can a read-only helper (`sessions.agentRuntimes.<name>`), which is no preview. What either reads goes to your Codex provider. Gemini CLI, and sessions on local models, are planned in [klyro-sh/klyro#272](https://github.com/klyro-sh/klyro/issues/272) and not supported yet.
 
 [SPEC.md "Providers"](https://github.com/klyro-sh/klyro/blob/main/SPEC.md#providers) describes what each provider does and where it is chosen.
 

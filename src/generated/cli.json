@@ -398,7 +398,7 @@
  },
  {
   "name": "klyro session",
-  "description": "Start, list, message and stop Claude Code sessions under tmux",
+  "description": "Start, list, message and stop Klyro's sessions under tmux",
   "usage": "[options] [command]",
   "args": [],
   "options": [],
