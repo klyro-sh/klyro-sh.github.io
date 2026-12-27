@@ -2416,6 +2416,51 @@
       "commands": []
      }
     ]
+   },
+   {
+    "name": "klyro linear teams",
+    "description": "List the Linear teams the key can read: prefix, name and id",
+    "usage": "[options]",
+    "args": [],
+    "options": [],
+    "commands": []
+   },
+   {
+    "name": "klyro linear connect",
+    "description": "Test a Linear team and save it with the repo its tickets are worked on in; asks first when that stops something",
+    "usage": "[options] <team> <owner/repo>",
+    "args": [
+     {
+      "name": "team",
+      "description": "the team's prefix or id, as `klyro linear teams` lists them",
+      "required": true
+     },
+     {
+      "name": "owner/repo",
+      "description": "the GitHub repo",
+      "required": true
+     }
+    ],
+    "options": [
+     {
+      "flags": "--yes",
+      "description": "save it without asking"
+     }
+    ],
+    "commands": []
+   },
+   {
+    "name": "klyro linear disconnect",
+    "description": "Turn the tracker back to github; the team mapping and the key stay",
+    "usage": "[options]",
+    "args": [],
+    "options": [
+     {
+      "flags": "--yes",
+      "description": "disconnect without asking"
+     }
+    ],
+    "commands": []
    }
   ]
  },

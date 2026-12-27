@@ -1,5 +1,12 @@
 [
  {
+  "file": "changes/klyro-869.md",
+  "type": "feature",
+  "text": "You can now connect Linear without looking up a team's UUID. `klyro linear teams` lists the teams your key can read. `klyro linear connect APP owner/app` tests the team and your access to the repo, then saves the mapping and turns Linear on in one step; if anything is wrong it says what to do and changes nothing. `klyro linear disconnect` turns the tracker back to GitHub and keeps the mapping and the key. Both ask first when registered tracks would stop.",
+  "date": "2026-12-27",
+  "pull": 945
+ },
+ {
   "file": "changes/klyro-875.md",
   "type": "change",
   "text": "The portal now uses the whole width of the window. On a wide window the Board's columns, the terminal, tables and the lists beside an open item get the new room. Settings rows, forms and an open question in the Inbox keep a readable width at the left. The sign-in page, the phone and windows up to 1280px wide look as before.",
@@ -89,6 +96,13 @@
   "text": "More groundwork for the proxy that will carry the network of sessions with secrets: Klyro can now wait until a session's proxy answers, name its port in Claude Code's sandbox settings, and give that session's sandboxed commands the token they need. No session uses the proxy yet, so your sessions reach the network as before.",
   "date": "2026-12-27",
   "pull": 926
+ },
+ {
+  "file": "changes/rerun-names-skipped-runs.md",
+  "type": "fix",
+  "text": "When a pull request's AI review fails to run, `klyro change rerun` no longer says that no run failed. It names the failed run, says why it does not re-run it, and tells the worker what to do instead. What it re-runs stays the same.",
+  "date": "2026-12-27",
+  "pull": 924
  },
  {
   "file": "changes/zuke-action-dns-fix.md",
