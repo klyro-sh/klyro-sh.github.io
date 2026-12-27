@@ -42,6 +42,13 @@
   "pull": 927
  },
  {
+  "file": "changes/klyro-920.md",
+  "type": "change",
+  "text": "More groundwork for the proxy that will carry the network of sessions with secrets: Klyro can now wait until a session's proxy answers, name its port in Claude Code's sandbox settings, and give that session's sandboxed commands the token they need. No session uses the proxy yet, so your sessions reach the network as before.",
+  "date": "2026-12-27",
+  "pull": 926
+ },
+ {
   "file": "changes/klyro-885.md",
   "type": "change",
   "text": "System > Health shows the automatic fixes as a clear history. A summary says how many there were and how they ended, and each stall is one row: whether it is solved, which ticket it was, and what happened in plain words. What is not solved comes first, with a link to the ticket on the Board. Session names and technical details show when you open a row.",
