@@ -7,6 +7,13 @@
   "pull": 942
  },
  {
+  "file": "changes/klyro-838.md",
+  "type": "feature",
+  "text": "A new setting, `sessions.network.egressProxy`, sends the network of your workers' sandboxed commands through Klyro's own proxy. It is off, and while it is off nothing changes. The proxy allows the same hosts as before and adds no secret yet; later updates need it for that. To use it, turn it on while no worker runs, then run `klyro install`, which schedules the proxy as a job of its own.",
+  "date": "2026-12-27",
+  "pull": 941
+ },
+ {
   "file": "changes/klyro-874.md",
   "type": "feature",
   "text": "You can set, replace and remove your Linear API key under Settings > General > Providers, with no file and no terminal. The row says whether a usable key is set, and never shows the key again. Your passkey signs each change, so register one first. Remove asks first while Linear is your tracker. It works only on Klyro's Mac, never over Tailscale. `klyro linear key` still works too.",
