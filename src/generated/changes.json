@@ -1,5 +1,12 @@
 [
  {
+  "file": "changes/klyro-949.md",
+  "type": "fix",
+  "text": "Klyro's own CI fails less often at random: six tests in which two changes wait for one lock no longer run out of time on a busy machine. Nothing changes in what you see.",
+  "date": "2026-12-27",
+  "pull": 960
+ },
+ {
   "file": "changes/klyro-948.md",
   "type": "fix",
   "text": "When a Klyro process was killed while it held a lock, two commands started at nearly the same moment could both take that lock over and change the same file at once, so one change could be lost. Now only one of them takes it over and the other waits.",
