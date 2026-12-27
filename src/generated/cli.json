@@ -2299,6 +2299,53 @@
   "commands": []
  },
  {
+  "name": "klyro linear",
+  "description": "Set up the Linear tracker on this machine",
+  "usage": "[options] [command]",
+  "args": [],
+  "options": [],
+  "commands": [
+   {
+    "name": "klyro linear key",
+    "description": "Set, replace and remove the Linear API key; its value is never shown",
+    "usage": "[options] [command]",
+    "args": [],
+    "options": [],
+    "commands": [
+     {
+      "name": "klyro linear key status",
+      "description": "Say whether a usable Linear API key is set",
+      "usage": "[options]",
+      "args": [],
+      "options": [],
+      "commands": []
+     },
+     {
+      "name": "klyro linear key set",
+      "description": "Set or replace the Linear API key: asks for it without showing it, or reads it from standard input",
+      "usage": "[options]",
+      "args": [],
+      "options": [],
+      "commands": []
+     },
+     {
+      "name": "klyro linear key remove",
+      "description": "Remove the Linear API key; asks first while Linear is the tracker",
+      "usage": "[options]",
+      "args": [],
+      "options": [
+       {
+        "flags": "--yes",
+        "description": "remove it without asking"
+       }
+      ],
+      "commands": []
+     }
+    ]
+   }
+  ]
+ },
+ {
   "name": "klyro decision",
   "description": "Ask the owner in the decision inbox, and read the answers",
   "usage": "[options] [command]",

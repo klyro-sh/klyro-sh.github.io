@@ -35,6 +35,13 @@
   "pull": 930
  },
  {
+  "file": "changes/klyro-864.md",
+  "type": "change",
+  "text": "A signed release now publishes itself. When you push a signed `vX.Y.Z` tag, a workflow checks it, builds it and creates a GitHub release with the checksums of the built files, the list of packages (SBOM), the list of cryptography (CBOM) and signed proof of where they were built (provenance). A tag that fails the check publishes nothing. Before the first tag, set the tag rule that `docs/releasing.md` describes. `klyro update` works as before.",
+  "date": "2026-12-27",
+  "pull": 928
+ },
+ {
   "file": "changes/klyro-905.md",
   "type": "change",
   "text": "Every part of Klyro that says or uses which version an update moves to (`klyro update`, auto update, System > Updates, the daily job and `klyro doctor`) now takes it from one place. Updates work as before.",
@@ -96,6 +103,13 @@
   "text": "The daily triage now runs Klyro's security and code review on the pull requests it opens in Klyro's repository, as a worker does on a ticket's, and marks one ready only once both passed. `klyro check scan` and `klyro check report` take such a pull request with `--change <change>`; you can run them yourself for one the triage recorded. Klyro does not merge these pull requests because of the results.",
   "date": "2026-12-27",
   "pull": 907
+ },
+ {
+  "file": "changes/klyro-868.md",
+  "type": "feature",
+  "text": "`klyro linear key set` stores your Linear API key, so you no longer write `linear.key` by hand. It asks without showing what you type, or reads standard input. `klyro linear key status` says whether a usable key is set, and `klyro linear key remove` removes it, asking first while Linear is your tracker. The value is never shown again. Only you can run these, never a Klyro session. The file stays where it was, so a key you already have keeps working.",
+  "date": "2026-12-27",
+  "pull": 900
  },
  {
   "file": "changes/klyro-839.md",
