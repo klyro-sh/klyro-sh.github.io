@@ -1,5 +1,12 @@
 [
  {
+  "file": "changes/klyro-948.md",
+  "type": "fix",
+  "text": "When a Klyro process was killed while it held a lock, two commands started at nearly the same moment could both take that lock over and change the same file at once, so one change could be lost. Now only one of them takes it over and the other waits.",
+  "date": "2026-12-27",
+  "pull": 959
+ },
+ {
   "file": "changes/klyro-335.md",
   "type": "change",
   "text": "Nothing to notice: this is about Klyro's own tests. Every store of secrets now has to pass one shared set of tests, so that a store added later keeps the same promises as the one Klyro has today.",
