@@ -1,10 +1,24 @@
 [
  {
+  "file": "changes/klyro-878.md",
+  "type": "change",
+  "text": "In the Sessions list each track is now a block of its own, as on the Board, with its name as a heading that stays in sight while its sessions scroll by. The open session's row has a bar at its left edge, so you can tell it from the row under the pointer; the open rows in the Inbox and on Shipped have the bar too.",
+  "date": "2026-12-27",
+  "pull": 933
+ },
+ {
   "file": "changes/klyro-929.md",
   "type": "fix",
   "text": "Klyro's own full check passes on main again: a test of the Settings page found its dropdowns in a way the design rules no longer allow. Nothing changes in what you see.",
   "date": "2026-12-27",
   "pull": 931
+ },
+ {
+  "file": "changes/klyro-880.md",
+  "type": "change",
+  "text": "The buttons over an open session say what they do: \"Track on GitHub\" or \"Ticket on GitHub\" (or \"on Linear\") and \"Pull request\" look like buttons and show that they open a new tab, \"Find\" is now \"Search terminal\", and \"Stop session\" stands apart from the rest. Each item of More has a line that explains it: \"Peek\" is now \"Show the last lines\", which the localhost page offers only once the session ended, and \"Copy attach command\" is \"Copy terminal command\". The Inbox's own \"Peek\" button keeps its name.",
+  "date": "2026-12-27",
+  "pull": 930
  },
  {
   "file": "changes/klyro-916.md",
