@@ -1,5 +1,12 @@
 [
  {
+  "file": "changes/klyro-890.md",
+  "type": "change",
+  "text": "Settings > History now says in words what changed, from the old value to the new one, such as \"Most workers at once: 3 to 8\", under the day it changed. A change that loosened a safety check is marked, each setting's name leads to its row, and More has the command, both values and the exact time. Changes from before Klyro kept the old value show only what was set. System > Activity still says who made a change and on which device, and the two pages link to each other.",
+  "date": "2026-12-27",
+  "pull": 935
+ },
+ {
   "file": "changes/klyro-878.md",
   "type": "change",
   "text": "In the Sessions list each track is now a block of its own, as on the Board, with its name as a heading that stays in sight while its sessions scroll by. The open session's row has a bar at its left edge, so you can tell it from the row under the pointer; the open rows in the Inbox and on Shipped have the bar too.",
