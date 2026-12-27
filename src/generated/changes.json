@@ -91,6 +91,20 @@
   "pull": 926
  },
  {
+  "file": "changes/rerun-names-skipped-runs.md",
+  "type": "fix",
+  "text": "When a pull request's AI review fails to run, `klyro change rerun` no longer says that no run failed. It names the failed run, says why it does not re-run it, and tells the worker what to do instead. What it re-runs stays the same.",
+  "date": "2026-12-27",
+  "pull": 924
+ },
+ {
+  "file": "changes/zuke-action-dns-fix.md",
+  "type": "fix",
+  "text": "The AI review of a pull request no longer fails at its checkout because the runner \"could not connect to github.com\". The workflows now use version 1.0.13 of the Zuke action, whose network block no longer drops allowed hosts on GitHub runners with a changed DNS setup.",
+  "date": "2026-12-27",
+  "pull": 923
+ },
+ {
   "file": "changes/klyro-885.md",
   "type": "change",
   "text": "System > Health shows the automatic fixes as a clear history. A summary says how many there were and how they ended, and each stall is one row: whether it is solved, which ticket it was, and what happened in plain words. What is not solved comes first, with a link to the ticket on the Board. Session names and technical details show when you open a row.",
