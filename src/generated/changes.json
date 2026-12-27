@@ -91,6 +91,13 @@
   "pull": 913
  },
  {
+  "file": "changes/klyro-877.md",
+  "type": "change",
+  "text": "The Board now says in plain words what its two job buttons do. \"Run runner\" is now \"Start ready tickets\" and \"Run clerk\" is \"Check and merge pull requests\", and a sentence beside them says that Klyro does both by itself, how often, and that the buttons only do it now. Add a track stands apart from them. The dialogs and System > Activity use the same words; what the buttons do and the `klyro` commands are unchanged.",
+  "date": "2026-12-27",
+  "pull": 912
+ },
+ {
   "file": "changes/klyro-881.md",
   "type": "change",
   "text": "On a window wider than 720px, the Sessions page no longer has the field \"Write to this session\" under the terminal, and the terminal takes its height. Click the terminal and type there; Cmd/Ctrl+Escape stops, as the line under it now says. \"Send a message\" in More still sends several lines. On a phone the field and the keys stay, and a text in the field is kept when the window gets wider and narrower again.",
