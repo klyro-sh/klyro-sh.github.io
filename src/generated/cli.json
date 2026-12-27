@@ -2796,6 +2796,103 @@
   ]
  },
  {
+  "name": "klyro env",
+  "description": "The environments: which secrets a track's or a repo's workers may use; no worker can use one yet",
+  "usage": "[options] [command]",
+  "args": [],
+  "options": [],
+  "commands": [
+   {
+    "name": "klyro env list",
+    "description": "List the environments, and what each is bound to",
+    "usage": "[options]",
+    "args": [],
+    "options": [],
+    "commands": []
+   },
+   {
+    "name": "klyro env show",
+    "description": "Show an environment's secrets with their hosts, never a value, and what it is bound to",
+    "usage": "[options] <name>",
+    "args": [
+     {
+      "name": "name",
+      "description": "",
+      "required": true
+     }
+    ],
+    "options": [],
+    "commands": []
+   },
+   {
+    "name": "klyro env create",
+    "description": "Make an empty environment",
+    "usage": "[options] <name>",
+    "args": [
+     {
+      "name": "name",
+      "description": "",
+      "required": true
+     }
+    ],
+    "options": [],
+    "commands": []
+   },
+   {
+    "name": "klyro env rm",
+    "description": "Remove an environment that nothing is bound to, or one secret from it; the secret's value stays stored",
+    "usage": "[options] <name> [secret]",
+    "args": [
+     {
+      "name": "name",
+      "description": "",
+      "required": true
+     },
+     {
+      "name": "secret",
+      "description": "",
+      "required": false
+     }
+    ],
+    "options": [],
+    "commands": []
+   },
+   {
+    "name": "klyro env bind",
+    "description": "Bind a track to no environment on purpose",
+    "usage": "[options] [track]",
+    "args": [
+     {
+      "name": "track",
+      "description": "",
+      "required": false
+     }
+    ],
+    "options": [
+     {
+      "flags": "--none",
+      "description": "give the track's workers no environment, not even their repo's"
+     }
+    ],
+    "commands": []
+   },
+   {
+    "name": "klyro env unbind",
+    "description": "Remove the binding of a track or a repo",
+    "usage": "[options] <track or repo>",
+    "args": [
+     {
+      "name": "track or repo",
+      "description": "",
+      "required": true
+     }
+    ],
+    "options": [],
+    "commands": []
+   }
+  ]
+ },
+ {
   "name": "klyro verify",
   "description": "Check this install: the dependencies match package-lock.json and their registry signatures verify; may download tarballs",
   "usage": "[options]",

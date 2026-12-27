@@ -28,6 +28,13 @@
   "pull": 963
  },
  {
+  "file": "changes/klyro-324.md",
+  "type": "feature",
+  "text": "Klyro now has environments: named sets of secrets, each with the hosts it may go to, for a track or a repo. `klyro env` lists, shows, creates and removes them, and `klyro env bind <track> --none` gives a track none on purpose. An entry or a binding counts only with your passkey's signature over exactly it. You cannot add a secret to one or bind one yet: a page for that comes later, and no worker gets a secret before then.",
+  "date": "2026-12-27",
+  "pull": 962
+ },
+ {
   "file": "changes/klyro-949.md",
   "type": "fix",
   "text": "Klyro's own CI fails less often at random: six tests in which two changes wait for one lock no longer run out of time on a busy machine. Nothing changes in what you see.",
@@ -257,6 +264,13 @@
   "text": "`klyro runtime list` shows every AI runtime in your config, also one nothing uses: whether its program is found, its version, whether it is signed in and whether Klyro can use it. `klyro runtime sign-in <id>` signs you in to one from your terminal and checks it again; add `--sessions` for the sign-in of Klyro's own Codex sessions. Only you can run the sign-in: every Klyro session is refused it.",
   "date": "2026-12-27",
   "pull": 897
+ },
+ {
+  "file": "changes/ask-again-old-manager.md",
+  "type": "fix",
+  "text": "When `klyro decision ask-again` refuses a track's own manager because an older Klyro started that session, it now says so and that the session must be stopped and started again.",
+  "date": "2026-12-27",
+  "pull": 863
  },
  {
   "file": "changes/klyro-839.md",
