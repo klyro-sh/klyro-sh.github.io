@@ -21,6 +21,13 @@
   "pull": 930
  },
  {
+  "file": "changes/klyro-885.md",
+  "type": "change",
+  "text": "System > Health shows the automatic fixes as a clear history. A summary says how many there were and how they ended, and each stall is one row: whether it is solved, which ticket it was, and what happened in plain words. What is not solved comes first, with a link to the ticket on the Board. Session names and technical details show when you open a row.",
+  "date": "2026-12-27",
+  "pull": 922
+ },
+ {
   "file": "changes/klyro-889.md",
   "type": "change",
   "text": "Settings has one tab fewer: Config file is gone. Where the config file and the state folder are, now with a Copy button each, and the file's text under \"Show the file\" are in a small closed part, Config file, at the end of General. Old links to the tab open that part. When the config cannot be read, Settings now says so once, above the tabs, whichever section is open.",
