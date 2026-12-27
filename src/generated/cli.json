@@ -282,7 +282,7 @@
      },
      {
       "flags": "--repo <owner/repo>",
-      "description": "the repo to open it in; the track's own by default"
+      "description": "the repo to open it in: only the track's own, which is also the default"
      }
     ],
     "commands": []
