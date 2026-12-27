@@ -280,6 +280,13 @@
   "pull": 863
  },
  {
+  "file": "changes/klyro-265.md",
+  "type": "feature",
+  "text": "You can now let workers run on Codex CLI: set `sessions.worker.runtime` to a runtime of the kind `codex` and turn `sessions.worker.allowPreviewRuntime` on. It is off by default, since this is a preview: no real Codex has run a worker or Klyro's hooks. It needs Codex 0.180.0, a second sign-in and the sandbox on, and what the worker reads goes to your Codex provider; docs/runtimes/codex.md says how. On a Mac no worker starts there while it could reach your GitHub sign-in in the Keychain. Nothing changes if you do not set it.",
+  "date": "2026-12-27",
+  "pull": 810
+ },
+ {
   "file": "changes/klyro-839.md",
   "type": "change",
   "text": "Groundwork for the proxy that will carry the network of sessions with secrets: `klyro egress serve` runs it for every session that has a proxy file, opens and closes its port as the file comes and goes, and logs what it refused without any token. No job runs it and no session uses it yet, so your sessions reach the network as before.",
