@@ -1,5 +1,19 @@
 [
  {
+  "file": "changes/klyro-875.md",
+  "type": "change",
+  "text": "The portal now uses the whole width of the window. On a wide window the Board's columns, the terminal, tables and the lists beside an open item get the new room. Settings rows, forms and an open question in the Inbox keep a readable width at the left. The sign-in page, the phone and windows up to 1280px wide look as before.",
+  "date": "2026-12-27",
+  "pull": 942
+ },
+ {
+  "file": "changes/klyro-874.md",
+  "type": "feature",
+  "text": "You can set, replace and remove your Linear API key under Settings > General > Providers, with no file and no terminal. The row says whether a usable key is set, and never shows the key again. Your passkey signs each change, so register one first. Remove asks first while Linear is your tracker. It works only on Klyro's Mac, never over Tailscale. `klyro linear key` still works too.",
+  "date": "2026-12-27",
+  "pull": 939
+ },
+ {
   "file": "changes/klyro-937.md",
   "type": "feature",
   "text": "`klyro doctor` and System > Health now show the last `klyro verify` result as \"Installed packages\": whether it passed, when it ran, and whether your dependencies changed since. A failed check that still fits what is installed shows as a failure, and also in your Inbox, with the command to run again. Neither ever starts a check itself: run `klyro verify` when you want a new result.",
