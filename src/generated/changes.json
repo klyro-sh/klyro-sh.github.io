@@ -1,5 +1,12 @@
 [
  {
+  "file": "changes/klyro-937.md",
+  "type": "feature",
+  "text": "`klyro doctor` and System > Health now show the last `klyro verify` result as \"Installed packages\": whether it passed, when it ran, and whether your dependencies changed since. A failed check that still fits what is installed shows as a failure, and also in your Inbox, with the command to run again. Neither ever starts a check itself: run `klyro verify` when you want a new result.",
+  "date": "2026-12-27",
+  "pull": 938
+ },
+ {
   "file": "changes/klyro-934.md",
   "type": "change",
   "text": "Settings > History is easier to search. Filters by area, track and where a change was made, and a search over names, keys and values, narrow the list, and the page says how many rows match. Changes of one setting within 10 minutes of each other show as one row, from the first value to the last, which opens to each of them; it says when a safety check was loose in between. The page now searches the newest 1000 changes and shows up to 200 rows.",
