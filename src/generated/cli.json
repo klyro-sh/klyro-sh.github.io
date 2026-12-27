@@ -2744,7 +2744,7 @@
  },
  {
   "name": "klyro secret",
-  "description": "Store, list and remove API keys, encrypted; no worker can use one yet",
+  "description": "Store, list and remove API keys, encrypted, and rotate the key that opens them; no worker can use one yet",
   "usage": "[options] [command]",
   "args": [],
   "options": [],
@@ -2782,6 +2782,14 @@
       "required": false
      }
     ],
+    "options": [],
+    "commands": []
+   },
+   {
+    "name": "klyro secret rotate-key",
+    "description": "Replace the key that opens the stored secrets; the secrets stay the same",
+    "usage": "[options]",
+    "args": [],
     "options": [],
     "commands": []
    }

@@ -7,6 +7,13 @@
   "pull": 966
  },
  {
+  "file": "changes/klyro-832.md",
+  "type": "feature",
+  "text": "`klyro secret rotate-key` replaces the key that opens your stored secrets. The secrets stay the same, and none is lost if the command fails or is stopped; only a power loss at the wrong moment can still cost them, mostly on Linux. Copies of the store file made before it need the old key, which is removed from your keychain. If the old key may have leaked, also replace each secret with `klyro secret set`.",
+  "date": "2026-12-27",
+  "pull": 964
+ },
+ {
   "file": "changes/klyro-953.md",
   "type": "change",
   "text": "When a session needs you to run a command, it now asks in the Inbox, with the command and the reason, instead of only saying so in its own session. Sessions that already run follow this once they load their playbook again.",
