@@ -2262,6 +2262,47 @@
   ]
  },
  {
+  "name": "klyro runtime",
+  "description": "The configured AI runtimes: their status and their sign-ins",
+  "usage": "[options] [command]",
+  "args": [],
+  "options": [],
+  "commands": [
+   {
+    "name": "klyro runtime list",
+    "description": "Print each configured AI runtime: whether its program is found, its version, its sign-in and whether Klyro can use it",
+    "usage": "[options]",
+    "args": [],
+    "options": [
+     {
+      "flags": "--check",
+      "description": "ask every program again, not an answer kept for up to 10 minutes"
+     }
+    ],
+    "commands": []
+   },
+   {
+    "name": "klyro runtime sign-in",
+    "description": "Sign in to one AI runtime on this terminal, with the runtime's own sign-in; only you can",
+    "usage": "[options] <id>",
+    "args": [
+     {
+      "name": "id",
+      "description": "",
+      "required": true
+     }
+    ],
+    "options": [
+     {
+      "flags": "--sessions",
+      "description": "sign in Klyro's own sessions on it, where they have a sign-in of their own"
+     }
+    ],
+    "commands": []
+   }
+  ]
+ },
+ {
   "name": "klyro helper",
   "description": "Run a read-only helper agent as its own process, from inside a Klyro session, and print its reply",
   "usage": "[options] <name>",
