@@ -1770,8 +1770,8 @@
    },
    {
     "name": "klyro finding dismiss",
-    "description": "Close a finding that needs no work",
-    "usage": "[options] <id>",
+    "description": "Close findings that need no work, all of them or none",
+    "usage": "[options] <id...>",
     "args": [
      {
       "name": "id",
@@ -1782,7 +1782,7 @@
     "options": [
      {
       "flags": "--reason <why>",
-      "description": "why it needs no work"
+      "description": "why they need no work"
      }
     ],
     "commands": []
@@ -1822,8 +1822,8 @@
    },
    {
     "name": "klyro finding promote",
-    "description": "Turn a finding into a klyro:new ticket on a track of its repo",
-    "usage": "[options] <id>",
+    "description": "Turn findings of one repo into one klyro:new ticket on a track of it",
+    "usage": "[options] <id...>",
     "args": [
      {
       "name": "id",

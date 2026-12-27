@@ -7,6 +7,13 @@
   "pull": 959
  },
  {
+  "file": "changes/klyro-946.md",
+  "type": "feature",
+  "text": "`klyro finding dismiss` closes several findings with one reason, all of them or none, and `klyro finding promote` makes one ticket from up to 20 findings of one repo. The first finding is closed as promoted; the others are shown as in that ticket and close when it merges. If a run stops half way, the same command finishes it without a second issue.",
+  "date": "2026-12-27",
+  "pull": 958
+ },
+ {
   "file": "changes/klyro-335.md",
   "type": "change",
   "text": "Nothing to notice: this is about Klyro's own tests. Every store of secrets now has to pass one shared set of tests, so that a store added later keeps the same promises as the one Klyro has today.",
