@@ -1192,7 +1192,7 @@
  },
  {
   "name": "klyro update",
-  "description": "Pull the branch this clone tracks, build it, swap it in and re-install the jobs",
+  "description": "Pull what updates.channel follows (the tracked branch, or the newest signed release), build it, swap it in and re-install the jobs",
   "usage": "[options]",
   "args": [],
   "options": [
@@ -1755,7 +1755,7 @@
     "options": [
      {
       "flags": "--all",
-      "description": "dismissed, promoted and expired findings too"
+      "description": "dismissed, promoted, fixed and expired findings too"
      },
      {
       "flags": "--json",
@@ -1785,6 +1785,39 @@
       "description": "why it needs no work"
      }
     ],
+    "commands": []
+   },
+   {
+    "name": "klyro finding take",
+    "description": "Link findings to the ticket whose brief takes them in; its merge closes them",
+    "usage": "[options] <ticket> <id...>",
+    "args": [
+     {
+      "name": "ticket",
+      "description": "",
+      "required": true
+     },
+     {
+      "name": "id",
+      "description": "",
+      "required": true
+     }
+    ],
+    "options": [],
+    "commands": []
+   },
+   {
+    "name": "klyro finding release",
+    "description": "Remove a finding's link to its ticket, so it is open for others again",
+    "usage": "[options] <id>",
+    "args": [
+     {
+      "name": "id",
+      "description": "",
+      "required": true
+     }
+    ],
+    "options": [],
     "commands": []
    },
    {
@@ -2659,6 +2692,51 @@
     "description": "List each repository's standing approval, from its latest decision",
     "usage": "[options]",
     "args": [],
+    "options": [],
+    "commands": []
+   }
+  ]
+ },
+ {
+  "name": "klyro secret",
+  "description": "Store, list and remove API keys, encrypted; no worker can use one yet",
+  "usage": "[options] [command]",
+  "args": [],
+  "options": [],
+  "commands": [
+   {
+    "name": "klyro secret set",
+    "description": "Store a value under a name, typed at a prompt that does not show it, or read from standard input",
+    "usage": "<name>",
+    "args": [
+     {
+      "name": "name",
+      "description": "",
+      "required": false
+     }
+    ],
+    "options": [],
+    "commands": []
+   },
+   {
+    "name": "klyro secret list",
+    "description": "List the names of the stored secrets",
+    "usage": "[options]",
+    "args": [],
+    "options": [],
+    "commands": []
+   },
+   {
+    "name": "klyro secret rm",
+    "description": "Remove a stored secret",
+    "usage": "<name>",
+    "args": [
+     {
+      "name": "name",
+      "description": "",
+      "required": false
+     }
+    ],
     "options": [],
     "commands": []
    }

@@ -14,6 +14,13 @@
   "pull": 941
  },
  {
+  "file": "changes/klyro-906.md",
+  "type": "feature",
+  "text": "Updates can follow signed releases only. Set it with `klyro config set updates.channel release`, or in Settings > Housekeeping with your passkey. Then `klyro update`, System > Updates, auto update and doctor move only to the newest release its owner signed, and show who signed it. A release that fails a check installs nothing, and the message says what to do next. The default is still `branch`: your clone follows the branch it tracks, as before.",
+  "date": "2026-12-27",
+  "pull": 940
+ },
+ {
   "file": "changes/klyro-874.md",
   "type": "feature",
   "text": "You can set, replace and remove your Linear API key under Settings > General > Providers, with no file and no terminal. The row says whether a usable key is set, and never shows the key again. Your passkey signs each change, so register one first. Remove asks first while Linear is your tracker. It works only on Klyro's Mac, never over Tailscale. `klyro linear key` still works too.",
@@ -105,6 +112,13 @@
   "pull": 919
  },
  {
+  "file": "changes/klyro-893.md",
+  "type": "feature",
+  "text": "A small finding that a ticket's brief takes in is now closed when that ticket's pull request merges, and is open again when the ticket closes without one. Managers link it with `klyro finding take <ticket> <id>` and undo that with `klyro finding release <id>`. `klyro finding list` and System > Improve show which findings are already in a ticket, and the weekly scorecard counts the fixed ones.",
+  "date": "2026-12-27",
+  "pull": 918
+ },
+ {
   "file": "changes/klyro-914.md",
   "type": "change",
   "text": "Nothing changes for you: the portal looks and works as before. Its own code and tests now find a dropdown by a name instead of by the browser's element, which prepares the portal's own dropdown that comes next.",
@@ -124,6 +138,13 @@
   "text": "The Board now says in plain words what its two job buttons do. \"Run runner\" is now \"Start ready tickets\" and \"Run clerk\" is \"Check and merge pull requests\", and a sentence beside them says that Klyro does both by itself, how often, and that the buttons only do it now. Add a track stands apart from them. The dialogs and System > Activity use the same words; what the buttons do and the `klyro` commands are unchanged.",
   "date": "2026-12-27",
   "pull": 912
+ },
+ {
+  "file": "changes/klyro-323.md",
+  "type": "feature",
+  "text": "Klyro can now store API keys, encrypted: `klyro secret set <name>` asks for the value without showing it, `klyro secret list` prints the names, and `klyro secret rm <name>` removes one. No worker can use a stored secret yet; later updates bring that. It needs SOPS 3.10.0 or newer and age (`brew install sops age`), and keeps its key in your macOS login keychain or your Linux Secret Service.",
+  "date": "2026-12-27",
+  "pull": 911
  },
  {
   "file": "changes/klyro-881.md",
