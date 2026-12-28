@@ -2796,6 +2796,34 @@
   ]
  },
  {
+  "name": "klyro draft",
+  "description": "The drafts of tracks that do not exist yet; no command makes one yet",
+  "usage": "[options] [command]",
+  "args": [],
+  "options": [],
+  "commands": [
+   {
+    "name": "klyro draft return",
+    "description": "Send a draft in review back to its author, with a reason",
+    "usage": "[options] <draft>",
+    "args": [
+     {
+      "name": "draft",
+      "description": "",
+      "required": true
+     }
+    ],
+    "options": [
+     {
+      "flags": "--reason <text>",
+      "description": "what has to change"
+     }
+    ],
+    "commands": []
+   }
+  ]
+ },
+ {
   "name": "klyro env",
   "description": "The environments: which secrets a track's or a repo's workers may use; no worker can use one yet",
   "usage": "[options] [command]",
