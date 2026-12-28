@@ -161,6 +161,13 @@
   "pull": 977
  },
  {
+  "file": "changes/klyro-951.md",
+  "type": "feature",
+  "text": "Klyro's local web server can now ask your passkey for each change that gives a worker more in an environment: a secret's entry, a binding to a track or a repo, or the removal of a track's binding while a repo has an environment. Each signature counts once, for two minutes, and only while the environments are as you saw them. No page uses this yet, so you will notice nothing until that page comes.",
+  "date": "2026-12-28",
+  "pull": 974
+ },
+ {
   "file": "changes/klyro-967.md",
   "type": "feature",
   "text": "A pull request of the triage that stands still now reaches your Inbox. When its checks failed, changes are asked for or it conflicts with its base branch for 24 hours, you get one item that names the pull request and what stands against it. The item goes once that is over, or once the pull request gets a new push, is merged or is closed.",
