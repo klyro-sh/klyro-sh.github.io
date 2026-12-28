@@ -1,5 +1,12 @@
 [
  {
+  "file": "changes/klyro-1033.md",
+  "type": "fix",
+  "text": "A proof that runs out of time because the machine is busy no longer counts against the change, or for it. `klyro prove` runs the tests of the pull request once more when the load has fallen. When they time out under load again, or the run without the change does, it says `Could not prove now` and exits with 75, with no result to report. Before, it said `Head failed`, and workers looked for a fault that was not there; a timeout without the change even passed as proof. On a calm machine a timeout counts as before.",
+  "date": "2026-12-28",
+  "pull": 1054
+ },
+ {
   "file": "changes/klyro-925.md",
   "type": "fix",
   "text": "Proofs no longer pile up on a busy machine. `klyro prove` now runs one after the other in the order they came, and says how many are ahead. Before, a proof that had waited 60 minutes went on beside the others, so a long line made all of them slower. Now a proof goes on beside another only when that one keeps the turn for 60 minutes. With many ahead a proof can wait for hours, so a worker with a background command counts as waiting for up to 12 hours instead of 4.",
