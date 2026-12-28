@@ -119,6 +119,13 @@
   "pull": 981
  },
  {
+  "file": "changes/klyro-976.md",
+  "type": "change",
+  "text": "More groundwork for secrets: Klyro now has the rules that decide when its network proxy may put a secret into a worker's request, and when it refuses the request. Nothing uses them yet, so your sessions reach the network as before.",
+  "date": "2026-12-28",
+  "pull": 978
+ },
+ {
   "file": "changes/klyro-972.md",
   "type": "change",
   "text": "Klyro now holds the part of its egress proxy that makes certificates for the hosts that have a secret, and for no other host. Its key exists only in memory and is never written to disk. Nothing uses it yet, so your sessions reach the network as before. Four packages that Klyro already installed through another one are now named as its own: `@peculiar/x509`, `@peculiar/asn1-x509`, `@peculiar/asn1-schema` and `reflect-metadata`.",
