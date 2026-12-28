@@ -277,6 +277,7 @@
    "sessions.manager.runtime",
    "sessions.worker.runtime",
    "sessions.triage.runtime",
+   "sessions.track-author.runtime",
    "inbox.blindPickRuntime",
    "sessions.worker.allowPreviewRuntime"
   ]
@@ -865,6 +866,122 @@
    "defaultRuntime",
    "runtimes",
    "sessions.triage.model"
+  ]
+ },
+ {
+  "key": "sessions.track-author.model",
+  "title": "Track author model",
+  "what": "The model track author sessions run on, passed to their runtime.",
+  "when": "Use a stronger model for harder work, or a smaller one to spend less of your usage limit.",
+  "default": "null: the runtime's own default model.",
+  "risk": "low",
+  "takesEffect": "next-session",
+  "source": "src/sessions/service.ts",
+  "related": [
+   "sessions.track-author.effort",
+   "sessions.track-author.autoCompactPercent",
+   "sessions.track-author.remoteControl"
+  ]
+ },
+ {
+  "key": "sessions.track-author.effort",
+  "title": "Track author effort",
+  "what": "How much track author sessions think before acting, passed to their runtime as its effort level.",
+  "when": "Raise it when sessions miss things; lower it to save tokens on routine work.",
+  "default": "null: the runtime's own default effort.",
+  "options": [
+   {
+    "value": "low",
+    "text": "Fastest and cheapest; little thinking before acting."
+   },
+   {
+    "value": "medium",
+    "text": "Some thinking; a balance of cost and care."
+   },
+   {
+    "value": "high",
+    "text": "More thinking before each step."
+   },
+   {
+    "value": "xhigh",
+    "text": "Much more thinking; slower and dearer."
+   },
+   {
+    "value": "max",
+    "text": "The most thinking Claude Code allows; the slowest and dearest."
+   }
+  ],
+  "risk": "low",
+  "takesEffect": "next-session",
+  "source": "src/sessions/service.ts",
+  "related": [
+   "sessions.track-author.model",
+   "sessions.track-author.autoCompactPercent",
+   "sessions.track-author.remoteControl"
+  ]
+ },
+ {
+  "key": "sessions.track-author.autoCompactPercent",
+  "title": "Track author auto-compact point",
+  "what": "The share of the context window at which a track author session compacts its conversation. null leaves the runtime's own threshold.",
+  "when": "Lower it to keep long sessions lean and cheap; raise it to keep more detail before a compaction.",
+  "default": "null: the runtime's own threshold.",
+  "units": "percent",
+  "range": {
+   "min": 1,
+   "max": 100
+  },
+  "risk": "low",
+  "takesEffect": "next-session",
+  "source": "src/sessions/service.ts",
+  "related": [
+   "sessions.track-author.model",
+   "sessions.track-author.effort",
+   "sessions.track-author.remoteControl"
+  ]
+ },
+ {
+  "key": "sessions.track-author.remoteControl",
+  "title": "Track author Remote Control",
+  "what": "Whether track author sessions start with Claude Code's Remote Control. This is Claude Code's feature, not Klyro's remote access.",
+  "when": "Set it to owner to follow these sessions from the Claude app, or off to keep them local.",
+  "default": "off: the track author starts without Remote Control.",
+  "options": [
+   {
+    "value": "off",
+    "text": "Starts without Claude Code's Remote Control; you can still turn it on in the session with /remote-control."
+   },
+   {
+    "value": "owner",
+    "text": "Follows your own Claude Code setting for Remote Control."
+   }
+  ],
+  "risk": "low",
+  "takesEffect": "next-session",
+  "source": "src/sessions/service.ts",
+  "related": [
+   "sessions.track-author.model",
+   "sessions.track-author.effort",
+   "sessions.track-author.autoCompactPercent",
+   "remote.enabled"
+  ]
+ },
+ {
+  "key": "sessions.track-author.runtime",
+  "title": "Track author runtime",
+  "what": "The AI runtime track author sessions run on: an id from runtimes, or claude-code, which always exists.",
+  "when": "Set it to run these sessions on another configured runtime, such as a second Claude Code install.",
+  "default": "null: defaultRuntime.",
+  "risk": "high",
+  "confirm": {
+   "text": "New track author sessions will run on this runtime's program and settings. Change it?"
+  },
+  "takesEffect": "next-session",
+  "source": "src/runtimes/index.ts",
+  "related": [
+   "defaultRuntime",
+   "runtimes",
+   "sessions.track-author.model"
   ]
  },
  {
