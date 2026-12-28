@@ -56,6 +56,13 @@
   "pull": 999
  },
  {
+  "file": "changes/klyro-947.md",
+  "type": "feature",
+  "text": "System > Improve lets you tick several of the small problems, or all that a filter leaves, and dismiss them with one reason or make one ticket from up to 20 of one repo. Only problems you can see are ever selected, and the page says why when no ticket can be made of them.",
+  "date": "2026-12-28",
+  "pull": 998
+ },
+ {
   "file": "changes/klyro-986.md",
   "type": "feature",
   "text": "Nothing changes for you yet. Klyro can now start a program inside the system's own sandbox, Seatbelt on macOS and bubblewrap on Linux, and check that it holds. Nothing uses it so far: it is the groundwork for running helpers and workers on OpenCode, which has no sandbox of its own.",
