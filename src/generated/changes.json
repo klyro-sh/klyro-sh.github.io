@@ -1,5 +1,12 @@
 [
  {
+  "file": "changes/klyro-985.md",
+  "type": "feature",
+  "text": "A stored secret no longer gets into Klyro's own records through a session. When a worker or manager hands Klyro a text that holds one, such as a question, a decision, a finding or a friction entry, the command refuses it and names the secret, never its value. `klyro session peek` and \"Show the last lines\" in the web app leave out the lines that hold one. If the secret store cannot be read, these commands still work and say that the text was not checked.",
+  "date": "2026-12-28",
+  "pull": 1007
+ },
+ {
   "file": "changes/klyro-997.md",
   "type": "feature",
   "text": "You can now see which AI runtime, model and effort each session started with: in the header of the open session on the Sessions page, and in `klyro session list`. After a change in Roles, a session that still runs on the old model shows it until it starts again. The header also names the read-only helpers the session ran through `klyro helper`, with the runtime each ran on and how often.",
