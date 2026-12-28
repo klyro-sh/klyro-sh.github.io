@@ -1,5 +1,12 @@
 [
  {
+  "file": "changes/klyro-1028.md",
+  "type": "change",
+  "text": "Klyro keeps its own short-lived files in its state folder, in `run/`, and no longer in the system's temp folder: those of a local Pi model, the secret check of a draft, the release check and `klyro verify`. `klyro verify` and the release check now need to be able to write in the state folder, and a release check that has no room there says so.",
+  "date": "2026-12-28",
+  "pull": 1031
+ },
+ {
   "file": "changes/klyro-1014.md",
   "type": "feature",
   "text": "The check of a draft now also refuses one whose issues would be too long for the tracker: a title over 256 characters, a parent issue over 65,536, or a ticket over 45,536, which leaves room for its brief. Klyro can also write the texts of those issues, with every text of the draft shown as plain text, so that it mentions nobody, closes no issue and hides no character. This is groundwork for publishing drafts: nothing opens an issue yet.",
@@ -7,11 +14,25 @@
   "pull": 1029
  },
  {
+  "file": "changes/klyro-980.md",
+  "type": "feature",
+  "text": "A `codex` runtime can use a model server on your own machine, such as Ollama, with no OpenAI sign-in: set its `localModel` (address, model and context size). The blind pick and the read-only helpers you put on that runtime then send prompts and code to that address. Nobody has tried it with a real Codex or server, and a small model's review is a second opinion, not the only one. No session runs on it, and nothing changes without the setting. An older Klyro refuses a config with `localModel`: remove it before you go back to one.",
+  "date": "2026-12-28",
+  "pull": 1026
+ },
+ {
   "file": "changes/klyro-1013.md",
   "type": "fix",
   "text": "`klyro finding promote` no longer opens a second issue when GitHub's answer to the first is lost. It sends the request once and says that GitHub did not confirm it; run the command again, and it finds the issue if it was opened. A short outage of GitHub that Klyro used to get over by itself can now need that second run too.",
   "date": "2026-12-28",
   "pull": 1017
+ },
+ {
+  "file": "changes/klyro-847.md",
+  "type": "feature",
+  "text": "The Board now shows the pull requests the daily triage opened, in a block of their own under your tracks, and on a phone in a group after Shipped. Each card says where its pull request stands, such as \"Checks failed\" or \"Ready to merge\", marks one that needs you, and opens it on GitHub. With no such pull request, nothing of it is there. A card can be up to one clerk run (about ten minutes) behind GitHub.",
+  "date": "2026-12-28",
+  "pull": 1009
  },
  {
   "file": "changes/klyro-985.md",
