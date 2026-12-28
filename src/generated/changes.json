@@ -1,5 +1,12 @@
 [
  {
+  "file": "changes/klyro-1014.md",
+  "type": "feature",
+  "text": "The check of a draft now also refuses one whose issues would be too long for the tracker: a title over 256 characters, a parent issue over 65,536, or a ticket over 45,536, which leaves room for its brief. Klyro can also write the texts of those issues, with every text of the draft shown as plain text, so that it mentions nobody, closes no issue and hides no character. This is groundwork for publishing drafts: nothing opens an issue yet.",
+  "date": "2026-12-28",
+  "pull": 1029
+ },
+ {
   "file": "changes/klyro-1013.md",
   "type": "fix",
   "text": "`klyro finding promote` no longer opens a second issue when GitHub's answer to the first is lost. It sends the request once and says that GitHub did not confirm it; run the command again, and it finds the issue if it was opened. A short outage of GitHub that Klyro used to get over by itself can now need that second run too.",
