@@ -7,6 +7,13 @@
   "pull": 1007
  },
  {
+  "file": "changes/klyro-1005.md",
+  "type": "change",
+  "text": "Sessions can no longer read or change OpenCode's sign-ins and settings: `~/.local/share/opencode`, `~/.local/state/opencode`, `~/.config/opencode` and `~/.local/share/opentunnel`. An `opencode` command that a session starts can therefore no longer use them. OpenCode works as before when you run it yourself. If you moved these folders with an XDG variable, only Klyro's guard covers them, and only the database, `auth.json` and `service.json`.",
+  "date": "2026-12-28",
+  "pull": 1006
+ },
+ {
   "file": "changes/klyro-997.md",
   "type": "feature",
   "text": "You can now see which AI runtime, model and effort each session started with: in the header of the open session on the Sessions page, and in `klyro session list`. After a change in Roles, a session that still runs on the old model shows it until it starts again. The header also names the read-only helpers the session ran through `klyro helper`, with the runtime each ran on and how often.",
@@ -75,6 +82,13 @@
   "text": "Klyro's own full check passes on a Mac again: the test of the sign-in codes for connected apps no longer fails with \"read ECONNRESET\" after it restarts its server. Nothing changes in the app.",
   "date": "2026-12-28",
   "pull": 989
+ },
+ {
+  "file": "changes/klyro-842.md",
+  "type": "feature",
+  "text": "Groundwork for writing tracks as drafts: Klyro can now show you one draft, run its checks, take your passkey approval of exactly the revision you read, and send a draft back with a reason, also with `klyro draft return`. Only you can do this: Klyro refuses it to every session. No page uses it yet, and nothing makes a draft yet, so you will notice nothing until the next updates.",
+  "date": "2026-12-28",
+  "pull": 984
  },
  {
   "file": "changes/klyro-972.md",
