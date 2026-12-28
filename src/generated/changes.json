@@ -1,5 +1,12 @@
 [
  {
+  "file": "changes/klyro-997.md",
+  "type": "feature",
+  "text": "You can now see which AI runtime, model and effort each session started with: in the header of the open session on the Sessions page, and in `klyro session list`. After a change in Roles, a session that still runs on the old model shows it until it starts again. The header also names the read-only helpers the session ran through `klyro helper`, with the runtime each ran on and how often.",
+  "date": "2026-12-28",
+  "pull": 1002
+ },
+ {
   "file": "changes/klyro-988.md",
   "type": "feature",
   "text": "Klyro now holds a part that will keep your API key away from an AI program it runs in a sandbox: the program sends its requests to Klyro, which checks each one, adds the key and sends it to Anthropic or OpenAI. Nothing uses it yet, so nothing changes for you.",
