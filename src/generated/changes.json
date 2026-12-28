@@ -7,6 +7,13 @@
   "pull": 977
  },
  {
+  "file": "changes/klyro-967.md",
+  "type": "feature",
+  "text": "A pull request of the triage that stands still now reaches your Inbox. When its checks failed, changes are asked for or it conflicts with its base branch for 24 hours, you get one item that names the pull request and what stands against it. The item goes once that is over, or once the pull request gets a new push, is merged or is closed.",
+  "date": "2026-12-28",
+  "pull": 971
+ },
+ {
   "file": "changes/klyro-886.md",
   "type": "change",
   "text": "System > Improve now says what its long list is: \"Small problems noticed\" by sessions outside their own tickets, which you can leave alone. The page opens with 10 of them, grouped by file, and \"Show more\" brings the rest. With more than 10 you can filter by repo and priority and search. The id, the place and the days are behind More, and the dialogs for Make a ticket and Dismiss quote the problem they are about.",
