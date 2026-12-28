@@ -1,5 +1,12 @@
 [
  {
+  "file": "changes/klyro-1013.md",
+  "type": "fix",
+  "text": "`klyro finding promote` no longer opens a second issue when GitHub's answer to the first is lost. It sends the request once and says that GitHub did not confirm it; run the command again, and it finds the issue if it was opened. A short outage of GitHub that Klyro used to get over by itself can now need that second run too.",
+  "date": "2026-12-28",
+  "pull": 1017
+ },
+ {
   "file": "changes/klyro-985.md",
   "type": "feature",
   "text": "A stored secret no longer gets into Klyro's own records through a session. When a worker or manager hands Klyro a text that holds one, such as a question, a decision, a finding or a friction entry, the command refuses it and names the secret, never its value. `klyro session peek` and \"Show the last lines\" in the web app leave out the lines that hold one. If the secret store cannot be read, these commands still work and say that the text was not checked.",
