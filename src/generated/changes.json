@@ -7,6 +7,13 @@
   "pull": 996
  },
  {
+  "file": "changes/klyro-330.md",
+  "type": "feature",
+  "text": "Klyro no longer sends anything to GitHub or Linear that holds a value of your secret store, as it is or encoded. It refuses the whole issue, comment, pull request text, status or check run, and the error names the secret; revoke it where it was made and store the new one with `klyro secret set`. While you have stored secrets and the store cannot be read, such as with a locked keychain, Klyro changes nothing on GitHub or Linear, merges and ticket statuses included, and says so. With no stored secrets nothing changes.",
+  "date": "2026-12-28",
+  "pull": 994
+ },
+ {
   "file": "changes/klyro-972.md",
   "type": "change",
   "text": "Klyro now holds the part of its egress proxy that makes certificates for the hosts that have a secret, and for no other host. Its key exists only in memory and is never written to disk. Nothing uses it yet, so your sessions reach the network as before. Four packages that Klyro already installed through another one are now named as its own: `@peculiar/x509`, `@peculiar/asn1-x509`, `@peculiar/asn1-schema` and `reflect-metadata`.",
