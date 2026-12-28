@@ -91,6 +91,13 @@
   "pull": 984
  },
  {
+  "file": "changes/klyro-699.md",
+  "type": "feature",
+  "text": "Settings > Roles and `klyro role` have a fourth session role, `track-author`: the session that will plan a new track with you. You can already set its runtime, model, effort, auto-compact point, Remote Control and prompt additions, but no such session can be started yet, so they have no effect for now. An older Klyro refuses a config that holds `sessions.track-author`: remove that section before you go back to one.",
+  "date": "2026-12-28",
+  "pull": 981
+ },
+ {
   "file": "changes/klyro-972.md",
   "type": "change",
   "text": "Klyro now holds the part of its egress proxy that makes certificates for the hosts that have a secret, and for no other host. Its key exists only in memory and is never written to disk. Nothing uses it yet, so your sessions reach the network as before. Four packages that Klyro already installed through another one are now named as its own: `@peculiar/x509`, `@peculiar/asn1-x509`, `@peculiar/asn1-schema` and `reflect-metadata`.",
