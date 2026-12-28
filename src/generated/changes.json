@@ -1,5 +1,12 @@
 [
  {
+  "file": "changes/klyro-988.md",
+  "type": "feature",
+  "text": "Klyro now holds a part that will keep your API key away from an AI program it runs in a sandbox: the program sends its requests to Klyro, which checks each one, adds the key and sends it to Anthropic or OpenAI. Nothing uses it yet, so nothing changes for you.",
+  "date": "2026-12-28",
+  "pull": 999
+ },
+ {
   "file": "changes/klyro-986.md",
   "type": "feature",
   "text": "Nothing changes for you yet. Klyro can now start a program inside the system's own sandbox, Seatbelt on macOS and bubblewrap on Linux, and check that it holds. Nothing uses it so far: it is the groundwork for running helpers and workers on OpenCode, which has no sandbox of its own.",
