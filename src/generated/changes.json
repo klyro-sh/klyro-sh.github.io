@@ -7,6 +7,13 @@
   "pull": 1138
  },
  {
+  "file": "changes/klyro-1103.md",
+  "type": "feature",
+  "text": "Klyro's egress proxy can now take a session's secrets from your environments and the secret store: it checks at each request that you still allow the secret, never keeps a value, and logs which secret was used or misused and on which host. Nothing changes for you yet: no session gets a secret until a later update.",
+  "date": "2026-12-29",
+  "pull": 1135
+ },
+ {
   "file": "changes/fix-settings-focus-outline.md",
   "type": "fix",
   "text": "Settings no longer draws a thick black rectangle around a setting when you click or change it.\nThe field you use still shows its own outline.\nA setting you open from a link or the search is outlined until you use it or move on.",
