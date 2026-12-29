@@ -35,6 +35,13 @@
   "pull": 1051
  },
  {
+  "file": "changes/klyro-1034.md",
+  "type": "change",
+  "text": "Klyro's local server can now say, as data, whether Klyro and its sessions are signed in to GitHub: where the token comes from, whether GitHub takes it, for which account, and the command that repairs it. It never shows the token. No page uses it yet: the Settings page gets its row in a later update, and `klyro doctor` says what it said before.",
+  "date": "2026-12-29",
+  "pull": 1046
+ },
+ {
   "file": "changes/klyro-1032.md",
   "type": "feature",
   "text": "Klyro can now keep a record of publishing a draft: which issues and links it began to make, which are done, and where a stopped run has to go on. A draft counts as published only when every step is done, takes no new revision once the first step began, and can be abandoned until its track is registered. This is groundwork for publishing drafts: nothing publishes one yet.",
