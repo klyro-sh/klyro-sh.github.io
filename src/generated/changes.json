@@ -14,6 +14,13 @@
   "pull": 1058
  },
  {
+  "file": "changes/klyro-1050.md",
+  "type": "feature",
+  "text": "`klyro stats --cost` and the scorecard's \"Token cost\" section now show how large the context of your managers', workers' and triage's requests is, how often their sessions compact, and the context before and after. The table by runtime and model also weighs the tokens: cached input counts for less than new input and output for more, by the ratios of Anthropic's price list, with the cached share and the weighted spend per merged ticket. These are ratios, not prices.",
+  "date": "2026-12-29",
+  "pull": 1053
+ },
+ {
   "file": "changes/klyro-1045.md",
   "type": "change",
   "text": "Codex's short-lived files are now in Klyro's state folder, in `run/`, like Klyro's others, so a snapshot leaves them out. Two rare things change: when Klyro cannot make such a folder, a Codex ask or a run on a local model gives that as its reason, and a folder that cannot be removed no longer turns a good result into a failure.",
