@@ -14,6 +14,13 @@
   "pull": 1083
  },
  {
+  "file": "changes/klyro-1071.md",
+  "type": "feature",
+  "text": "Klyro now knows how a worker on Codex would start with a model server on your own machine: Codex would talk only to that server, need no OpenAI sign-in, and never go on with your OpenAI account after a settings change. This is groundwork: nothing uses it yet, and Klyro still refuses every session on such a runtime.",
+  "date": "2026-12-29",
+  "pull": 1082
+ },
+ {
   "file": "changes/klyro-1065.md",
   "type": "feature",
   "text": "Nothing changes for you yet. The sandbox Klyro supplies can now run a server and the program that asks it together, in one sandbox, and ends both when either ends. Nothing uses it so far: OpenCode needs it, since it answers through a server of its own.",
