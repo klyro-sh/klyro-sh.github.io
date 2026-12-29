@@ -1,5 +1,12 @@
 [
  {
+  "file": "changes/klyro-1036.md",
+  "type": "feature",
+  "text": "On Klyro's own repository, CI now also makes the proof of each pull request, that its tests fail without its change, and keeps the result with the run for 7 days. For now it is information only: workers still prove on your machine, and what a merge needs stays the same.",
+  "date": "2026-12-29",
+  "pull": 1083
+ },
+ {
   "file": "changes/klyro-1056.md",
   "type": "feature",
   "text": "An environment can now hold broker commands: a program with exact arguments that Klyro will later run for a worker with a stored secret, once your passkey signed it. Nothing runs one yet, and no page signs one yet. `klyro env show` lists an environment's commands, `klyro env rm <name> --command <command>` removes one, and removing a secret names the commands that still use it.",
