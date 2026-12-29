@@ -7,6 +7,13 @@
   "pull": 1170
  },
  {
+  "file": "changes/klyro-1021.md",
+  "type": "feature",
+  "text": "When a session asks you to run a command, the question in the Inbox now gives each command on a line of its own, so that it has a Copy button. Several commands are numbered steps. A session that forgets to mark a command gets a warning when it posts the question, and can correct it. The question reaches you all the same.",
+  "date": "2026-12-29",
+  "pull": 1169
+ },
+ {
   "file": "changes/klyro-1163.md",
   "type": "feature",
   "text": "A new page, `docs/runtimes/mixing.md`, shows how to put the manager, the worker and the reviewers on different AI runtimes: one example config, the commands in the order that keeps Klyro working, what each runtime then sees, and how to go back. Workers on Codex CLI or your own model stay a preview nobody has tried.",
