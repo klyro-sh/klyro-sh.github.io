@@ -1,5 +1,12 @@
 [
  {
+  "file": "changes/fix-review-conflicting-pr.md",
+  "type": "fix",
+  "text": "The AI review of Klyro's own pull requests no longer runs on one that conflicts with its base branch. GitHub keeps no merge of such a head, so the review read an older one, listed findings that were already fixed, decided nothing, and spent its tokens all the same. The push that solves the conflict starts the review.",
+  "date": "2026-12-30",
+  "pull": 1174
+ },
+ {
   "file": "changes/klyro-1167.md",
   "type": "fix",
   "text": "When you move a role to another AI runtime, a session that already runs on the old one is now read rightly until it ends: its state, its menus, its folder-trust prompt, and the checks before Klyro types a message into it. Before, Klyro read it as one on the new runtime. Nothing changes if you never change a role's runtime. If a worker runs on Codex CLI, stop it before you go back to an older Klyro, which cannot read its record.",
