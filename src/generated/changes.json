@@ -1,5 +1,12 @@
 [
  {
+  "file": "changes/klyro-1148.md",
+  "type": "change",
+  "text": "`./zuke reflow`, which puts each sentence of Klyro's own documents on a line of its own, now also does so for a sentence that starts with a lower-case word, such as `git` or `gitleaks`, and after one that ends inside inline code. Three passages of SPEC.md that the page showed wrongly are put right. Nothing changes in how you use Klyro.",
+  "date": "2026-12-29",
+  "pull": 1156
+ },
+ {
   "file": "changes/klyro-1133.md",
   "type": "change",
   "text": "`.klyro/proof.json` takes an optional `notTests`: a list of globs for files that are no tests although `tests` matches them, such as suites your test command leaves out. Each entry can stand on a line of its own, so pull requests that add one seldom conflict. Settings without it work as before. Klyro's own repository uses it now.",
