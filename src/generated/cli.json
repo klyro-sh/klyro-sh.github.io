@@ -2474,7 +2474,7 @@
  },
  {
   "name": "klyro push",
-  "description": "Keep your own Apple and Google keys for push notifications to your phones; nothing is sent yet",
+  "description": "Keep your own Apple and Google keys for push notifications to your phones, and send a test push",
   "usage": "[options] [command]",
   "args": [],
   "options": [],
@@ -2577,6 +2577,14 @@
       "commands": []
      }
     ]
+   },
+   {
+    "name": "klyro push test",
+    "description": "Send a test push to each of the app's registered phones, and say whether Apple or Google accepted it",
+    "usage": "[options]",
+    "args": [],
+    "options": [],
+    "commands": []
    }
   ]
  },
@@ -2860,7 +2868,7 @@
  },
  {
   "name": "klyro secret",
-  "description": "Store, list and remove API keys, encrypted, and rotate the key that opens them; no worker can use one yet",
+  "description": "Store, list and remove API keys, encrypted; rotate the key that opens them, and see their misuses; no worker can use one yet",
   "usage": "[options] [command]",
   "args": [],
   "options": [],
@@ -2908,6 +2916,29 @@
     "args": [],
     "options": [],
     "commands": []
+   },
+   {
+    "name": "klyro secret misuse",
+    "description": "List where workers used a secret's placeholder where it may not stand; `klyro secret misuse settle <session>` removes a session's",
+    "usage": "[options] [command]",
+    "args": [],
+    "options": [],
+    "commands": [
+     {
+      "name": "klyro secret misuse settle",
+      "description": "Remove the misuses recorded of a session, all there are now",
+      "usage": "<session>",
+      "args": [
+       {
+        "name": "session",
+        "description": "",
+        "required": false
+       }
+      ],
+      "options": [],
+      "commands": []
+     }
+    ]
    }
   ]
  },
