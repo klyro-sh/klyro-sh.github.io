@@ -2151,6 +2151,10 @@
     "description": "the worktree; the current folder when omitted"
    },
    {
+    "flags": "--here",
+    "description": "run the proof on this machine although the repo makes it in CI; only when your manager says so"
+   },
+   {
     "flags": "--restore",
     "description": "only put back the files of an interrupted klyro prove"
    }
