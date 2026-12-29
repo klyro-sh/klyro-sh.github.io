@@ -1,5 +1,12 @@
 [
  {
+  "file": "changes/review-reason.md",
+  "type": "fix",
+  "text": "`klyro change comments` now prints why the AI review keeps a finding that a worker contested. The review writes its reason into the finding's thread only the first time. When a later run keeps the finding for another reason, that reason stood only in a hidden part of the summary comment, so workers and managers took the finding for an old one and lost rounds on it.",
+  "date": "2026-12-29",
+  "pull": 1059
+ },
+ {
   "file": "changes/linear-time-tests.md",
   "type": "fix",
   "text": "The tests that check that Klyro reads very long text quickly no longer fail because of one slow moment on a busy machine. Each now gets up to three tries and fails only when all of them are slow. Before, `klyro prove` could fail a pull request that had nothing to do with it.",
