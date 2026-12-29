@@ -1,5 +1,12 @@
 [
  {
+  "file": "changes/fix-settings-focus-outline.md",
+  "type": "fix",
+  "text": "Settings no longer draws a thick black rectangle around a setting when you click or change it.\nThe field you use still shows its own outline.\nA setting you open from a link or the search is outlined until you use it or move on.",
+  "date": "2026-12-29",
+  "pull": 1112
+ },
+ {
   "file": "changes/claude-relaxed-gates-n8t2rg.md",
   "type": "change",
   "text": "The README and the docs on klyro.sh no longer say that Gemini CLI is planned as an AI runtime: it was dropped. Nothing changes in what Klyro runs.",
@@ -19,6 +26,13 @@
   "text": "When CI fails on `main`, the issue it files, and each comment it adds for a later failure, now name the test files that failed under each job. So you and the triage see at once whether a failure is a new one. Only names of the repository's own test files get in, never other text of a log.",
   "date": "2026-12-29",
   "pull": 1090
+ },
+ {
+  "file": "changes/klyro-1066.md",
+  "type": "change",
+  "text": "Nothing changes for you yet. Klyro has the code for one OpenCode run, from the prompt to the answer, with your API key kept outside OpenCode's sandbox. No setting or command starts it, and no real OpenCode has run it.",
+  "date": "2026-12-29",
+  "pull": 1089
  },
  {
   "file": "changes/klyro-865.md",
