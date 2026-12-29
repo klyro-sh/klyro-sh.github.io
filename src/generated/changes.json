@@ -1,5 +1,12 @@
 [
  {
+  "file": "changes/klyro-865.md",
+  "type": "change",
+  "text": "Klyro now updates to signed releases by default: `klyro update`, System > Updates, auto update and doctor follow the newest release its owner signed, not each commit of `main`. An install past the newest release stays where it is and says so until the next one. To follow the branch as before, where Klyro checks no signatures, run `klyro config set updates.channel branch`. An install that already names a channel keeps it.",
+  "date": "2026-12-29",
+  "pull": 1086
+ },
+ {
   "file": "changes/klyro-1073.md",
   "type": "change",
   "text": "A proof can be much shorter. A repo can name a command in `.klyro/proof.json` (`changedTests`) that runs only the test files a pull request changes. `klyro prove` then starts with those, and runs every test without the change only when they give no answer. Every test still has to pass at the head. Klyro's own repo uses it, and its proof now stops at the first failing test. A repo that sets nothing is proved as before.",
