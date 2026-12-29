@@ -3043,7 +3043,7 @@
  },
  {
   "name": "klyro verify",
-  "description": "Check this install: the dependencies match package-lock.json, their registry signatures verify, and the clone is a signed release; uses the network",
+  "description": "Check this install: the dependencies match package-lock.json, their registry signatures verify, the clone is a signed release, and dist/ is the build it published; uses the network",
   "usage": "[options]",
   "args": [],
   "options": [
