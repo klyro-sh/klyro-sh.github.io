@@ -430,7 +430,7 @@
      },
      {
       "flags": "--track <issue>",
-      "description": "for a worker: the track its ticket belongs to, so `klyro worker ask` reaches its manager (default: the registered track that is the ticket's parent)"
+      "description": "for a worker: the track its ticket belongs to, so `klyro worker ask` reaches its manager (default: the registered track that is the ticket's parent). In a manager's session only its own track, and only for that track's tickets"
      }
     ],
     "commands": []
