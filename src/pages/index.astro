@@ -36,6 +36,24 @@ const plan = [
   { ticket: "Date range picker", where: "Frontend, after the endpoint" },
   { ticket: "Export guide", where: "Docs, after both" },
 ];
+const scanners = [
+  { name: "gitleaks", finds: "Keys and passwords in every commit of the change, even one that a later commit takes out." },
+  { name: "osv-scanner", finds: "Packages with known vulnerabilities, in the lockfiles the change touches." },
+  { name: "OWASP CVE Lite CLI", finds: "A second look at JavaScript and Python packages, with the command that fixes each finding." },
+  { name: "semgrep", finds: "Risky code patterns on the lines that changed." },
+  { name: "Klyro’s secret check", finds: "The secrets you stored in Klyro, also when they are encoded." },
+];
+const packages = [
+  { what: "Added", name: "csv-export 2.1.0" },
+  { what: "Upgraded", name: "date-tools 3.0.1 to 3.2.0" },
+  { what: "Removed", name: "old-dates 1.4.0" },
+];
+const release = [
+  { title: "Signed tag", text: "Shows that the owner chose this exact commit." },
+  { title: "SBOM", text: "Lists every package in the release." },
+  { title: "CBOM", text: "Lists the cryptography that Klyro uses." },
+  { title: "Build provenance", text: "Shows which workflow built the files, and from which commit." },
+];
 const secrets = [
   { name: "PAYMENTS_KEY", use: "Only to api.payments.example" },
   { name: "MAPS_KEY", use: "Only to maps.example" },
@@ -113,6 +131,40 @@ const boardAlt =
       </div>
     </section>
 
+    <section class="scan" id="security">
+      <div class="wrap">
+        <div class="split start">
+          <h2>Every change is scanned before it can merge</h2>
+          <div>
+            <p class="lead first">Klyro scans the exact commit on GitHub, from a copy its workers cannot change. A scan that fails or stops halfway never counts as a pass, and you choose which scanners a change needs.</p>
+          </div>
+        </div>
+        <dl class="scanners">{scanners.map((x) => <div><dt>{x.name}</dt><dd>{x.finds}</dd></div>)}</dl>
+        <p class="lead">Then a security reviewer and a code reviewer read the change. Every finding they confirm is fixed, or gets a written reason.</p>
+
+        <div class="split part">
+          <div>
+            <h3>An SBOM for every repository</h3>
+            <p class="lead">When a JavaScript or Python dependency changes, Klyro generates a new SBOM: the full list of a repository’s packages and their versions. The pull request shows what came in, what moved and what left.</p>
+            <p class="lead">Download it from the web app, as CycloneDX or SPDX.</p>
+          </div>
+          <figure>
+            <div class="env">
+              <h4>Packages in this pull request</h4>
+              <dl>{packages.map((x) => <div><dt>{x.what}</dt><dd><code>{x.name}</code></dd></div>)}</dl>
+            </div>
+            <figcaption>Illustration with sample packages, not a screenshot.</figcaption>
+          </figure>
+        </div>
+
+        <div class="part">
+          <h3>Klyro’s own releases come with proof</h3>
+          <div class="four">{release.map((x) => <div><h4>{x.title}</h4><p>{x.text}</p></div>)}</div>
+          <p class="proof"><a href="/docs/cut-a-release/#check-a-release">Check a release yourself</a></p>
+        </div>
+      </div>
+    </section>
+
     <section class="yours">
       <div class="wrap">
         <h2>You stay the one who decides</h2>
@@ -120,7 +172,7 @@ const boardAlt =
       </div>
     </section>
 
-    <section id="security">
+    <section id="limits">
       <div class="wrap split start">
         <div>
           <h2>What the crew is not allowed to do</h2>
@@ -220,7 +272,7 @@ const boardAlt =
   .plan h3 { font-size: 21px; margin-bottom: 10px; }
   .plan ul { list-style: none; margin: 0 0 14px; padding: 0; }
   .plan li { padding: 10px 0; border-top: 1px solid var(--line); }
-  .plan li span, .idea figcaption, .secrets figcaption { color: var(--muted); }
+  .plan li span, .idea figcaption, .secrets figcaption, .scan figcaption { color: var(--muted); }
   .sign { display: inline-block; padding: 11px 16px; border-radius: 8px; background: var(--button); color: var(--on-button); font-weight: 650; }
 
   .board { background: linear-gradient(var(--bg) 0 340px, var(--brand) 340px); padding-top: 16px; }
@@ -230,17 +282,30 @@ const boardAlt =
   .board figcaption { color: #151515; }
   :global([data-theme="light"]) .dark, :global([data-theme="dark"]) .light { display: none; }
 
+  .scan h4 { margin: 0; }
+  .scan .first { margin-top: 4px; }
+  .scanners { margin: 48px 0 0; border-bottom: 2px solid var(--ink); }
+  .scanners div { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr)); gap: 4px 60px; align-items: center; padding: 20px 0; border-top: 2px solid var(--ink); }
+  .scanners dt { font-size: clamp(24px, 2.7vw, 36px); font-weight: 780; font-stretch: 108%; line-height: 1.1; }
+  .scanners dd { font-size: 18px; font-weight: 400; }
+  .part { margin-top: clamp(56px, 6vw, 84px); }
+  .part h3 { font-size: clamp(26px, 2.8vw, 36px); font-weight: 750; }
+  .part .four { margin-top: 28px; }
+  .part .four h4 { font-size: 21px; }
+  .proof { margin: 28px 0 0; font-weight: 600; }
+
   .yours { background: var(--night); color: #ffffff; }
   .four { margin-top: 40px; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 250px), 1fr)); gap: 32px; }
-  .four h3 { font-size: 24px; line-height: 1.15; }
-  .four p { margin: 8px 0 0; color: #d3d8dc; }
+  .four h3, .four h4 { font-size: 24px; line-height: 1.15; }
+  .four p { margin: 8px 0 0; }
+  .yours .four p { color: #d3d8dc; }
 
   .limits { list-style: none; margin: 0; padding: 0; font-size: clamp(21px, 2.3vw, 30px); font-weight: 700; line-height: 1.2; }
   .limits li { padding: 15px 0; border-bottom: 2px solid currentColor; }
   .limits li:last-child { border: 0; }
 
   .env { padding: 24px; border: 2px solid var(--ink); border-radius: 14px; background: var(--panel); }
-  .env h3 { font-size: 21px; }
+  .env h3, .env h4 { font-size: 21px; }
   .env div { border-color: var(--line); }
   .env dd { font-size: 16px; font-weight: 500; }
 
