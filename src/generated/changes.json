@@ -7,6 +7,13 @@
   "pull": 1156
  },
  {
+  "file": "changes/klyro-1104.md",
+  "type": "feature",
+  "text": "When a worker puts the placeholder of one of your secrets where it may not stand, such as in a request to another host, Klyro's egress proxy now records it beside stopping the request, and the track's manager is told, so it can check whether the worker follows injected instructions. Nothing changes for you yet: no session has a secret until a later update.",
+  "date": "2026-12-29",
+  "pull": 1149
+ },
+ {
   "file": "changes/klyro-1133.md",
   "type": "change",
   "text": "`.klyro/proof.json` takes an optional `notTests`: a list of globs for files that are no tests although `tests` matches them, such as suites your test command leaves out. Each entry can stand on a line of its own, so pull requests that add one seldom conflict. Settings without it work as before. Klyro's own repository uses it now.",
