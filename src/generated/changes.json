@@ -14,6 +14,13 @@
   "pull": 1058
  },
  {
+  "file": "changes/klyro-1045.md",
+  "type": "change",
+  "text": "Codex's short-lived files are now in Klyro's state folder, in `run/`, like Klyro's others, so a snapshot leaves them out. Two rare things change: when Klyro cannot make such a folder, a Codex ask or a run on a local model gives that as its reason, and a folder that cannot be removed no longer turns a good result into a failure.",
+  "date": "2026-12-29",
+  "pull": 1052
+ },
+ {
   "file": "changes/klyro-1042.md",
   "type": "feature",
   "text": "Every card on the Board now shows its issue's number and, when Klyro knows one, its pull request's: \"Issue #976\" and \"PR #978\", each with its own icon. You find the card of a pull request without opening any, on a phone too. The repository's name stands before a number only where it differs from the track's or the ticket's, and a Linear ticket shows its own key. The triage's cards show their pull request's number.",
