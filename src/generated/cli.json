@@ -235,6 +235,10 @@
     ],
     "options": [
      {
+      "flags": "--trusted",
+      "description": "of the comments, print only the failure reports of CI and those of the owner, and the number of the others; the title and the body are printed whoever wrote them (GitHub issues only)"
+     },
+     {
       "flags": "--json",
       "description": "print them as JSON"
      }
