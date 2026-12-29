@@ -252,6 +252,13 @@
   "pull": 1011
  },
  {
+  "file": "changes/klyro-849.md",
+  "type": "feature",
+  "text": "You can let Klyro merge the daily triage's pull requests by itself: turn on `selfImprovement.autoMerge`, under Daily triage in Settings. It is off by default. Klyro still asks about sensitive files, a fixed list of its own code, new dependencies and the label `klyro:ask-before-merge`, in `klyro-sh/klyro` about all but changelog entries and spec, and about every one while auto update follows `branch`. Each merge leaves a comment. Klyro sessions may no longer set this key, `selfImprovement.repo`, `sensitivePaths`, `github.checksApp`, `updates.auto` or `updates.channel`.",
+  "date": "2026-12-29",
+  "pull": 1010
+ },
+ {
   "file": "changes/klyro-1003.md",
   "type": "feature",
   "text": "Nothing changes for you yet. Klyro now has the settings it will start OpenCode with, and the code that reads its answer. Nothing uses them so far, and no real OpenCode has run them: they are the groundwork for the inbox's blind pick and the read-only helpers on OpenCode.",
