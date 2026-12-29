@@ -1704,7 +1704,7 @@
  },
  {
   "name": "klyro daily",
-  "description": "What the hourly job runs: today's snapshot, the triage, the weekly scorecard and the memory digest, each only when due",
+  "description": "What the hourly job runs: today's snapshot, the triage, the weekly scorecard, the release reminder and the memory digest, each only when due",
   "usage": "[options]",
   "args": [],
   "options": [],

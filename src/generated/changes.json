@@ -42,6 +42,13 @@
   "pull": 1086
  },
  {
+  "file": "changes/klyro-1074.md",
+  "type": "feature",
+  "text": "Klyro can remind you to cut a release. Set `releaseReminder.repo` to the repository you sign releases for, and the Inbox shows one item when 14 days have passed since the last signed release and something has merged, or as soon as a security fix has merged. `releaseReminder.afterDays` changes the 14 days, and \"Not now\" hides the item for a week. It is off by default. A changelog entry can now say `security: true`, for a fix that users should get without waiting.",
+  "date": "2026-12-29",
+  "pull": 1085
+ },
+ {
   "file": "changes/klyro-1073.md",
   "type": "change",
   "text": "A proof can be much shorter. A repo can name a command in `.klyro/proof.json` (`changedTests`) that runs only the test files a pull request changes. `klyro prove` then starts with those, and runs every test without the change only when they give no answer. Every test still has to pass at the head. Klyro's own repo uses it, and its proof now stops at the first failing test. A repo that sets nothing is proved as before.",
