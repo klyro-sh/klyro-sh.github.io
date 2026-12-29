@@ -1,5 +1,12 @@
 [
  {
+  "file": "changes/klyro-1073.md",
+  "type": "change",
+  "text": "A proof can be much shorter. A repo can name a command in `.klyro/proof.json` (`changedTests`) that runs only the test files a pull request changes. `klyro prove` then starts with those, and runs every test without the change only when they give no answer. Every test still has to pass at the head. Klyro's own repo uses it, and its proof now stops at the first failing test. A repo that sets nothing is proved as before.",
+  "date": "2026-12-29",
+  "pull": 1084
+ },
+ {
   "file": "changes/klyro-1036.md",
   "type": "feature",
   "text": "On Klyro's own repository, CI now also makes the proof of each pull request, that its tests fail without its change, and keeps the result with the run for 7 days. For now it is information only: workers still prove on your machine, and what a merge needs stays the same.",
