@@ -7,31 +7,42 @@ const crew = [
   { name: "Manager", job: "Writes each ticket’s brief and answers its workers." },
   { name: "Reviewers", job: "Check the brief, then the code and its security." },
   { name: "Worker", job: "Builds one ticket in its own sandboxed worktree." },
+  { name: "Lookout", job: "Finds why work is stuck and says what to do." },
+  { name: "Triage", job: "Fixes what slows the crew down in Klyro itself." },
   { name: "Runner", job: "Plain code. Claims ready tickets and starts workers." },
   { name: "Clerk", job: "Plain code. Follows CI and merges what your rules allow." },
   { name: "Janitor", job: "Plain code. Clears worktrees and finished branches." },
 ];
-const rows = [crew.slice(0, 3), crew.slice(3)];
+const rows = [crew.slice(0, 2), crew.slice(2, 5), crew.slice(5)];
 const yours = [
   { title: "A team with separate jobs", text: "The agent that writes a change never approves it." },
   { title: "Decisions, not endless chat", text: "Questions wait in one inbox with evidence, options and a recommendation." },
   { title: "Your machine and accounts", text: "Klyro runs on your Mac or Linux box, with your own AI sign-in." },
   { title: "One track, many repositories", text: "Backend, frontend and shared contracts land in the right order." },
+  { title: "Tests that prove the change", text: "Klyro runs a change’s tests without the change too, to see them fail." },
+  { title: "Told when it matters", text: "Your phone hears about decisions and failed checks, outside your quiet hours." },
+  { title: "A timeline for every ticket", text: "Sessions, checks, reviews, decisions and the merge, in one order." },
+  { title: "The cost of each change", text: "See the tokens behind every accepted change, failed attempts included." },
 ];
 const limits = ["Merge or approve its own work", "Push to your default branch", "See your API keys and credentials", "Answer a decision for you"];
 const mix = [
   { role: "Planning the track", ai: "Claude Code" },
   { role: "Reviewing the brief", ai: "Codex CLI" },
   { role: "Building the change", ai: "A local model in LM Studio" },
-  { role: "Reviewing the code", ai: "Gemini CLI" },
+  { role: "Reviewing the code", ai: "OpenCode" },
 ];
 const plan = [
   { ticket: "Export endpoint", where: "Backend repository" },
   { ticket: "Date range picker", where: "Frontend, after the endpoint" },
   { ticket: "Export guide", where: "Docs, after both" },
 ];
+const secrets = [
+  { name: "PAYMENTS_KEY", use: "Only to api.payments.example" },
+  { name: "MAPS_KEY", use: "Only to maps.example" },
+  { name: "DATABASE_URL", use: "Only in the psql command you approved" },
+];
 const boardAlt =
-  "Klyro’s Board with three demo tracks. Each row shows a track’s tickets under Up next, Building, In review and Shipped. One ticket, Add the export endpoint, needs you.";
+  "Klyro’s Board with three demo tracks. Each row shows a track’s tickets under Up next, Building, In review and Shipped, with issue and pull request numbers. One ticket, Add the export endpoint, needs you.";
 ---
 <Base
   hero
@@ -64,6 +75,7 @@ const boardAlt =
         <div>
           <h2>Start with an idea. End with an executable engineering track.</h2>
           <p class="lead">Tell the Track Author what you want to achieve. It reads your repositories, asks what is unclear, and drafts the tickets, their order and how each one is accepted. Nothing starts until you approve the exact version you read.</p>
+          <p class="lead">Plan in the web app, in the terminal or from another AI tool over MCP. Keep skills in your repository, and the plan follows your team’s conventions.</p>
         </div>
         <figure>
           <div class="studio">
@@ -93,7 +105,7 @@ const boardAlt =
           {["light", "dark"].map((theme) => (
             <picture class={theme}>
               <source media="(max-width: 700px)" srcset={`/board-${theme}-phone.webp`} width="780" height="1520" />
-              <img src={`/board-${theme}.webp`} alt={boardAlt} width="2480" height="1380" loading="lazy" />
+              <img src={`/board-${theme}.webp`} alt={boardAlt} width="2480" height="1720" loading="lazy" />
             </picture>
           ))}
           <figcaption>The Board in Klyro’s web app, with demo tracks.</figcaption>
@@ -119,11 +131,29 @@ const boardAlt =
       </div>
     </section>
 
+    <section class="secrets" id="secrets">
+      <div class="wrap split">
+        <div>
+          <h2>Let workers use API keys they never see</h2>
+          <p class="lead">Group secrets into environments, for a track or a repository. A worker gets a placeholder, and Klyro puts in the real value only on requests to the hosts you allowed.</p>
+          <p class="lead">Every new secret, host and command needs your passkey. When a worker lacks a key, it asks in your inbox.</p>
+        </div>
+        <figure>
+          <div class="env">
+            <h3>Staging environment</h3>
+            <dl>{secrets.map((x) => <div><dt><code>{x.name}</code></dt><dd>{x.use}</dd></div>)}</dl>
+          </div>
+          <figcaption>Illustration with sample names, not a screenshot.</figcaption>
+        </figure>
+      </div>
+    </section>
+
     <section class="runtimes" id="runtimes">
       <div class="wrap split">
         <div>
           <h2>Pick the AI behind each member of the crew</h2>
-          <p class="lead">Choose the AI and the model for each role. Run Claude Code, Codex CLI, Gemini CLI or a model on your own machine, and change your mind without changing how you work.</p>
+          <p class="lead">Choose the AI and the model for each role. Run Claude Code, Codex CLI, OpenCode or a model on your own machine, and change your mind without changing how you work.</p>
+          <p class="lead">Keep your tickets in GitHub Issues or Linear. Connect it all from the Settings page.</p>
         </div>
         <div>
           <h3>One possible mix</h3>
@@ -136,7 +166,7 @@ const boardAlt =
       <div class="wrap split start">
         <div>
           <h2>Put your engineering backlog to work</h2>
-          <p class="lead">Klyro is MIT licensed and built in the open, with Klyro.</p>
+          <p class="lead">Klyro is MIT licensed and built in the open, with Klyro. By default, it updates only to signed releases.</p>
           <a class="button" href="/docs/installation/">Get started</a>
         </div>
         <div>
@@ -176,7 +206,7 @@ const boardAlt =
   .crew ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; }
   .crew ul + ul { margin-top: 12px; }
   .crew li { flex: 0 0 248px; height: 284px; padding: 34px 24px; clip-path: polygon(50% 0, 100% 25%, 100% 75%, 50% 100%, 0 75%, 0 25%); display: flex; flex-direction: column; justify-content: center; gap: 6px; text-align: center; background: var(--cell-alt); color: var(--cell-alt-ink); }
-  .crew ul:first-of-type li:nth-child(even), .crew ul + ul li:nth-child(odd) { background: var(--cell); color: var(--cell-ink); }
+  .crew li:nth-child(odd) { background: var(--cell); color: var(--cell-ink); }
   .crew h3 { font-size: 23px; font-weight: 780; }
   .crew li p { margin: 0; font-size: 15px; line-height: 1.35; }
   .more { margin: 36px 0 0; text-align: center; font-weight: 600; }
@@ -190,7 +220,7 @@ const boardAlt =
   .plan h3 { font-size: 21px; margin-bottom: 10px; }
   .plan ul { list-style: none; margin: 0 0 14px; padding: 0; }
   .plan li { padding: 10px 0; border-top: 1px solid var(--line); }
-  .plan li span, .idea figcaption { color: var(--muted); }
+  .plan li span, .idea figcaption, .secrets figcaption { color: var(--muted); }
   .sign { display: inline-block; padding: 11px 16px; border-radius: 8px; background: var(--button); color: var(--on-button); font-weight: 650; }
 
   .board { background: linear-gradient(var(--bg) 0 340px, var(--brand) 340px); padding-top: 16px; }
@@ -209,6 +239,11 @@ const boardAlt =
   .limits li { padding: 15px 0; border-bottom: 2px solid currentColor; }
   .limits li:last-child { border: 0; }
 
+  .env { padding: 24px; border: 2px solid var(--ink); border-radius: 14px; background: var(--panel); }
+  .env h3 { font-size: 21px; }
+  .env div { border-color: var(--line); }
+  .env dd { font-size: 16px; font-weight: 500; }
+
   .runtimes { background: var(--soft); }
   .runtimes h3 { font-size: 18px; }
   dl { margin: 8px 0 0; }
@@ -218,6 +253,8 @@ const boardAlt =
   @media (max-width: 700px) {
     .crew li { flex: 1 0 100%; height: auto; min-height: 112px; padding: 18px 40px; clip-path: polygon(7% 0, 93% 0, 100% 50%, 93% 100%, 7% 100%, 0 50%); }
     .crew ul, .crew ul + ul { gap: 8px; }
+    .crew ul:last-of-type li:nth-child(odd) { background: var(--cell-alt); color: var(--cell-alt-ink); }
+    .crew ul:last-of-type li:nth-child(even) { background: var(--cell); color: var(--cell-ink); }
     .crew ul + ul { margin-top: 8px; }
     .board { background: linear-gradient(var(--bg) 0 460px, var(--brand) 460px); }
     .board picture { max-width: 390px; margin-inline: auto; }
