@@ -133,6 +133,13 @@
   "pull": 1051
  },
  {
+  "file": "changes/klyro-883.md",
+  "type": "change",
+  "text": "Every dropdown in the web app now has Klyro's own look, closed and open. The arrow has the same space around it as the text, a long choice is cut before it, and the list matches the rest of the site: a check mark shows what is chosen, and it opens upwards when there is no room below. The keys work as before: arrows, Home, End, Enter, Space, Escape, Tab and typing the start of a choice. On a phone the list is the same one, with rows a thumb can hit, in place of the phone's own picker.",
+  "date": "2026-12-29",
+  "pull": 1048
+ },
+ {
   "file": "changes/klyro-1030.md",
   "type": "change",
   "text": "Klyro's web server can now run an AI runtime's own sign-in for the page on your Mac, started only with your passkey and never over Tailscale. One sign-in runs at a time per runtime, it ends when its page closes or after 10 minutes, and nothing it shows is stored. No page has a button for it yet: until then, `klyro runtime sign-in` in a terminal works as before.",
