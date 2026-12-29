@@ -2844,7 +2844,7 @@
    },
    {
     "name": "klyro env show",
-    "description": "Show an environment's secrets with their hosts, never a value, and what it is bound to",
+    "description": "Show an environment's secrets with their hosts, never a value, its broker commands, and what it is bound to",
     "usage": "[options] <name>",
     "args": [
      {
@@ -2872,7 +2872,7 @@
    },
    {
     "name": "klyro env rm",
-    "description": "Remove an environment that nothing is bound to, or one secret from it; the secret's value stays stored",
+    "description": "Remove an environment that nothing is bound to, or one secret or broker command from it; a secret's value stays stored",
     "usage": "[options] <name> [secret]",
     "args": [
      {
@@ -2886,7 +2886,12 @@
       "required": false
      }
     ],
-    "options": [],
+    "options": [
+     {
+      "flags": "--command <command>",
+      "description": "remove this broker command from the environment instead"
+     }
+    ],
     "commands": []
    },
    {
