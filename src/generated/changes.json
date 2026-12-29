@@ -1,5 +1,12 @@
 [
  {
+  "file": "changes/klyro-1056.md",
+  "type": "feature",
+  "text": "An environment can now hold broker commands: a program with exact arguments that Klyro will later run for a worker with a stored secret, once your passkey signed it. Nothing runs one yet, and no page signs one yet. `klyro env show` lists an environment's commands, `klyro env rm <name> --command <command>` removes one, and removing a secret names the commands that still use it.",
+  "date": "2026-12-29",
+  "pull": 1062
+ },
+ {
   "file": "changes/review-reason.md",
   "type": "fix",
   "text": "`klyro change comments` now prints why the AI review keeps a finding that a worker contested. The review writes its reason into the finding's thread only the first time. When a later run keeps the finding for another reason, that reason stood only in a hidden part of the summary comment, so workers and managers took the finding for an old one and lost rounds on it.",
