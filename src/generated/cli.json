@@ -2589,7 +2589,7 @@
   "commands": [
    {
     "name": "klyro decision post",
-    "description": "Post a decision from a JSON file (see the klyro:decision-brief skill); prints its id, or `Not asked:` when a gate the owner set lets the track's manager decide it",
+    "description": "Post a decision from a JSON file (see the klyro:decision-brief skill); prints its id, or `Not asked:` when a gate the owner set lets the track's manager decide it; warns when a command for the owner seems to be unmarked",
     "usage": "[options]",
     "args": [],
     "options": [
