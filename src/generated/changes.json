@@ -14,6 +14,13 @@
   "pull": 1083
  },
  {
+  "file": "changes/klyro-1065.md",
+  "type": "feature",
+  "text": "Nothing changes for you yet. The sandbox Klyro supplies can now run a server and the program that asks it together, in one sandbox, and ends both when either ends. Nothing uses it so far: OpenCode needs it, since it answers through a server of its own.",
+  "date": "2026-12-29",
+  "pull": 1070
+ },
+ {
   "file": "changes/klyro-1056.md",
   "type": "feature",
   "text": "An environment can now hold broker commands: a program with exact arguments that Klyro will later run for a worker with a stored secret, once your passkey signed it. Nothing runs one yet, and no page signs one yet. `klyro env show` lists an environment's commands, `klyro env rm <name> --command <command>` removes one, and removing a secret names the commands that still use it.",
