@@ -1,5 +1,12 @@
 [
  {
+  "file": "changes/klyro-1166.md",
+  "type": "fix",
+  "text": "Klyro's `main` branch passes its own full check again, after changes that were each green alone broke it together. Nothing changes for you.",
+  "date": "2026-12-29",
+  "pull": 1170
+ },
+ {
   "file": "changes/klyro-1152.md",
   "type": "change",
   "text": "In a Klyro session, only a track's manager can now start a worker, and only for a ticket of its own track. Before, any session could start one on any track, which will matter once a track decides which secrets its workers can use. You can still start a worker for any ticket on any track, in a terminal or on the page.",
