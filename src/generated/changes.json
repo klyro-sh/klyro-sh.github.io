@@ -35,6 +35,13 @@
   "pull": 1135
  },
  {
+  "file": "changes/klyro-1020.md",
+  "type": "feature",
+  "text": "A `track-author` session is now refused what it may not run in two more places, before Klyro can start one. Klyro's command line refuses it every command but `klyro recall`, and the guard refuses it those commands and `gh`, also behind a wrapper such as `sh -c`. It asks you in its own conversation, never in the decision inbox, and it has a first, short skill, which Settings > Roles shows. Nothing changes for your managers, workers and triage sessions.",
+  "date": "2026-12-29",
+  "pull": 1134
+ },
+ {
   "file": "changes/fix-settings-focus-outline.md",
   "type": "fix",
   "text": "Settings no longer draws a thick black rectangle around a setting when you click or change it.\nThe field you use still shows its own outline.\nA setting you open from a link or the search is outlined until you use it or move on.",
