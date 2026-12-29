@@ -56,6 +56,13 @@
   "pull": 1025
  },
  {
+  "file": "changes/klyro-856.md",
+  "type": "feature",
+  "text": "When CI fails on `main` of the Klyro repository, Klyro now gives the failure to a triage session, whichever tracks are open. Before, it waited on one fixed track, and nobody saw it once that track was closed. This happens only on a machine whose owner may push to that repository, and only with `selfImprovement.fixes` set to `prs`. One failure gets at most 3 tries, and at most 3 sessions start for failures in a day. When nobody works on a failure, your Inbox says so and why. `klyro ticket text --trusted` prints only CI's failure reports and your own comments.",
+  "date": "2026-12-29",
+  "pull": 1011
+ },
+ {
   "file": "changes/klyro-1003.md",
   "type": "feature",
   "text": "Nothing changes for you yet. Klyro now has the settings it will start OpenCode with, and the code that reads its answer. Nothing uses them so far, and no real OpenCode has run them: they are the groundwork for the inbox's blind pick and the read-only helpers on OpenCode.",
