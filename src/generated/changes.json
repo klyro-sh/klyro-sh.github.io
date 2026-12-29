@@ -14,6 +14,13 @@
   "pull": 1051
  },
  {
+  "file": "changes/klyro-1019.md",
+  "type": "fix",
+  "text": "Nothing changes for you yet. In the sandbox Klyro supplies, a program on macOS can no longer read the environment or the arguments of your other programs, where tokens often are. On Linux it never could. Nothing uses this sandbox so far.",
+  "date": "2026-12-29",
+  "pull": 1025
+ },
+ {
   "file": "changes/klyro-1003.md",
   "type": "feature",
   "text": "Nothing changes for you yet. Klyro now has the settings it will start OpenCode with, and the code that reads its answer. Nothing uses them so far, and no real OpenCode has run them: they are the groundwork for the inbox's blind pick and the read-only helpers on OpenCode.",
