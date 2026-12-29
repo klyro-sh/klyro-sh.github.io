@@ -56,6 +56,13 @@
   "pull": 1158
  },
  {
+  "file": "changes/klyro-1151.md",
+  "type": "change",
+  "text": "A stored secret whose variable is `DENO_CERT` no longer counts: give it another variable and sign it again. Klyro needs that name, since the tools of a worker that gets secrets will trust the certificate of its session through it and seven others, such as `NODE_EXTRA_CA_CERTS` and `SSL_CERT_FILE`. Nothing else changes for you yet: no session gets a secret until a later update.",
+  "date": "2026-12-30",
+  "pull": 1155
+ },
+ {
   "file": "changes/klyro-1146.md",
   "type": "change",
   "text": "Every session is now kept from reading the files that hold other sessions' egress proxy tokens, also in the folder `CLAUDE_CONFIG_DIR` names, and from changing the proxy's certificate files. Through the proxy a worker reaches no port from 26000 to 26999 of this machine, even when `sessions.network.allow` names it, so a server of yours there needs another port. The rules change every session's settings: a session started before the update is started again rather than restored.",
