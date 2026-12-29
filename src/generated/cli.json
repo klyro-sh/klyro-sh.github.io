@@ -2469,6 +2469,114 @@
   ]
  },
  {
+  "name": "klyro push",
+  "description": "Keep your own Apple and Google keys for push notifications to your phones; nothing is sent yet",
+  "usage": "[options] [command]",
+  "args": [],
+  "options": [],
+  "commands": [
+   {
+    "name": "klyro push setup",
+    "description": "Check a key and keep it in the secret store, in the place of the one before",
+    "usage": "[options] [command]",
+    "args": [],
+    "options": [],
+    "commands": [
+     {
+      "name": "klyro push setup apple",
+      "description": "Set the Apple push key (APNs), from the .p8 file you downloaded",
+      "usage": "[options] <file.p8>",
+      "args": [
+       {
+        "name": "file.p8",
+        "description": "the file with the key",
+        "required": true
+       }
+      ],
+      "options": [
+       {
+        "flags": "--key-id <id>",
+        "description": "the key's id, 10 characters"
+       },
+       {
+        "flags": "--team-id <id>",
+        "description": "your team's id, 10 characters"
+       },
+       {
+        "flags": "--environment <name>",
+        "description": "what the key is for: production, sandbox or both"
+       },
+       {
+        "flags": "--topic <bundle id>",
+        "description": "the app's bundle id",
+        "default": "sh.klyro.app"
+       }
+      ],
+      "commands": []
+     },
+     {
+      "name": "klyro push setup google",
+      "description": "Set the Google push key (FCM), from the JSON file of a service account",
+      "usage": "[options] <service-account.json>",
+      "args": [
+       {
+        "name": "service-account.json",
+        "description": "the file with the key",
+        "required": true
+       }
+      ],
+      "options": [],
+      "commands": []
+     }
+    ]
+   },
+   {
+    "name": "klyro push status",
+    "description": "Say which push keys are set, with their public parts; a key is never shown",
+    "usage": "[options]",
+    "args": [],
+    "options": [
+     {
+      "flags": "--json",
+      "description": "print it as JSON"
+     }
+    ],
+    "commands": []
+   },
+   {
+    "name": "klyro push remove",
+    "description": "Remove a push key from the secret store",
+    "usage": "[options] [command]",
+    "args": [],
+    "options": [],
+    "commands": [
+     {
+      "name": "klyro push remove apple",
+      "description": "Remove the Apple push key of one environment, or of both",
+      "usage": "[options]",
+      "args": [],
+      "options": [
+       {
+        "flags": "--environment <name>",
+        "description": "production, sandbox or both",
+        "default": "both"
+       }
+      ],
+      "commands": []
+     },
+     {
+      "name": "klyro push remove google",
+      "description": "Remove the Google push key",
+      "usage": "[options]",
+      "args": [],
+      "options": [],
+      "commands": []
+     }
+    ]
+   }
+  ]
+ },
+ {
   "name": "klyro decision",
   "description": "Ask the owner in the decision inbox, and read the answers",
   "usage": "[options] [command]",
