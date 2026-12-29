@@ -49,6 +49,13 @@
   "pull": 1070
  },
  {
+  "file": "changes/klyro-796.md",
+  "type": "change",
+  "text": "Pull requests should lose an answered merge question to a conflict less often. `AGENTS.md` now holds one sentence per line and one line per file in its repository map, and the cryptography policy lists each algorithm's files one per line, so two pull requests conflict there only when they change neighbouring lines. `./zuke reflow` puts the sentences of `AGENTS.md` right. `SPEC.md` follows in its own pull request.",
+  "date": "2026-12-29",
+  "pull": 1069
+ },
+ {
   "file": "changes/klyro-1041.md",
   "type": "change",
   "text": "On the Board a ticket on hold whose pull request is open and not a draft now stands in \"In review\", after the others, with its pull request's number, on a phone too. Before, it was only a number in \"5 on hold\". A held ticket with open blockers says \"On hold, waits for other tickets\", and the open ticket names them.",
