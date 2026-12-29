@@ -268,7 +268,7 @@
   "default": "claude-code: Claude Code, as runtimes.claude-code configures it.",
   "risk": "high",
   "confirm": {
-   "text": "Every new session and blind pick that names no runtime will run this runtime's program. A codex runtime runs only the worker's sessions, as a preview: no real Codex has run a worker, and what it reads goes to your Codex provider. It starts only with sessions.worker.allowPreviewRuntime on. Change it?"
+   "text": "Every new session and blind pick that names no runtime will run this runtime's program. A codex runtime runs only the worker's sessions, as a preview: no real Codex has run a worker, and what it reads goes to your Codex provider, or to the server of the runtime's localModel. It starts only with sessions.worker.allowPreviewRuntime on. Change it?"
   },
   "takesEffect": "next-session",
   "source": "src/runtimes/index.ts",
@@ -285,8 +285,8 @@
  {
   "key": "runtimes",
   "title": "Runtimes",
-  "what": "The AI runtimes Klyro may run, by id, such as { \"claude-code\": { \"kind\": \"claude-code\", \"command\": \"/opt/claude\" } }. Each has a kind (claude-code, codex, or local-pi for a model on this machine) and that kind's settings. A local-pi runtime takes only local, its server and model, and answers one-shot prompts: klyro local-ask and the blind pick. A codex runtime takes command and, for a model on this machine, localModel. It answers the blind pick and runs a read-only helper bound to it. Without localModel it can also run a worker, as a preview: no real Codex has run a worker. The id claude-code exists without an entry, with Claude Code's defaults.",
-  "when": "Under Runtimes in Safety, change how Claude Code runs, or add a runtime: a second install under another id, Codex for the blind pick or a reviewer, or a local model. Only klyro config set runtimes in a terminal sets them all at once.",
+  "what": "The AI runtimes Klyro may run, by id, such as { \"claude-code\": { \"kind\": \"claude-code\", \"command\": \"/opt/claude\" } }. Each has a kind (claude-code, codex, or local-pi for a model on this machine) and that kind's settings. A local-pi runtime takes only local, its server and model, and answers one-shot prompts: klyro local-ask and the blind pick. A codex runtime takes command and, for a model on this machine, localModel. It answers the blind pick and runs a read-only helper bound to it. It can also run a worker, as a preview: no real Codex has run a worker. The id claude-code exists without an entry, with Claude Code's defaults.",
+  "when": "Under Runtimes in Safety, change how Claude Code runs, or add a runtime: a second install under another id, Codex for the blind pick, a reviewer or a worker, or a local model. Only klyro config set runtimes in a terminal sets them all at once.",
   "default": "{}: only claude-code, with its defaults.",
   "risk": "high",
   "confirm": {
@@ -662,7 +662,7 @@
   "default": "null: defaultRuntime.",
   "risk": "high",
   "confirm": {
-   "text": "New worker sessions will run on this runtime's program and settings. On Codex CLI this is a preview: no real Codex has run a worker, and what the worker reads, the code and the ticket's text included, goes to your Codex provider. It starts only with sessions.worker.allowPreviewRuntime on. Change it?"
+   "text": "New worker sessions will run on this runtime's program and settings. On Codex CLI this is a preview: no real Codex has run a worker, and what the worker reads, the code and the ticket's text included, goes to your Codex provider, or to the server of the runtime's localModel. It starts only with sessions.worker.allowPreviewRuntime on. Change it?"
   },
   "takesEffect": "next-session",
   "source": "src/runtimes/index.ts",

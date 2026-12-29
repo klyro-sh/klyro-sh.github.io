@@ -38,4 +38,4 @@ Start the server, run `klyro doctor`, then ask:
 printf '%s\n' 'Summarize this test failure ...' | klyro local-ask flint
 ```
 
-`inbox.blindPickRuntime` can name such a runtime too. Sessions and helper agents cannot run on one; Codex CLI can run a read-only helper on a [model on your own machine](/docs/runtimes/codex/#use-a-model-on-your-own-machine). [docs/runtimes/local-pi.md](/docs/runtimes/local-pi/) has the setup, the limits and what each error means.
+`inbox.blindPickRuntime` can name such a runtime too. Sessions and helper agents cannot run on one; Codex CLI can run a read-only helper and, as a preview, a worker on a [model on your own machine](/docs/runtimes/codex/#use-a-model-on-your-own-machine). [docs/runtimes/local-pi.md](/docs/runtimes/local-pi/) has the setup, the limits and what each error means.
