@@ -42,6 +42,13 @@
   "pull": 1089
  },
  {
+  "file": "changes/klyro-1037.md",
+  "type": "change",
+  "text": "A repo can now say that its proof, that a pull request's tests fail without its change, is made in CI: `ci` in `.klyro/proof.json`. Workers of such a repo run no proof on your machine. They take the result from the pull request's CI run and report it as before. Klyro's own repo uses this, so its workers no longer wait in line for hours to prove a change on your Mac. `klyro prove --here` still runs a proof on the machine when CI cannot make one. Every other repo is proved as before.",
+  "date": "2026-12-29",
+  "pull": 1088
+ },
+ {
   "file": "changes/klyro-865.md",
   "type": "change",
   "text": "Klyro now updates to signed releases by default: `klyro update`, System > Updates, auto update and doctor follow the newest release its owner signed, not each commit of `main`. An install past the newest release stays where it is and says so until the next one. To follow the branch as before, where Klyro checks no signatures, run `klyro config set updates.channel branch`. An install that already names a channel keeps it.",
