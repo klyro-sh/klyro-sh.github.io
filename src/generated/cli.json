@@ -2931,7 +2931,7 @@
  },
  {
   "name": "klyro verify",
-  "description": "Check this install: the dependencies match package-lock.json and their registry signatures verify; may download tarballs",
+  "description": "Check this install: the dependencies match package-lock.json, their registry signatures verify, and the clone is a signed release; uses the network",
   "usage": "[options]",
   "args": [],
   "options": [

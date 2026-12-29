@@ -7,6 +7,20 @@
   "pull": 1096
  },
  {
+  "file": "changes/klyro-1091.md",
+  "type": "feature",
+  "text": "`klyro verify` now also checks that your install is a signed Klyro release: the tag's signature, that no file changed, and that `dist/` was built from that commit. It shows the signer's key fingerprint, so you can compare it with one you got another way. If you follow the branch, the check is skipped. An install past the newest release fails this check until the next one, and shows in `klyro doctor` and System > Health as a warning. Your last result reads as not known to fit until you run it again.",
+  "date": "2026-12-29",
+  "pull": 1093
+ },
+ {
+  "file": "changes/klyro-1008.md",
+  "type": "feature",
+  "text": "When CI fails on `main`, the issue it files, and each comment it adds for a later failure, now name the test files that failed under each job. So you and the triage see at once whether a failure is a new one. Only names of the repository's own test files get in, never other text of a log.",
+  "date": "2026-12-29",
+  "pull": 1090
+ },
+ {
   "file": "changes/klyro-865.md",
   "type": "change",
   "text": "Klyro now updates to signed releases by default: `klyro update`, System > Updates, auto update and doctor follow the newest release its owner signed, not each commit of `main`. An install past the newest release stays where it is and says so until the next one. To follow the branch as before, where Klyro checks no signatures, run `klyro config set updates.channel branch`. An install that already names a channel keeps it.",
@@ -91,6 +105,13 @@
   "pull": 1058
  },
  {
+  "file": "changes/klyro-975.md",
+  "type": "feature",
+  "text": "Klyro's egress proxy can now put a secret into a worker's HTTPS request on its way out, so that a worker can use an API key it never sees: only in the secret's own header, only for its hosts, and only once the host's certificate is verified. Nothing changes for you yet: no session gives the proxy a secret until a later update.",
+  "date": "2026-12-29",
+  "pull": 1055
+ },
+ {
   "file": "changes/klyro-1050.md",
   "type": "feature",
   "text": "`klyro stats --cost` and the scorecard's \"Token cost\" section now show how large the context of your managers', workers' and triage's requests is, how often their sessions compact, and the context before and after. The table by runtime and model also weighs the tokens: cached input counts for less than new input and output for more, by the ratios of Anthropic's price list, with the cached share and the weighted spend per merged ticket. These are ratios, not prices.",
@@ -126,11 +147,25 @@
   "pull": 1046
  },
  {
+  "file": "changes/klyro-956.md",
+  "type": "feature",
+  "text": "The page's server can now list your Linear teams, test a team with a repo, and connect or disconnect Linear in one save, signed with your passkey over exactly what you were shown. The Settings page does not use it yet: until it does, connect Linear with `klyro linear connect`. It works only on the Mac's own page, never over Tailscale.",
+  "date": "2026-12-29",
+  "pull": 1044
+ },
+ {
   "file": "changes/klyro-1032.md",
   "type": "feature",
   "text": "Klyro can now keep a record of publishing a draft: which issues and links it began to make, which are done, and where a stopped run has to go on. A draft counts as published only when every step is done, takes no new revision once the first step began, and can be abandoned until its track is registered. This is groundwork for publishing drafts: nothing publishes one yet.",
   "date": "2026-12-29",
   "pull": 1040
+ },
+ {
+  "file": "changes/klyro-813.md",
+  "type": "feature",
+  "text": "What a `track-author` session may reach is now fixed, before Klyro can start one. It runs only in the sandbox: with `sessions.sandbox.enabled` off, or on a machine without a sandbox, it will refuse to start, whatever `sessions.sandbox.whenUnavailable` says. It gets no network host, no web tools and no connectors, and the hosts and folders you added for workers do not apply to it. Deny patterns stop its usual calls of `gh` and of every `klyro` command but `klyro recall`; they are a seatbelt, and the sandbox is the barrier. Your other sessions keep their settings.",
+  "date": "2026-12-29",
+  "pull": 1027
  },
  {
   "file": "changes/klyro-1019.md",
