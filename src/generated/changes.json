@@ -28,6 +28,13 @@
   "pull": 1070
  },
  {
+  "file": "changes/klyro-1041.md",
+  "type": "change",
+  "text": "On the Board a ticket on hold whose pull request is open and not a draft now stands in \"In review\", after the others, with its pull request's number, on a phone too. Before, it was only a number in \"5 on hold\". A held ticket with open blockers says \"On hold, waits for other tickets\", and the open ticket names them.",
+  "date": "2026-12-29",
+  "pull": 1067
+ },
+ {
   "file": "changes/klyro-1056.md",
   "type": "feature",
   "text": "An environment can now hold broker commands: a program with exact arguments that Klyro will later run for a worker with a stored secret, once your passkey signed it. Nothing runs one yet, and no page signs one yet. `klyro env show` lists an environment's commands, `klyro env rm <name> --command <command>` removes one, and removing a secret names the commands that still use it.",
