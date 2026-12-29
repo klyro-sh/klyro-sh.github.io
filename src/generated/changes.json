@@ -1,5 +1,12 @@
 [
  {
+  "file": "changes/klyro-1101.md",
+  "type": "feature",
+  "text": "`klyro verify` now also compares your build with the one the release published. It downloads the release's list of file hashes from GitHub with `gh`, checks that Klyro's release workflow made it, and compares every file in `dist/`. Your install builds `dist/` itself, so a difference prints `warn build:` and is a reason to look, not proof of a change. The check fails only when it cannot be made. `klyro doctor` and System > Health say when the build differs.",
+  "date": "2026-12-29",
+  "pull": 1143
+ },
+ {
   "file": "changes/klyro-944.md",
   "type": "feature",
   "text": "Settings > General > Providers has a new row, \"Linear connection\": pick a Linear team and a repo, test them, and save the team mapping and the tracker together with one passkey signature. No team UUID to look up. Before you save, it says what is replaced and which tracks stop. \"Disconnect\" turns Linear off again and keeps the mapping and the key. It works on Klyro's Mac only. \"Add a track\" on the Board now says how to name a Linear issue.",
