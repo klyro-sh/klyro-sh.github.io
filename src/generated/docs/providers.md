@@ -6,11 +6,11 @@ source: "README.md"
 ---
 Klyro reaches the outside world through three kinds of provider, each behind its own interface. The pipeline, the decision inbox and the safety rules are Klyro's own; a provider plugs in underneath them.
 
-The interfaces are in place, and the list of implementations is still short. GitHub Issues is the default tracker, and Linear an optional one. GitHub is the only code host today. Claude Code runs the sessions by default; Codex CLI can answer the decision inbox's blind pick, run a read-only helper agent, such as the code reviewer, and, as a preview no real Codex has run, run workers. A local model can answer one-shot prompts.
+The interfaces are in place, and the list of implementations is still short. GitHub Issues is the default tracker, and Linear an optional one. GitHub is the only code host today. Claude Code runs the sessions by default; Codex CLI can answer the decision inbox's blind pick, run a read-only helper agent, such as the code reviewer, and, as a preview no real Codex has run, run workers. A local model can answer one-shot prompts. OpenCode can answer the blind pick with your own API key; no real OpenCode has run it.
 
 | Provider | What it does | Ships today | Add one |
 | --- | --- | --- | --- |
-| AI runtime | Runs the sessions, their helper agents and one-shot model calls. | [Claude Code](/docs/runtimes/claude-code/), [Codex CLI](/docs/runtimes/codex/) for the blind pick, read-only helpers and, as a preview, workers (all three also on a local model), and [Local Pi](/docs/runtimes/local-pi/) for one-shot prompts | [docs/runtimes.md](/docs/add-a-runtime/) |
+| AI runtime | Runs the sessions, their helper agents and one-shot model calls. | [Claude Code](/docs/runtimes/claude-code/), [Codex CLI](/docs/runtimes/codex/) for the blind pick, read-only helpers and, as a preview, workers (all three also on a local model), [Local Pi](/docs/runtimes/local-pi/) for one-shot prompts, and [OpenCode](/docs/runtimes/opencode/) for the blind pick with your own API key | [docs/runtimes.md](/docs/add-a-runtime/) |
 | Tracker | Holds the tracks and their tickets. | GitHub Issues (default), [Linear](/docs/providers/#linear-tracker-adapter) (optional) | [docs/providers.md](/docs/add-a-provider/) |
 | Code host | Holds the branches, changes, checks and reviews. | GitHub | [docs/providers.md](/docs/add-a-provider/) |
 
