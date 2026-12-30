@@ -2905,7 +2905,7 @@
  },
  {
   "name": "klyro secret",
-  "description": "Store, list and remove API keys, encrypted; rotate the key that opens them, and see their misuses",
+  "description": "Store, list and remove API keys, encrypted; look for them in a repository's history, rotate the key that opens them, and see their misuses",
   "usage": "[options] [command]",
   "args": [],
   "options": [],
@@ -2939,6 +2939,20 @@
     "args": [
      {
       "name": "name",
+      "description": "",
+      "required": false
+     }
+    ],
+    "options": [],
+    "commands": []
+   },
+   {
+    "name": "klyro secret search",
+    "description": "Look for every stored value in the whole history of a GitHub repository: its branches, tags and pull requests; changes nothing there",
+    "usage": "<owner/repo>",
+    "args": [
+     {
+      "name": "repo",
       "description": "",
       "required": false
      }
