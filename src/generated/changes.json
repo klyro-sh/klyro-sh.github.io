@@ -28,6 +28,13 @@
   "pull": 1232
  },
  {
+  "file": "changes/klyro-1200.md",
+  "type": "feature",
+  "text": "`klyro doctor` and System > Health have two new checks. Secret store says whether your stored secrets can be opened, and fails when they cannot, since Klyro then sends nothing to GitHub or Linear. Egress proxy says whether the proxy answers for each session that uses it, and whether the certificate of a session with secrets is valid and limited to that session's hosts. Each failure says what to do.",
+  "date": "2026-12-30",
+  "pull": 1231
+ },
+ {
   "file": "changes/klyro-1213.md",
   "type": "feature",
   "text": "When a ticket is added with `klyro ticket add` to a track that Klyro published from a draft, the issue now says so at its top: who added it (the track's manager, another Klyro session or you), after which draft and revision, and that it is not part of what you approved. A manager may add such a ticket without asking you only inside the scope you approved. Tracks without a draft work as before.",
