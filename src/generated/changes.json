@@ -182,6 +182,13 @@
   "pull": 1190
  },
  {
+  "file": "changes/klyro-1186.md",
+  "type": "fix",
+  "text": "Klyro now compares folders by one rule when it looks for a program to start.",
+  "date": "2026-12-30",
+  "pull": 1189
+ },
+ {
   "file": "changes/klyro-704.md",
   "type": "feature",
   "text": "`klyro draft publish <draft>` publishes an approved draft as a track, from your terminal. It asks first when a repository is public or Klyro cannot tell who can read it, prints each issue as it opens, and goes on where an earlier run stopped. At the end it offers to start the track's manager, and never starts it unasked. `--dry-run` shows every issue it would open and sends nothing. Nothing makes a draft yet, so you will notice nothing until the next updates.",
