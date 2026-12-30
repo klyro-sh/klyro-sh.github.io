@@ -1267,6 +1267,10 @@
      {
       "flags": "--acceptance",
       "description": "print only the acceptance items, one `<n>: <item>` line each, to copy into a result's acceptance list"
+     },
+     {
+      "flags": "--plan",
+      "description": "print the plan the owner approved for the ticket in place of its brief, when Klyro published the ticket's track from a draft"
      }
     ],
     "commands": []
