@@ -1,5 +1,12 @@
 [
  {
+  "file": "changes/klyro-327.md",
+  "type": "feature",
+  "text": "A worker on Claude Code can use the secrets of an environment without seeing them: bind the environment to its track or repo on the Environments page and turn on `sessions.network.egressProxy`. Klyro does not tell the worker which secrets it has yet. While a session has secrets, no worker starts whose network does not go through Klyro's proxy, and the other way round the worker starts without secrets and Klyro says why. Nothing changes for you if no environment is bound to a track or repo.",
+  "date": "2026-12-30",
+  "pull": 1184
+ },
+ {
   "file": "changes/klyro-1075.md",
   "type": "feature",
   "text": "The Inbox item that a release is due now also says what the release would bring: the changelog entries merged since the last one, security fixes first, and which version to use. It says whether `package.json` on `main` already has that version, and when the highest tag is in Klyro's clone but not on GitHub. The reminder stays off until you set `releaseReminder.repo`.",
