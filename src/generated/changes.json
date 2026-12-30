@@ -1,5 +1,12 @@
 [
  {
+  "file": "changes/klyro-1224.md",
+  "type": "feature",
+  "text": "With CVE Lite CLI installed, Klyro now keeps an SBOM, the list of packages, of the current code too: once a scan made one for a repo, the hourly job makes a new one whenever a lockfile changes on the repo's default branch. JavaScript lockfiles are read offline. A Python one is not read again: its packages come from the scan of the pull request that changed it, so this job sends no package name out. The job also removes SBOMs older than 30 days, but never the current one.",
+  "date": "2026-12-30",
+  "pull": 1238
+ },
+ {
   "file": "changes/klyro-1213.md",
   "type": "feature",
   "text": "When a ticket is added with `klyro ticket add` to a track that Klyro published from a draft, the issue now says so at its top: who added it (the track's manager, another Klyro session or you), after which draft and revision, and that it is not part of what you approved. A manager may add such a ticket without asking you only inside the scope you approved. Tracks without a draft work as before.",
