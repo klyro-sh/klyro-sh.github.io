@@ -35,6 +35,13 @@
   "pull": 1231
  },
  {
+  "file": "changes/klyro-1195.md",
+  "type": "feature",
+  "text": "When someone else changes the approved section of a ticket that Klyro published from a draft, or Klyro cannot tell who did, Klyro now asks you in the Inbox and shows every changed line. A yes signed with your passkey lets the ticket be claimed with exactly that text; \"Leave the ticket unclaimed\" holds it. Klyro takes the question back when the section changes again. On Linear this is the first way to approve such a change.",
+  "date": "2026-12-30",
+  "pull": 1230
+ },
+ {
   "file": "changes/klyro-1213.md",
   "type": "feature",
   "text": "When a ticket is added with `klyro ticket add` to a track that Klyro published from a draft, the issue now says so at its top: who added it (the track's manager, another Klyro session or you), after which draft and revision, and that it is not part of what you approved. A manager may add such a ticket without asking you only inside the scope you approved. Tracks without a draft work as before.",
