@@ -3080,6 +3080,33 @@
      }
     ],
     "commands": []
+   },
+   {
+    "name": "klyro draft changes",
+    "description": "List the edits of approved sections made with your login that you have not settled yet",
+    "usage": "[options]",
+    "args": [],
+    "options": [],
+    "commands": []
+   },
+   {
+    "name": "klyro draft settle",
+    "description": "Settle one of those edits, once it was yours or you dealt with it; it approves nothing",
+    "usage": "[options] <draft> <number>",
+    "args": [
+     {
+      "name": "draft",
+      "description": "",
+      "required": true
+     },
+     {
+      "name": "number",
+      "description": "the number `klyro draft changes` prints",
+      "required": true
+     }
+    ],
+    "options": [],
+    "commands": []
    }
   ]
  },

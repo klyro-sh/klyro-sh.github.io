@@ -35,6 +35,13 @@
   "pull": 1222
  },
  {
+  "file": "changes/klyro-1212.md",
+  "type": "feature",
+  "text": "When the part of a ticket you approved is edited with your GitHub login, the Inbox now shows it until you settle it. Such an edit counts as your approval, and a manager writes with your login too, so check that the edits were yours. If one was not, stop the ticket's worker, put the approved text back, and settle the item then. In a terminal, `klyro draft changes` lists these edits and `klyro draft settle` settles one. Edits recorded before this update show too.",
+  "date": "2026-12-30",
+  "pull": 1221
+ },
+ {
   "file": "changes/klyro-1111.md",
   "type": "change",
   "text": "A card on the Board, and a track's manager line, say only what the session does and for how long, such as \"Waiting on manager 5 min\". The whole question, prompt or error stands in the open ticket. In the Inbox, the item of a manager or of the triage session shows at most 200 characters of it, cut at the end of a word.",
