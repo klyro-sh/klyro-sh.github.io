@@ -1,5 +1,12 @@
 [
  {
+  "file": "changes/klyro-1199.md",
+  "type": "fix",
+  "text": "Two of Klyro's own tests of the egress proxy no longer fail now and then on a slow disk. Nothing changes for you.",
+  "date": "2026-12-30",
+  "pull": 1203
+ },
+ {
   "file": "changes/klyro-328.md",
   "type": "feature",
   "text": "A worker with an environment now learns which secrets it has: each has a variable with a placeholder in the worker's shell, and `klyro worker secrets` lists the names, headers and hosts, never a value. Workers send a placeholder as it is, and ask their manager when a secret is missing or refused. More variable names are refused for a secret, those a shell keeps for itself, such as `UID` or `SECONDS`: an entry you already signed with one no longer counts, so sign it again with another variable. Nothing changes for you if no environment is bound to a track or repo.",
