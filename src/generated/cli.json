@@ -2192,7 +2192,7 @@
   "commands": [
    {
     "name": "klyro check scan",
-    "description": "Run the installed scanners (gitleaks, osv-scanner, semgrep) on what this branch changes since its base, and look in its commits for values of the secret store; no model runs",
+    "description": "Run the installed scanners (gitleaks, osv-scanner, semgrep, cve-lite) on what this branch changes since its base, and look in its commits for values of the secret store; no model runs",
     "usage": "[options]",
     "args": [],
     "options": [
