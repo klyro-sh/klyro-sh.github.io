@@ -119,6 +119,13 @@
   "pull": 1215
  },
  {
+  "file": "changes/klyro-1076.md",
+  "type": "feature",
+  "text": "Klyro can open the pull request that sets the version of a release that is due. Turn on `releaseReminder.versionPullRequest` in Settings > Housekeeping; it is off by default, and the page asks for your passkey. The hourly job then opens it from a new branch with your sign-in, and the Inbox item links to it. It changes only the version in `package.json` and `package-lock.json` and adds a changelog entry. You still merge it, and sign and push the tag.",
+  "date": "2026-12-30",
+  "pull": 1214
+ },
+ {
   "file": "changes/klyro-1191.md",
   "type": "feature",
   "text": "A ticket's brief can now name the secrets its worker needs, with a line such as `secrets: openai, stripe`: names only, never a value. Klyro does not let such a ticket become ready while its worker would not get one of them, and tells the manager which one is missing, does not count or has no value stored, so you are asked before the work starts instead of halfway through. Briefs without the line work as before.",
