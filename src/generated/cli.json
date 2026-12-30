@@ -1469,6 +1469,20 @@
     "commands": []
    },
    {
+    "name": "klyro hook status-line",
+    "description": "Claude Code's status line: record the weekly usage it reports, then run the owner's own status line",
+    "usage": "[options]",
+    "args": [],
+    "options": [
+     {
+      "flags": "--runtime <kind>",
+      "description": "the runtime kind that sends the call",
+      "default": "claude-code"
+     }
+    ],
+    "commands": []
+   },
+   {
     "name": "klyro hook guard-bash",
     "description": "Refuse Bash commands a Klyro session must not run",
     "usage": "[options]",
