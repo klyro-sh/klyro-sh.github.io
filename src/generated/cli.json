@@ -681,6 +681,19 @@
     "commands": []
    },
    {
+    "name": "klyro worker secrets",
+    "description": "List the secrets this worker's commands can use, each with its variable, placeholder, header and hosts, never a value (run from the worktree's top folder)",
+    "usage": "[options]",
+    "args": [],
+    "options": [
+     {
+      "flags": "--json",
+      "description": "print them as JSON"
+     }
+    ],
+    "commands": []
+   },
+   {
     "name": "klyro worker follow-up",
     "description": "Open an issue for work this worker leaves out, in its own ticket's repo and tracker, on no track; the same command run again opens no second one",
     "usage": "[options]",
