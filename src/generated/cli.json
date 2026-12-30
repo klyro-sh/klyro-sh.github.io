@@ -2950,6 +2950,20 @@
   "options": [],
   "commands": [
    {
+    "name": "klyro draft approve",
+    "description": "Print what waits for your approval, and the address of the page where you sign it; it signs nothing itself",
+    "usage": "[options] <draft>",
+    "args": [
+     {
+      "name": "draft",
+      "description": "",
+      "required": true
+     }
+    ],
+    "options": [],
+    "commands": []
+   },
+   {
     "name": "klyro draft return",
     "description": "Send a draft in review back to its author, with a reason",
     "usage": "[options] <draft>",
