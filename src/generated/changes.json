@@ -7,6 +7,13 @@
   "pull": 1203
  },
  {
+  "file": "changes/klyro-1193.md",
+  "type": "feature",
+  "text": "Klyro can now tell whether the approved part of a ticket it published from a draft still says what you approved, and if not, whether you or somebody else changed it. This is groundwork for published drafts: nothing uses it yet. One thing works differently already: `klyro brief write` refuses a write that would change the approved part of such a ticket, and says to put the issue's text right first.",
+  "date": "2026-12-30",
+  "pull": 1202
+ },
+ {
   "file": "changes/klyro-328.md",
   "type": "feature",
   "text": "A worker with an environment now learns which secrets it has: each has a variable with a placeholder in the worker's shell, and `klyro worker secrets` lists the names, headers and hosts, never a value. Workers send a placeholder as it is, and ask their manager when a secret is missing or refused. More variable names are refused for a secret, those a shell keeps for itself, such as `UID` or `SECONDS`: an entry you already signed with one no longer counts, so sign it again with another variable. Nothing changes for you if no environment is bound to a track or repo.",
