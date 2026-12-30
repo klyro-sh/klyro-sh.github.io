@@ -1,5 +1,12 @@
 [
  {
+  "file": "changes/klyro-1225.md",
+  "type": "feature",
+  "text": "System has a new tab, SBOMs: download the newest list of packages of each repo's default branch, as CycloneDX or SPDX, one file per lockfile. It says which commit and day each is of, which lockfiles it leaves out and what may be incomplete. The page makes none itself: Klyro makes them hourly once a pull request changed a JavaScript or Python lockfile and CVE Lite CLI is installed. Over Tailscale the tab shows only with the full portal on.",
+  "date": "2026-12-30",
+  "pull": 1246
+ },
+ {
   "file": "changes/klyro-1241.md",
   "type": "feature",
   "text": "Klyro's own Claude Code sessions now record how much of your weekly usage is spent. Nothing shows the number yet; a warning before it runs out comes next. For this, those sessions run a status line command of Klyro's, which then runs your own status line from your user settings. In these sessions a status line set by a repository or a `settings.local.json` no longer shows, your `padding`, `refreshInterval` and `hideVimModeIndicator` do not apply, and without a status line of your own you may see an empty line at the bottom.",
