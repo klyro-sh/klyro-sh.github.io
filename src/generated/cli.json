@@ -1004,6 +1004,10 @@
      {
       "flags": "--body-file <file>",
       "description": "the file in the worktree's top folder that holds the comment"
+     },
+     {
+      "flags": "--fixed <id>",
+      "description": "mark the comment as a fix of this review finding, one with no thread; repeat it for more findings"
      }
     ],
     "commands": []
@@ -1023,6 +1027,10 @@
      {
       "flags": "--body-file <file>",
       "description": "the file in the worktree's top folder that holds the reply"
+     },
+     {
+      "flags": "--fixed",
+      "description": "mark the reply as a fix of the thread's review finding; without it the reply counts as a contest"
      }
     ],
     "commands": []
