@@ -1,5 +1,12 @@
 [
  {
+  "file": "changes/klyro-1213.md",
+  "type": "feature",
+  "text": "When a ticket is added with `klyro ticket add` to a track that Klyro published from a draft, the issue now says so at its top: who added it (the track's manager, another Klyro session or you), after which draft and revision, and that it is not part of what you approved. A manager may add such a ticket without asking you only inside the scope you approved. Tracks without a draft work as before.",
+  "date": "2026-12-30",
+  "pull": 1229
+ },
+ {
   "file": "changes/klyro-1098.md",
   "type": "feature",
   "text": "With CVE Lite CLI installed, `klyro check scan` now also keeps an SBOM, the list of a repo's packages with versions and known licences, whenever a pull request changes a JavaScript or Python lockfile: one of the code it starts from and one of its head. They are kept in Klyro's state folder, in CycloneDX and SPDX, and never change the scan's result. JavaScript lockfiles are read offline. A changed Python lockfile sends its package names and versions out, as its scan already does, now also those from before the change.",
