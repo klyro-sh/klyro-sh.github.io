@@ -182,6 +182,13 @@
   "pull": 1102
  },
  {
+  "file": "changes/klyro-1097.md",
+  "type": "feature",
+  "text": "The quality gate can now also check JavaScript and Python dependencies with OWASP's CVE Lite CLI, which knows npm's own advisories and CVEs that OSV does not list yet, and shows a fix command where it changes the found npm package itself. It is optional: install it with `brew install cve-lite-cli` or `npm install -g cve-lite-cli`, and add `cve-lite` to the required scanners in Settings > Safety if a missing one should block a merge. It sends the names and versions of all packages in a changed lockfile, private ones included, to OSV and npm.",
+  "date": "2026-12-30",
+  "pull": 1099
+ },
+ {
   "file": "changes/klyro-1063.md",
   "type": "feature",
   "text": "The Board says why a ticket is on hold and until when, as its manager gave it: \"On hold: waits for klyro-sh/klyro#978, until 19:14\". Managers give both with `klyro ticket status <ticket> held --reason \"<text>\" --until <time>`, and you can too. The time only informs: no hold ends by itself. A ticket held before this update shows no reason until its manager sets the hold again.",
