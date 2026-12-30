@@ -21,6 +21,20 @@
   "pull": 1184
  },
  {
+  "file": "changes/klyro-1078.md",
+  "type": "feature",
+  "text": "Klyro sends a push notification to the phones the mobile app registered for each new decision, each merge that asks for your approval, each question of a worker and each failed CI run on a ticket. What comes within a minute is one push. Settings > General has a switch for each kind, and one that keeps your away hours quiet. Apple and Google can read the title, which is a decision's question; one that holds a stored secret gets a fixed title.",
+  "date": "2026-12-30",
+  "pull": 1183
+ },
+ {
+  "file": "changes/klyro-1180.md",
+  "type": "change",
+  "text": "Klyro's web server can now run GitHub's own sign-in for the page on your Mac when `gh` is signed out or GitHub refuses its sign-in, started only with your passkey and never over Tailscale. It runs in the same terminal as the sign-in to an AI runtime, one at a time, and nothing it shows is stored. No page has a button for it yet: until then, sign in with `gh auth login` in a terminal as before.",
+  "date": "2026-12-30",
+  "pull": 1182
+ },
+ {
   "file": "changes/klyro-1075.md",
   "type": "feature",
   "text": "The Inbox item that a release is due now also says what the release would bring: the changelog entries merged since the last one, security fixes first, and which version to use. It says whether `package.json` on `main` already has that version, and when the highest tag is in Klyro's clone but not on GitHub. The reminder stays off until you set `releaseReminder.repo`.",
