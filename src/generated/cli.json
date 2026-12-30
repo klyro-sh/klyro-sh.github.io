@@ -2868,7 +2868,7 @@
  },
  {
   "name": "klyro secret",
-  "description": "Store, list and remove API keys, encrypted; rotate the key that opens them, and see their misuses; no worker can use one yet",
+  "description": "Store, list and remove API keys, encrypted; rotate the key that opens them, and see their misuses",
   "usage": "[options] [command]",
   "args": [],
   "options": [],
@@ -2986,7 +2986,7 @@
  },
  {
   "name": "klyro env",
-  "description": "The environments: which secrets a track's or a repo's workers may use; no worker can use one yet",
+  "description": "The environments: which secrets a track's or a repo's workers may use",
   "usage": "[options] [command]",
   "args": [],
   "options": [],
