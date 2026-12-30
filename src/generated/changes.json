@@ -1,5 +1,12 @@
 [
  {
+  "file": "changes/klyro-1223.md",
+  "type": "feature",
+  "text": "On a pull request that changes a JavaScript or Python lockfile, Klyro's security section now lists the packages it adds, removes and changes, with their versions and, where the lockfile records them, licences. An upgrade that also changes the licence shows both licences. The list comes from the two SBOMs that `klyro check scan` keeps, so it needs CVE Lite CLI; without them one line says why there is no list. Long lists are cut with a count, and the list never changes whether a pull request passes.",
+  "date": "2026-12-30",
+  "pull": 1243
+ },
+ {
   "file": "changes/klyro-1107.md",
   "type": "feature",
   "text": "System > Health now shows when an approved pull request has not merged for three hours, with the reason Klyro knows: it has conflicts, the quality gate has not passed, a check never reported, GitHub does not allow the merge, and so on. It is marked \"Got worse\" after each six hours more, and goes away once the pull request merges, closes or loses its approval. A pull request that waits for your own answer is not listed there: it is in your Inbox. Klyro sends you no message about it.",
