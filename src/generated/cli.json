@@ -2727,6 +2727,30 @@
     "commands": []
    },
    {
+    "name": "klyro decision ask-finding",
+    "description": "Ask the owner whether to accept a finding the AI review keeps on the ticket's pull request, when neither a fix nor the brief settles it; prints the id (the owner or the track's manager)",
+    "usage": "[options] <ticket> <finding>",
+    "args": [
+     {
+      "name": "ticket",
+      "description": "",
+      "required": true
+     },
+     {
+      "name": "finding",
+      "description": "",
+      "required": true
+     }
+    ],
+    "options": [
+     {
+      "flags": "--reason <text>",
+      "description": "why it is not to be fixed, up to 600 characters"
+     }
+    ],
+    "commands": []
+   },
+   {
     "name": "klyro decision withdraw",
     "description": "Take a decision back, so a late answer is refused",
     "usage": "[options] <id>",
