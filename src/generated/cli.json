@@ -2981,6 +2981,33 @@
      }
     ],
     "commands": []
+   },
+   {
+    "name": "klyro draft publish",
+    "description": "Publish an approved draft as a track, or go on where an earlier run stopped; asks first when others can read the issues",
+    "usage": "[options] <draft>",
+    "args": [
+     {
+      "name": "draft",
+      "description": "",
+      "required": true
+     }
+    ],
+    "options": [
+     {
+      "flags": "--parent-repo <owner/repo>",
+      "description": "where the parent issue goes: one of the repositories the draft changes (default: the first)"
+     },
+     {
+      "flags": "--dry-run",
+      "description": "print everything a run would send; send nothing"
+     },
+     {
+      "flags": "--yes",
+      "description": "publish without the question about who can read the issues; starts no manager"
+     }
+    ],
+    "commands": []
    }
   ]
  },
