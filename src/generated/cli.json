@@ -381,7 +381,16 @@
       "required": true
      }
     ],
-    "options": [],
+    "options": [
+     {
+      "flags": "--reason <text>",
+      "description": "with held: what the hold waits for, one line of at most 200 characters, shown on the Board"
+     },
+     {
+      "flags": "--until <time>",
+      "description": "with held: when it should be over, such as 2026-12-29T13:24Z, at most 30 days ahead; it only informs and ends nothing"
+     }
+    ],
     "commands": []
    },
    {
