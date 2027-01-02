@@ -2995,7 +2995,7 @@
  },
  {
   "name": "klyro secret",
-  "description": "Store, list and remove API keys, encrypted; look for them in a repository's history, rotate the key that opens them, and see their misuses",
+  "description": "Store, list and remove API keys, encrypted; look for them in a repository's history, rotate the key that opens them, and see their uses and misuses",
   "usage": "[options] [command]",
   "args": [],
   "options": [],
@@ -3054,6 +3054,14 @@
     "name": "klyro secret rotate-key",
     "description": "Replace the key that opens the stored secrets; the secrets stay the same",
     "usage": "[options]",
+    "args": [],
+    "options": [],
+    "commands": []
+   },
+   {
+    "name": "klyro secret audit",
+    "description": "List the runs of broker commands that got a secret: when, which secrets, the ticket, the session, the command and how it ended. <when> is a number of hours or days (24h, 7d), a date (2026-12-30) or a time (2026-12-30T10:00:00Z)",
+    "usage": "[--secret <name>] [--since <when>]",
     "args": [],
     "options": [],
     "commands": []
