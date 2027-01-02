@@ -691,7 +691,7 @@
    },
    {
     "name": "klyro worker secrets",
-    "description": "List the secrets this worker's commands can use, each with its variable, placeholder, header and hosts, never a value (run from the worktree's top folder)",
+    "description": "List the secrets this worker's commands can use, each with its variable, placeholder, header and hosts, never a value, and the broker commands it can run, each with its arguments (run from the worktree's top folder)",
     "usage": "[options]",
     "args": [],
     "options": [
