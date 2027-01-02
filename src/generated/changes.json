@@ -1,5 +1,12 @@
 [
  {
+  "file": "changes/klyro-329.md",
+  "type": "feature",
+  "text": "A worker can run a broker command: a program you signed on the Environments page, such as a database client, that Klyro starts outside the sandbox with a stored secret in its environment.\nThe worker runs `klyro worker run <name>` with the arguments you left open, and sees the output without the secret.\nKlyro refuses it when the program, or a file an argument names by its full path, is where a worker can write.\nKlyro does not list the commands for a worker yet, so name the command and its arguments in the ticket.",
+  "date": "2027-01-02",
+  "pull": 1210
+ },
+ {
   "file": "changes/klyro-1225.md",
   "type": "feature",
   "text": "System has a new tab, SBOMs: download the newest list of packages of each repo's default branch, as CycloneDX or SPDX, one file per lockfile. It says which commit and day each is of, which lockfiles it leaves out and what may be incomplete. The page makes none itself: Klyro makes them hourly once a pull request changed a JavaScript or Python lockfile and CVE Lite CLI is installed. Over Tailscale the tab shows only with the full portal on.",

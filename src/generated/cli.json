@@ -703,6 +703,25 @@
     "commands": []
    },
    {
+    "name": "klyro worker run",
+    "description": "Run a broker command of this worker's environment outside the sandbox: a program the owner signed, with a stored secret in its environment. The arguments fill the places the owner left (run from the worktree's top folder)",
+    "usage": "[options] <name> [arguments...]",
+    "args": [
+     {
+      "name": "name",
+      "description": "",
+      "required": true
+     },
+     {
+      "name": "arguments",
+      "description": "",
+      "required": false
+     }
+    ],
+    "options": [],
+    "commands": []
+   },
+   {
     "name": "klyro worker follow-up",
     "description": "Open an issue for work this worker leaves out, in its own ticket's repo and tracker, on no track; the same command run again opens no second one",
     "usage": "[options]",
