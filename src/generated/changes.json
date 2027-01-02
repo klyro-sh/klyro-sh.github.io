@@ -14,6 +14,13 @@
   "pull": 1263
  },
  {
+  "file": "changes/proof-rerun-wait.md",
+  "type": "fix",
+  "text": "A worker that waits for a proof job to run again is now told when the job ends. Before, the failed `klyro/proof` result on the same commit hid that the job was running, so the worker sat idle until its manager noticed.",
+  "date": "2027-01-02",
+  "pull": 1262
+ },
+ {
   "file": "changes/klyro-1196.md",
   "type": "feature",
   "text": "A worker now finds out by itself which broker commands it can run.\n`klyro worker secrets` lists them after its secrets: how to call each, what each argument takes, and the program with the arguments you signed, never a value.\nThe worker's start text points to that list also when its environment has broker commands alone.\nYou no longer need to name the command in the ticket.\nWhen a worker asks for a new command, its manager checks the need first, and you add it on the Environments page.",
