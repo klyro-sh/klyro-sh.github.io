@@ -1,5 +1,12 @@
 [
  {
+  "file": "changes/klyro-1249.md",
+  "type": "change",
+  "text": "Nothing changes for you yet. Klyro's key relay, which keeps your AI provider key outside a sandbox, can now also serve a whole session and stop it at a limit on tokens. This prepares workers on OpenCode; the blind pick works as before.",
+  "date": "2027-01-02",
+  "pull": 1251
+ },
+ {
   "file": "changes/klyro-961.md",
   "type": "change",
   "text": "The settings help and the docs now say that the check of Codex's sandbox before a worker starts passed once on a real Codex: version 0.180.0, on one Mac, which is no proof for another Mac or version. Workers on Codex stay a preview, off by default: no real Codex has run a worker or Klyro's hooks, and nothing was tried on Linux.",
