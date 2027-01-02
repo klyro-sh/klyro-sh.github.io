@@ -1,5 +1,12 @@
 [
  {
+  "file": "changes/macos-check-time-limit.md",
+  "type": "fix",
+  "text": "The full check on macOS that runs on `main` may now take 30 minutes instead of 20. It often needed almost all of the 20, so slower runs were cancelled and `main` looked broken though no test had failed.",
+  "date": "2027-01-02",
+  "pull": 1300
+ },
+ {
   "file": "changes/asn1-v3.md",
   "type": "change",
   "text": "The packages that read and write certificates, for passkeys and the egress proxy, are on their new major version. They refuse malformed certificate data that the old ones accepted. Your passkeys keep working, and there is nothing to do.",
