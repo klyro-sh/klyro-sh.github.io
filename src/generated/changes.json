@@ -63,6 +63,13 @@
   "pull": 1292
  },
  {
+  "file": "changes/klyro-1234.md",
+  "type": "feature",
+  "text": "While the lookout is on (`lookout.enabled`, off by default), a track's manager is told when the lookout finds a step it can take for a slow ticket: write its brief, look at its hold, ask its worker, order it after another, or split it. The manager gets one event per finding, checks the model's guess first, and decides. Nothing is sent for a paused track, and the event allows no merge, approval or looser check. `klyro daily` prints how many it told managers about.",
+  "date": "2027-01-02",
+  "pull": 1291
+ },
+ {
   "file": "changes/klyro-1108.md",
   "type": "feature",
   "text": "System > Health now says when this computer itself slows work down: when it has been short of memory or has had less than 10 GB of free disk space for an hour, or overloaded for three hours. For memory and load it names the program that uses the most, by its name only. The entry is marked \"Got worse\" when it goes on, and goes away by itself once a check finds the cause gone. Klyro only shows it: it stops nothing and sends no message. For API clients: such a signal in `GET /health` has no `ticket`.",
