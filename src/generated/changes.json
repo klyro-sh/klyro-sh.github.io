@@ -1,5 +1,12 @@
 [
  {
+  "file": "changes/klyro-961.md",
+  "type": "change",
+  "text": "The settings help and the docs now say that the check of Codex's sandbox before a worker starts passed once on a real Codex: version 0.180.0, on one Mac, which is no proof for another Mac or version. Workers on Codex stay a preview, off by default: no real Codex has run a worker or Klyro's hooks, and nothing was tried on Linux.",
+  "date": "2027-01-02",
+  "pull": 1250
+ },
+ {
   "file": "changes/klyro-1242.md",
   "type": "feature",
   "text": "Klyro can now read how much of your weekly Codex usage is spent, from the session files of its own Codex sessions. It asks no server and does not open your Codex sign-in. Nothing shows the number yet; a warning before it runs out comes next. This is written from Codex's source at 0.180.0, and no real Codex session has confirmed it.",
