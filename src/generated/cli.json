@@ -13,6 +13,19 @@
   "commands": []
  },
  {
+  "name": "klyro now",
+  "description": "Show how work is going: what needs you, what slows work down, and one line per track",
+  "usage": "[options]",
+  "args": [],
+  "options": [
+   {
+    "flags": "--json",
+    "description": "print as JSON"
+   }
+  ],
+  "commands": []
+ },
+ {
   "name": "klyro config",
   "description": "Read and change Klyro's settings",
   "usage": "[options] [command]",
