@@ -703,6 +703,29 @@
     "commands": []
    },
    {
+    "name": "klyro worker need-secret",
+    "description": "Ask the owner, in the decision inbox, for a secret this worker lacks at a host; it gives nothing by itself, and nobody ever sends the value (run from the worktree's top folder)",
+    "usage": "[options] <name>",
+    "args": [
+     {
+      "name": "name",
+      "description": "",
+      "required": true
+     }
+    ],
+    "options": [
+     {
+      "flags": "--host <host>",
+      "description": "the one exact host the secret is for, such as api.example.com"
+     },
+     {
+      "flags": "--why <text>",
+      "description": "why the ticket needs it, on one line of up to 300 characters"
+     }
+    ],
+    "commands": []
+   },
+   {
     "name": "klyro worker run",
     "description": "Run a broker command of this worker's environment outside the sandbox: a program the owner signed, with a stored secret in its environment. The arguments fill the places the owner left (run from the worktree's top folder)",
     "usage": "[options] <name> [arguments...]",
