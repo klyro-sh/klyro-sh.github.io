@@ -63,6 +63,13 @@
   "pull": 1240
  },
  {
+  "file": "changes/klyro-888.md",
+  "type": "change",
+  "text": "Each group on a tab of Settings is now a block of its own, with a heading that stands out, a line that says what it is for, and a count of the settings you changed from the default. Roles and tracks show the count in their line too, and a track says there when one of its gates is looser than the default, also while it is closed.",
+  "date": "2027-01-02",
+  "pull": 1228
+ },
+ {
   "file": "changes/klyro-1161.md",
   "type": "change",
   "text": "The planned track author, which Klyro cannot start yet, is held more tightly on Claude Code: it gets seven named tools, loads none of your own or a repository's Claude Code settings, hooks, MCP servers, connectors or `CLAUDE.md` files, and cannot read other sessions' clones, worktrees, events and transcripts, or anything in Klyro's state folder that Klyro does not know. Managers, workers and the triage start exactly as before.",
