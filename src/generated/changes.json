@@ -77,6 +77,13 @@
   "pull": 1283
  },
  {
+  "file": "changes/klyro-333.md",
+  "type": "feature",
+  "text": "`klyro secret audit` shows what workers did with your secrets: each run of a broker command, with when it started, the names of its secrets, the ticket, the session and how it ended. `--secret <name>` and `--since 7d` narrow the list. A broker command now starts only once its run is recorded. The log holds no value, argument or output, no session can read or change it, and it is kept small. Uses through the egress proxy are not in it yet.",
+  "date": "2027-01-02",
+  "pull": 1282
+ },
+ {
   "file": "changes/klyro-1219.md",
   "type": "fix",
   "text": "The secret store now looks for `sops`, `age-keygen` and `secret-tool` in the usual system and Homebrew folders first, and only then on your `PATH`, so a session that starts a Klyro command cannot choose which of them runs by the order of its `PATH`.\nAn old `sops` no longer hides a newer one in another folder.\nYou do not have to change anything.",
