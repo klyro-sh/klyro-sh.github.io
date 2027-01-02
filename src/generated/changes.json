@@ -1,5 +1,19 @@
 [
  {
+  "file": "changes/klyro-1286.md",
+  "type": "change",
+  "text": "Klyro has a new part for workers on OpenCode: it can find or create the agent's session, hand it a prompt, interrupt it, and see whether it runs or waits for a person. Nothing uses it yet, so nothing changes for you, and no real OpenCode has answered it.",
+  "date": "2027-01-02",
+  "pull": 1292
+ },
+ {
+  "file": "changes/klyro-1248.md",
+  "type": "change",
+  "text": "Nothing changes for you yet. The sandbox Klyro supplies can now keep files and folders inside a writable folder read-only, and can let a program start any other program in the same sandbox. This prepares workers on OpenCode; nothing uses it so far, and the blind pick works as before.",
+  "date": "2027-01-02",
+  "pull": 1284
+ },
+ {
   "file": "changes/klyro-1162.md",
   "type": "change",
   "text": "`./zuke authorTrial` is new. It starts your Claude Code three times with what a track author would get, on disposable files, and says for each of seven points whether it holds, such as that no connector, MCP server, hook or skill of yours or of a repository loads. Only you can run it, in a terminal on macOS, and it spends a little of your plan. Wait with it until klyro-sh/klyro#1281 added the points on what an author can reach. Nothing starts a track author yet.",
