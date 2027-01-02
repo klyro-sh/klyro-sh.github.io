@@ -1,5 +1,19 @@
 [
  {
+  "file": "changes/semgrep-unparsed-file.md",
+  "type": "fix",
+  "text": "When semgrep cannot parse one file of a pull request, `klyro check scan` keeps what it found in the other files. The file it could not read becomes one high finding that the worker has to settle by reading the changes itself; where you made semgrep a required scanner, the file blocks the pull request, as before. Until now, the whole semgrep result was thrown away.",
+  "date": "2027-01-02",
+  "pull": 1263
+ },
+ {
+  "file": "changes/klyro-1196.md",
+  "type": "feature",
+  "text": "A worker now finds out by itself which broker commands it can run.\n`klyro worker secrets` lists them after its secrets: how to call each, what each argument takes, and the program with the arguments you signed, never a value.\nThe worker's start text points to that list also when its environment has broker commands alone.\nYou no longer need to name the command in the ticket.\nWhen a worker asks for a new command, its manager checks the need first, and you add it on the Environments page.",
+  "date": "2027-01-02",
+  "pull": 1261
+ },
+ {
   "file": "changes/klyro-1249.md",
   "type": "change",
   "text": "Nothing changes for you yet. Klyro's key relay, which keeps your AI provider key outside a sandbox, can now also serve a whole session and stop it at a limit on tokens. This prepares workers on OpenCode; the blind pick works as before.",
@@ -28,6 +42,13 @@
   "pull": 1244
  },
  {
+  "file": "changes/klyro-1043.md",
+  "type": "feature",
+  "text": "The Board has a search. Type a number (`978`, `#978` or `owner/repo#978`), the address of an issue or a pull request, a Linear key, or words of a title or a track's name, and the Board shows only the tickets that match, also those behind a count such as \"94 done\", with an exact number first. On a phone it looks in all tracks. Cmd+K or Ctrl+K leads to the field, and Escape clears it.",
+  "date": "2027-01-02",
+  "pull": 1240
+ },
+ {
   "file": "changes/klyro-1161.md",
   "type": "change",
   "text": "The planned track author, which Klyro cannot start yet, is held more tightly on Claude Code: it gets seven named tools, loads none of your own or a repository's Claude Code settings, hooks, MCP servers, connectors or `CLAUDE.md` files, and cannot read other sessions' clones, worktrees, events and transcripts, or anything in Klyro's state folder that Klyro does not know. Managers, workers and the triage start exactly as before.",
@@ -40,6 +61,13 @@
   "text": "A worker can run a broker command: a program you signed on the Environments page, such as a database client, that Klyro starts outside the sandbox with a stored secret in its environment.\nThe worker runs `klyro worker run <name>` with the arguments you left open, and sees the output without the secret.\nKlyro refuses it when the program, or a file an argument names by its full path, is where a worker can write.\nKlyro does not list the commands for a worker yet, so name the command and its arguments in the ticket.",
   "date": "2027-01-02",
   "pull": 1210
+ },
+ {
+  "file": "changes/klyro-1185.md",
+  "type": "change",
+  "text": "Nothing changes for you yet. Klyro can now find a ripgrep (`rg`) on your machine that starts in its own sandbox, with the libraries it needs. Read-only helpers on OpenCode will use it to search files, once they exist.",
+  "date": "2027-01-02",
+  "pull": 1188
  },
  {
   "file": "changes/docs-gitleaks-false-hit.md",
