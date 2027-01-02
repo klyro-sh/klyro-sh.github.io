@@ -4,7 +4,9 @@ group: "Use Klyro"
 order: 140
 source: "README.md"
 ---
-Settings live in `~/.config/klyro/config.json`, validated on every read. State, events and logs live in `~/.local/state/klyro/`. Both follow the XDG variables, and `KLYRO_CONFIG_DIR` and `KLYRO_STATE_DIR` override them.
+Settings live in `~/.config/klyro/config.json`, validated on every read.
+State, events and logs live in `~/.local/state/klyro/`.
+Both follow the XDG variables, and `KLYRO_CONFIG_DIR` and `KLYRO_STATE_DIR` override them.
 
 ```bash
 klyro config show                                # every setting, defaults included
@@ -17,11 +19,15 @@ klyro role set worker model opus
 
 The Settings page changes the same files through the same service, under a lock, and logs every change to `settings.log`.
 
-`providers.tracker` set to `linear` turns on Linear tracks beside GitHub ones, and `providers.codeHost` chooses the default code host. Both default to `github`. `providers.repoCodeHosts` gives a repo its own code host, keyed by lowercase owner/repo. `klyro doctor` lists the providers in use.
+`providers.tracker` set to `linear` turns on Linear tracks beside GitHub ones, and `providers.codeHost` chooses the default code host.
+Both default to `github`.
+`providers.repoCodeHosts` gives a repo its own code host, keyed by lowercase owner/repo.
+`klyro doctor` lists the providers in use.
 
 ## A local model for one-shot prompts
 
-Klyro can send one-shot prompts through [Pi](https://pi.dev) to a model on your own machine: Rec with Flint, or an OpenAI-compatible server such as Ollama or LM Studio. Add one or both of these to your configuration, with a model id your server lists:
+Klyro can send one-shot prompts through [Pi](https://pi.dev) to a model on your own machine: Rec with Flint, or an OpenAI-compatible server such as Ollama or LM Studio.
+Add one or both of these to your configuration, with a model id your server lists:
 
 ```json
 {
@@ -38,4 +44,6 @@ Start the server, run `klyro doctor`, then ask:
 printf '%s\n' 'Summarize this test failure ...' | klyro local-ask flint
 ```
 
-`inbox.blindPickRuntime` can name such a runtime too. Sessions and helper agents cannot run on one; Codex CLI can run a read-only helper and, as a preview, a worker on a [model on your own machine](/docs/runtimes/codex/#use-a-model-on-your-own-machine). [docs/runtimes/local-pi.md](/docs/runtimes/local-pi/) has the setup, the limits and what each error means.
+`inbox.blindPickRuntime` can name such a runtime too.
+Sessions and helper agents cannot run on one; Codex CLI can run a read-only helper and, as a preview, a worker on a [model on your own machine](/docs/runtimes/codex/#use-a-model-on-your-own-machine).
+[docs/runtimes/local-pi.md](/docs/runtimes/local-pi/) has the setup, the limits and what each error means.
