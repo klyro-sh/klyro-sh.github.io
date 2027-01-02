@@ -14,6 +14,13 @@
   "pull": 1290
  },
  {
+  "file": "changes/klyro-1136.md",
+  "type": "feature",
+  "text": "A read-only helper, such as the code reviewer, can run on OpenCode with your own API key of Anthropic or OpenAI: bind it with `klyro config set sessions.agentRuntimes.<name> <id>`. It reads only its session's folder and writes nothing outside its own run. What it reads there, files with secrets included, goes to the provider, and each run costs money, so set a spending limit there. It needs ripgrep. No real OpenCode has run a helper yet.",
+  "date": "2027-01-02",
+  "pull": 1285
+ },
+ {
   "file": "changes/klyro-1248.md",
   "type": "change",
   "text": "Nothing changes for you yet. The sandbox Klyro supplies can now keep files and folders inside a writable folder read-only, and can let a program start any other program in the same sandbox. This prepares workers on OpenCode; nothing uses it so far, and the blind pick works as before.",
