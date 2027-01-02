@@ -1,5 +1,12 @@
 [
  {
+  "file": "changes/klyro-1293.md",
+  "type": "change",
+  "text": "The part of Klyro for workers on OpenCode can now also tell how a turn of the agent ended and how many tokens a session has used. Nothing uses it yet, so nothing changes for you, and no real OpenCode has answered it.",
+  "date": "2027-01-02",
+  "pull": 1301
+ },
+ {
   "file": "changes/macos-check-time-limit.md",
   "type": "fix",
   "text": "The full check on macOS that runs on `main` may now take 30 minutes instead of 20. It often needed almost all of the 20, so slower runs were cancelled and `main` looked broken though no test had failed.",
