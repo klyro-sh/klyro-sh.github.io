@@ -7,6 +7,13 @@
   "pull": 1292
  },
  {
+  "file": "changes/klyro-1108.md",
+  "type": "feature",
+  "text": "System > Health now says when this computer itself slows work down: when it has been short of memory or has had less than 10 GB of free disk space for an hour, or overloaded for three hours. For memory and load it names the program that uses the most, by its name only. The entry is marked \"Got worse\" when it goes on, and goes away by itself once a check finds the cause gone. Klyro only shows it: it stops nothing and sends no message. For API clients: such a signal in `GET /health` has no `ticket`.",
+  "date": "2027-01-02",
+  "pull": 1290
+ },
+ {
   "file": "changes/klyro-1248.md",
   "type": "change",
   "text": "Nothing changes for you yet. The sandbox Klyro supplies can now keep files and folders inside a writable folder read-only, and can let a program start any other program in the same sandbox. This prepares workers on OpenCode; nothing uses it so far, and the blind pick works as before.",
