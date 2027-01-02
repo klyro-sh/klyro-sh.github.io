@@ -14,6 +14,13 @@
   "pull": 1327
  },
  {
+  "file": "changes/klyro-1297.md",
+  "type": "change",
+  "text": "`./zuke authorTrial` now also tries the commands a track author may not run: that its command rules refuse `gh`, the programs that print a sign-in and Klyro's own commands, and that Klyro's guard refuses `gh` by its path or inside another shell. It starts your Claude Code four times instead of three and reports nine points instead of seven, so it spends a little more of your plan. Still wait with it until klyro-sh/klyro#1281 added the points on what an author can reach.",
+  "date": "2027-01-02",
+  "pull": 1305
+ },
+ {
   "file": "changes/klyro-1293.md",
   "type": "change",
   "text": "The part of Klyro for workers on OpenCode can now also tell how a turn of the agent ended and how many tokens a session has used. Nothing uses it yet, so nothing changes for you, and no real OpenCode has answered it.",
