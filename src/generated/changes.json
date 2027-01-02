@@ -1,5 +1,12 @@
 [
  {
+  "file": "changes/asn1-v3.md",
+  "type": "change",
+  "text": "The packages that read and write certificates, for passkeys and the egress proxy, are on their new major version. They refuse malformed certificate data that the old ones accepted. Your passkeys keep working, and there is nothing to do.",
+  "date": "2027-01-02",
+  "pull": 1299
+ },
+ {
   "file": "changes/klyro-1286.md",
   "type": "change",
   "text": "Klyro has a new part for workers on OpenCode: it can find or create the agent's session, hand it a prompt, interrupt it, and see whether it runs or waits for a person. Nothing uses it yet, so nothing changes for you, and no real OpenCode has answered it.",
