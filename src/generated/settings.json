@@ -313,8 +313,8 @@
  {
   "key": "runtimes",
   "title": "Runtimes",
-  "what": "The AI runtimes Klyro may run, by id, such as { \"claude-code\": { \"kind\": \"claude-code\", \"command\": \"/opt/claude\" } }. Each has a kind (claude-code, codex, local-pi for a model on this machine, or opencode) and that kind's settings. A local-pi runtime takes only local, its server and model, and answers one-shot prompts: klyro local-ask and the blind pick. A codex runtime takes command and, for a model on this machine, localModel. It answers the blind pick and runs a read-only helper bound to it. It can also run a worker, as a preview: no real Codex has run a worker. An opencode runtime takes provider and command, and answers the blind pick with your own API key of Anthropic or OpenAI: it is written from the source of OpenCode v2.6.7, and no real OpenCode has run it. The id claude-code exists without an entry, with Claude Code's defaults.",
-  "when": "Under Runtimes in Safety, change how Claude Code runs, or add a runtime: a second install under another id, Codex for the blind pick, a reviewer or a worker, a local model, or OpenCode for the blind pick with your own API key. Only klyro config set runtimes in a terminal sets them all at once.",
+  "what": "The AI runtimes Klyro may run, by id, such as { \"claude-code\": { \"kind\": \"claude-code\", \"command\": \"/opt/claude\" } }. Each has a kind (claude-code, codex, local-pi for a model on this machine, or opencode) and that kind's settings. A local-pi runtime takes only local, its server and model, and answers one-shot prompts: klyro local-ask and the blind pick. A codex runtime takes command and, for a model on this machine, localModel. It answers the blind pick and runs a read-only helper bound to it. It can also run a worker, as a preview: no real Codex has run a worker. An opencode runtime takes provider and command, and answers the blind pick and runs a read-only helper bound to it, with your own API key of Anthropic or OpenAI: it is written from the source of OpenCode v2.6.7, and no real OpenCode has run it. The id claude-code exists without an entry, with Claude Code's defaults.",
+  "when": "Under Runtimes in Safety, change how Claude Code runs, or add a runtime: a second install under another id, Codex for the blind pick, a reviewer or a worker, a local model, or OpenCode for the blind pick or a reviewer with your own API key. Only klyro config set runtimes in a terminal sets them all at once.",
   "default": "{}: only claude-code, with its defaults.",
   "risk": "high",
   "confirm": {
@@ -1048,7 +1048,7 @@
   "key": "sessions.agentRuntimes.klyro-brief-reviewer",
   "title": "Brief reviewer runtime",
   "what": "The AI runtime the helper agent klyro-brief-reviewer runs on: an id from runtimes, or claude-code, which always exists. On another runtime than the session that calls it, it runs as its own process with klyro helper, and never falls back to another runtime.",
-  "when": "Set it for a second opinion from another configured runtime, such as Codex or a second Claude Code install. On Codex it reads with shell commands that Codex's sandbox keeps to the session's folder, without writes or network, and what it reads goes to your Codex provider, or to the server of the runtime's localModel.",
+  "when": "Set it for a second opinion from another configured runtime, such as Codex or a second Claude Code install. On Codex it reads with shell commands that Codex's sandbox keeps to the session's folder, without writes or network, and what it reads goes to your Codex provider, or to the server of the runtime's localModel. On OpenCode what it reads in the session's folder, files with secrets included, goes to the provider of the runtime's provider setting, each run costs money there, and no real OpenCode has run.",
   "default": "null: the helper runs in the session that calls it.",
   "risk": "high",
   "confirm": {
@@ -1065,7 +1065,7 @@
   "key": "sessions.agentRuntimes.klyro-code-reviewer",
   "title": "Code reviewer runtime",
   "what": "The AI runtime the helper agent klyro-code-reviewer runs on: an id from runtimes, or claude-code, which always exists. On another runtime than the session that calls it, it runs as its own process with klyro helper, and never falls back to another runtime.",
-  "when": "Set it for a second opinion from another configured runtime, such as Codex or a second Claude Code install. On Codex it reads with shell commands that Codex's sandbox keeps to the session's folder, without writes or network, and what it reads goes to your Codex provider, or to the server of the runtime's localModel.",
+  "when": "Set it for a second opinion from another configured runtime, such as Codex or a second Claude Code install. On Codex it reads with shell commands that Codex's sandbox keeps to the session's folder, without writes or network, and what it reads goes to your Codex provider, or to the server of the runtime's localModel. On OpenCode what it reads in the session's folder, files with secrets included, goes to the provider of the runtime's provider setting, each run costs money there, and no real OpenCode has run.",
   "default": "null: the helper runs in the session that calls it.",
   "risk": "high",
   "confirm": {
@@ -1082,7 +1082,7 @@
   "key": "sessions.agentRuntimes.klyro-premise-checker",
   "title": "Premise checker runtime",
   "what": "The AI runtime the helper agent klyro-premise-checker runs on: an id from runtimes, or claude-code, which always exists. On another runtime than the session that calls it, it runs as its own process with klyro helper, and never falls back to another runtime.",
-  "when": "Set it for a second opinion from another configured runtime, such as Codex or a second Claude Code install. On Codex it reads with shell commands that Codex's sandbox keeps to the session's folder, without writes or network, and what it reads goes to your Codex provider, or to the server of the runtime's localModel.",
+  "when": "Set it for a second opinion from another configured runtime, such as Codex or a second Claude Code install. On Codex it reads with shell commands that Codex's sandbox keeps to the session's folder, without writes or network, and what it reads goes to your Codex provider, or to the server of the runtime's localModel. On OpenCode what it reads in the session's folder, files with secrets included, goes to the provider of the runtime's provider setting, each run costs money there, and no real OpenCode has run.",
   "default": "null: the helper runs in the session that calls it.",
   "risk": "high",
   "confirm": {
@@ -1099,7 +1099,7 @@
   "key": "sessions.agentRuntimes.klyro-security-reviewer",
   "title": "Security reviewer runtime",
   "what": "The AI runtime the helper agent klyro-security-reviewer runs on: an id from runtimes, or claude-code, which always exists. On another runtime than the session that calls it, it runs as its own process with klyro helper, and never falls back to another runtime.",
-  "when": "Set it for a second opinion from another configured runtime, such as Codex or a second Claude Code install. On Codex it reads with shell commands that Codex's sandbox keeps to the session's folder, without writes or network, and what it reads goes to your Codex provider, or to the server of the runtime's localModel.",
+  "when": "Set it for a second opinion from another configured runtime, such as Codex or a second Claude Code install. On Codex it reads with shell commands that Codex's sandbox keeps to the session's folder, without writes or network, and what it reads goes to your Codex provider, or to the server of the runtime's localModel. On OpenCode what it reads in the session's folder, files with secrets included, goes to the provider of the runtime's provider setting, each run costs money there, and no real OpenCode has run.",
   "default": "null: the helper runs in the session that calls it.",
   "risk": "high",
   "confirm": {
