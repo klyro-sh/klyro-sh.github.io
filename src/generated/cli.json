@@ -1771,7 +1771,7 @@
  },
  {
   "name": "klyro daily",
-  "description": "What the hourly job runs: today's snapshot, the triage, the weekly scorecard, the release reminder, the memory digest and the SBOMs of the default branches, each only when due",
+  "description": "What the hourly job runs: today's snapshot, the triage, the weekly scorecard, the release reminder, the memory digest and the SBOMs of the default branches, each only when due, and the lookout while it is on",
   "usage": "[options]",
   "args": [],
   "options": [],

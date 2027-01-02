@@ -21,6 +21,13 @@
   "pull": 1247
  },
  {
+  "file": "changes/klyro-1023.md",
+  "type": "feature",
+  "text": "New, and off by default: the lookout. When a signal on System > Health is new or got worse, Klyro can ask a model once for the likely cause and one next step. For now it keeps the answer, and the hourly `klyro daily` prints how many signals it explained; System > Health shows it in a later update. It has no tools, and nothing acts on what it says. Turn it on with `klyro config set lookout.enabled true` or in Settings > Housekeeping. It spends tokens on the blind pick's runtime, at most 4 asks in 24 hours.",
+  "date": "2027-01-02",
+  "pull": 1244
+ },
+ {
   "file": "changes/klyro-1161.md",
   "type": "change",
   "text": "The planned track author, which Klyro cannot start yet, is held more tightly on Claude Code: it gets seven named tools, loads none of your own or a repository's Claude Code settings, hooks, MCP servers, connectors or `CLAUDE.md` files, and cannot read other sessions' clones, worktrees, events and transcripts, or anything in Klyro's state folder that Klyro does not know. Managers, workers and the triage start exactly as before.",
