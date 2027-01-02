@@ -4,7 +4,9 @@ group: "Get started"
 order: 30
 source: "README.md"
 ---
-An objective is a **track** in your tracker, and the steps towards it are its **tickets**. One ticket becomes one **change** on your code host. With GitHub, a track is a parent issue, its tickets are the sub-issues, a ticket's status is one `klyro:*` label, and a change is a pull request.
+An objective is a **track** in your tracker, and the steps towards it are its **tickets**.
+One ticket becomes one **change** on your code host.
+With GitHub, a track is a parent issue, its tickets are the sub-issues, a ticket's status is one `klyro:*` label, and a change is a pull request.
 
 ```mermaid
 flowchart LR

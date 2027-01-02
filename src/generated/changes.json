@@ -14,6 +14,13 @@
   "pull": 1280
  },
  {
+  "file": "changes/readme-sentence-lines.md",
+  "type": "change",
+  "text": "Klyro's README and its guide for agents now hold one sentence per line, and the README lists the web app's places instead of a table. Pull requests that change different sentences no longer conflict there, so one that waits for your answer keeps its approval more often.",
+  "date": "2027-01-02",
+  "pull": 1264
+ },
+ {
   "file": "changes/semgrep-unparsed-file.md",
   "type": "fix",
   "text": "When semgrep cannot parse one file of a pull request, `klyro check scan` keeps what it found in the other files. The file it could not read becomes one high finding that the worker has to settle by reading the changes itself; where you made semgrep a required scanner, the file blocks the pull request, as before. Until now, the whole semgrep result was thrown away.",
